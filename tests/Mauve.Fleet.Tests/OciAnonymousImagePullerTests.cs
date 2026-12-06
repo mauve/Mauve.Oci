@@ -13,7 +13,7 @@ public sealed class OciAnonymousImagePullerTests
     [FeatureFact("FEAT-07", "FEAT-07-009")]
     public async Task Verified_image_is_unpacked_and_warm_pull_reuses_blob_and_chain()
     {
-        var fixture = CreateFixture("app/hello", "valid");
+        var fixture = CreateFixture("app/hello", "valid", userId: 4321, groupId: 2345);
         var store = await OciTestStore.CreateAsync().ConfigureAwait(false);
         await using var storeScope = store.ConfigureAwait(false);
         var layerRequests = 0;
@@ -45,6 +45,9 @@ public sealed class OciAnonymousImagePullerTests
         var reader = await store.Store.Snapshots.OpenReaderAsync(first.Image.SnapshotKey).ConfigureAwait(false);
         await using var readerScope = reader.ConfigureAwait(false);
         Assert.Equal("valid"u8.ToArray(), reader.ReadFile("app/hello", 5));
+        var parent = reader.Stat("app")!;
+        var file = reader.Stat("app/hello")!;
+        Assert.Equal((parent.UserId, parent.GroupId), (file.UserId, file.GroupId));
     }
 
     [FeatureTheory("FEAT-07", "FEAT-07-009")]
@@ -202,7 +205,41 @@ public sealed class OciAnonymousImagePullerTests
         Assert.Equal(0, requests);
     }
 
-    private static Fixture CreateFixture(string path, string content, string? failure = null)
+    [FeatureTheory("FEAT-07", "FEAT-07-010")]
+    [InlineData(0U, 0U)]
+    [InlineData(uint.MaxValue, 1U)]
+    [InlineData(uint.MaxValue - 1U, 2U)]
+    public async Task Invalid_ownership_shift_is_rejected_before_any_registry_request(uint hostBase, uint count)
+    {
+        var fixture = CreateFixture("app/hello", "valid");
+        var store = await OciTestStore.CreateAsync().ConfigureAwait(false);
+        await using var storeScope = store.ConfigureAwait(false);
+        var requests = 0;
+        using var http = new HttpClient(new DelegateHttpHandler(_ =>
+        {
+            requests++;
+            return Response(fixture.Manifest);
+        }));
+        using var transport = new OciRegistryTransport(http);
+        var session = new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false);
+
+        _ = await Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () =>
+            await OciAnonymousImagePuller.PullAsync(session, fixture.RootDigest, OciPlatform.LinuxArm64,
+                store.Layers, store.Lease, TimeSpan.FromSeconds(10), new OciIdShift(hostBase, count),
+                TestContext.Current.CancellationToken).ConfigureAwait(false)).ConfigureAwait(false);
+
+        Assert.Equal(0, requests);
+        var snapshots = new List<SnapshotInfo>();
+        await foreach (var snapshot in store.Store.Snapshots.ListAsync(TestContext.Current.CancellationToken).ConfigureAwait(false))
+        {
+            snapshots.Add(snapshot);
+        }
+
+        Assert.Empty(snapshots);
+    }
+
+    private static Fixture CreateFixture(
+        string path, string content, string? failure = null, int userId = 0, int groupId = 0)
     {
         using var tarStream = new MemoryStream();
         using (var writer = new TarWriter(tarStream, TarEntryFormat.Pax, leaveOpen: true))
@@ -210,7 +247,9 @@ public sealed class OciAnonymousImagePullerTests
             writer.WriteEntry(new PaxTarEntry(TarEntryType.Directory, "app/"));
             writer.WriteEntry(new PaxTarEntry(TarEntryType.RegularFile, path)
             {
-                DataStream = new MemoryStream(Encoding.UTF8.GetBytes(content))
+                DataStream = new MemoryStream(Encoding.UTF8.GetBytes(content)),
+                Uid = userId,
+                Gid = groupId,
             });
         }
 
