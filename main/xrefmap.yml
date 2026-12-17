@@ -1,0 +1,1698 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: Mauve.Oci
+  name: Mauve.Oci
+  href: api/Mauve.Oci.html
+  commentId: N:Mauve.Oci
+  fullName: Mauve.Oci
+  nameWithType: Mauve.Oci
+- uid: Mauve.Oci.OciAddressCheckedConnector
+  name: OciAddressCheckedConnector
+  href: api/Mauve.Oci.OciAddressCheckedConnector.html
+  commentId: T:Mauve.Oci.OciAddressCheckedConnector
+  fullName: Mauve.Oci.OciAddressCheckedConnector
+  nameWithType: OciAddressCheckedConnector
+- uid: Mauve.Oci.OciAddressCheckedConnector.#ctor(System.Func{System.Net.DnsEndPoint,System.Net.IPAddress,System.Boolean})
+  name: OciAddressCheckedConnector(Func<DnsEndPoint, IPAddress, bool>)
+  href: api/Mauve.Oci.OciAddressCheckedConnector.html#Mauve_Oci_OciAddressCheckedConnector__ctor_System_Func_System_Net_DnsEndPoint_System_Net_IPAddress_System_Boolean__
+  commentId: M:Mauve.Oci.OciAddressCheckedConnector.#ctor(System.Func{System.Net.DnsEndPoint,System.Net.IPAddress,System.Boolean})
+  name.vb: New(Func(Of DnsEndPoint, IPAddress, Boolean))
+  fullName: Mauve.Oci.OciAddressCheckedConnector.OciAddressCheckedConnector(System.Func<System.Net.DnsEndPoint, System.Net.IPAddress, bool>)
+  fullName.vb: Mauve.Oci.OciAddressCheckedConnector.New(System.Func(Of System.Net.DnsEndPoint, System.Net.IPAddress, Boolean))
+  nameWithType: OciAddressCheckedConnector.OciAddressCheckedConnector(Func<DnsEndPoint, IPAddress, bool>)
+  nameWithType.vb: OciAddressCheckedConnector.New(Func(Of DnsEndPoint, IPAddress, Boolean))
+- uid: Mauve.Oci.OciAddressCheckedConnector.#ctor*
+  name: OciAddressCheckedConnector
+  href: api/Mauve.Oci.OciAddressCheckedConnector.html#Mauve_Oci_OciAddressCheckedConnector__ctor_
+  commentId: Overload:Mauve.Oci.OciAddressCheckedConnector.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.OciAddressCheckedConnector.OciAddressCheckedConnector
+  fullName.vb: Mauve.Oci.OciAddressCheckedConnector.New
+  nameWithType: OciAddressCheckedConnector.OciAddressCheckedConnector
+  nameWithType.vb: OciAddressCheckedConnector.New
+- uid: Mauve.Oci.OciAddressCheckedConnector.ConnectAsync(System.Net.Http.SocketsHttpConnectionContext,System.Threading.CancellationToken)
+  name: ConnectAsync(SocketsHttpConnectionContext, CancellationToken)
+  href: api/Mauve.Oci.OciAddressCheckedConnector.html#Mauve_Oci_OciAddressCheckedConnector_ConnectAsync_System_Net_Http_SocketsHttpConnectionContext_System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.OciAddressCheckedConnector.ConnectAsync(System.Net.Http.SocketsHttpConnectionContext,System.Threading.CancellationToken)
+  fullName: Mauve.Oci.OciAddressCheckedConnector.ConnectAsync(System.Net.Http.SocketsHttpConnectionContext, System.Threading.CancellationToken)
+  nameWithType: OciAddressCheckedConnector.ConnectAsync(SocketsHttpConnectionContext, CancellationToken)
+- uid: Mauve.Oci.OciAddressCheckedConnector.ConnectAsync*
+  name: ConnectAsync
+  href: api/Mauve.Oci.OciAddressCheckedConnector.html#Mauve_Oci_OciAddressCheckedConnector_ConnectAsync_
+  commentId: Overload:Mauve.Oci.OciAddressCheckedConnector.ConnectAsync
+  fullName: Mauve.Oci.OciAddressCheckedConnector.ConnectAsync
+  nameWithType: OciAddressCheckedConnector.ConnectAsync
+- uid: Mauve.Oci.OciAnonymousPullSession
+  name: OciAnonymousPullSession
+  href: api/Mauve.Oci.OciAnonymousPullSession.html
+  commentId: T:Mauve.Oci.OciAnonymousPullSession
+  fullName: Mauve.Oci.OciAnonymousPullSession
+  nameWithType: OciAnonymousPullSession
+- uid: Mauve.Oci.OciAnonymousPullSession.#ctor(Mauve.Oci.OciRegistryTransport,System.String,System.Func{System.Uri,System.Boolean})
+  name: OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>)
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession__ctor_Mauve_Oci_OciRegistryTransport_System_String_System_Func_System_Uri_System_Boolean__
+  commentId: M:Mauve.Oci.OciAnonymousPullSession.#ctor(Mauve.Oci.OciRegistryTransport,System.String,System.Func{System.Uri,System.Boolean})
+  name.vb: New(OciRegistryTransport, String, Func(Of Uri, Boolean))
+  fullName: Mauve.Oci.OciAnonymousPullSession.OciAnonymousPullSession(Mauve.Oci.OciRegistryTransport, string, System.Func<System.Uri, bool>)
+  fullName.vb: Mauve.Oci.OciAnonymousPullSession.New(Mauve.Oci.OciRegistryTransport, String, System.Func(Of System.Uri, Boolean))
+  nameWithType: OciAnonymousPullSession.OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>)
+  nameWithType.vb: OciAnonymousPullSession.New(OciRegistryTransport, String, Func(Of Uri, Boolean))
+- uid: Mauve.Oci.OciAnonymousPullSession.#ctor(Mauve.Oci.OciRegistryTransport,System.String,System.Func{System.Uri,System.Boolean},System.Int32)
+  name: OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int)
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession__ctor_Mauve_Oci_OciRegistryTransport_System_String_System_Func_System_Uri_System_Boolean__System_Int32_
+  commentId: M:Mauve.Oci.OciAnonymousPullSession.#ctor(Mauve.Oci.OciRegistryTransport,System.String,System.Func{System.Uri,System.Boolean},System.Int32)
+  name.vb: New(OciRegistryTransport, String, Func(Of Uri, Boolean), Integer)
+  fullName: Mauve.Oci.OciAnonymousPullSession.OciAnonymousPullSession(Mauve.Oci.OciRegistryTransport, string, System.Func<System.Uri, bool>, int)
+  fullName.vb: Mauve.Oci.OciAnonymousPullSession.New(Mauve.Oci.OciRegistryTransport, String, System.Func(Of System.Uri, Boolean), Integer)
+  nameWithType: OciAnonymousPullSession.OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int)
+  nameWithType.vb: OciAnonymousPullSession.New(OciRegistryTransport, String, Func(Of Uri, Boolean), Integer)
+- uid: Mauve.Oci.OciAnonymousPullSession.#ctor(Mauve.Oci.OciRegistryTransport,System.String,System.Func{System.Uri,System.Boolean},System.Int32,System.TimeSpan)
+  name: OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int, TimeSpan)
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession__ctor_Mauve_Oci_OciRegistryTransport_System_String_System_Func_System_Uri_System_Boolean__System_Int32_System_TimeSpan_
+  commentId: M:Mauve.Oci.OciAnonymousPullSession.#ctor(Mauve.Oci.OciRegistryTransport,System.String,System.Func{System.Uri,System.Boolean},System.Int32,System.TimeSpan)
+  name.vb: New(OciRegistryTransport, String, Func(Of Uri, Boolean), Integer, TimeSpan)
+  fullName: Mauve.Oci.OciAnonymousPullSession.OciAnonymousPullSession(Mauve.Oci.OciRegistryTransport, string, System.Func<System.Uri, bool>, int, System.TimeSpan)
+  fullName.vb: Mauve.Oci.OciAnonymousPullSession.New(Mauve.Oci.OciRegistryTransport, String, System.Func(Of System.Uri, Boolean), Integer, System.TimeSpan)
+  nameWithType: OciAnonymousPullSession.OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int, TimeSpan)
+  nameWithType.vb: OciAnonymousPullSession.New(OciRegistryTransport, String, Func(Of Uri, Boolean), Integer, TimeSpan)
+- uid: Mauve.Oci.OciAnonymousPullSession.#ctor(Mauve.Oci.OciRegistryTransport,System.String,System.Func{System.Uri,System.Boolean},System.Int32,System.TimeSpan,System.TimeSpan)
+  name: OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int, TimeSpan, TimeSpan)
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession__ctor_Mauve_Oci_OciRegistryTransport_System_String_System_Func_System_Uri_System_Boolean__System_Int32_System_TimeSpan_System_TimeSpan_
+  commentId: M:Mauve.Oci.OciAnonymousPullSession.#ctor(Mauve.Oci.OciRegistryTransport,System.String,System.Func{System.Uri,System.Boolean},System.Int32,System.TimeSpan,System.TimeSpan)
+  name.vb: New(OciRegistryTransport, String, Func(Of Uri, Boolean), Integer, TimeSpan, TimeSpan)
+  fullName: Mauve.Oci.OciAnonymousPullSession.OciAnonymousPullSession(Mauve.Oci.OciRegistryTransport, string, System.Func<System.Uri, bool>, int, System.TimeSpan, System.TimeSpan)
+  fullName.vb: Mauve.Oci.OciAnonymousPullSession.New(Mauve.Oci.OciRegistryTransport, String, System.Func(Of System.Uri, Boolean), Integer, System.TimeSpan, System.TimeSpan)
+  nameWithType: OciAnonymousPullSession.OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int, TimeSpan, TimeSpan)
+  nameWithType.vb: OciAnonymousPullSession.New(OciRegistryTransport, String, Func(Of Uri, Boolean), Integer, TimeSpan, TimeSpan)
+- uid: Mauve.Oci.OciAnonymousPullSession.#ctor*
+  name: OciAnonymousPullSession
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession__ctor_
+  commentId: Overload:Mauve.Oci.OciAnonymousPullSession.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.OciAnonymousPullSession.OciAnonymousPullSession
+  fullName.vb: Mauve.Oci.OciAnonymousPullSession.New
+  nameWithType: OciAnonymousPullSession.OciAnonymousPullSession
+  nameWithType.vb: OciAnonymousPullSession.New
+- uid: Mauve.Oci.OciAnonymousPullSession.GetAsync(System.String,Mauve.Oci.OciRegistryRequestKind,System.Threading.CancellationToken)
+  name: GetAsync(string, OciRegistryRequestKind, CancellationToken)
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession_GetAsync_System_String_Mauve_Oci_OciRegistryRequestKind_System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.OciAnonymousPullSession.GetAsync(System.String,Mauve.Oci.OciRegistryRequestKind,System.Threading.CancellationToken)
+  name.vb: GetAsync(String, OciRegistryRequestKind, CancellationToken)
+  fullName: Mauve.Oci.OciAnonymousPullSession.GetAsync(string, Mauve.Oci.OciRegistryRequestKind, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.OciAnonymousPullSession.GetAsync(String, Mauve.Oci.OciRegistryRequestKind, System.Threading.CancellationToken)
+  nameWithType: OciAnonymousPullSession.GetAsync(string, OciRegistryRequestKind, CancellationToken)
+  nameWithType.vb: OciAnonymousPullSession.GetAsync(String, OciRegistryRequestKind, CancellationToken)
+- uid: Mauve.Oci.OciAnonymousPullSession.GetAsync*
+  name: GetAsync
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession_GetAsync_
+  commentId: Overload:Mauve.Oci.OciAnonymousPullSession.GetAsync
+  fullName: Mauve.Oci.OciAnonymousPullSession.GetAsync
+  nameWithType: OciAnonymousPullSession.GetAsync
+- uid: Mauve.Oci.OciAnonymousPullSession.ResolveImageMetadataAsync(System.String,Mauve.Oci.OciPlatform,System.Threading.CancellationToken)
+  name: ResolveImageMetadataAsync(string, OciPlatform, CancellationToken)
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession_ResolveImageMetadataAsync_System_String_Mauve_Oci_OciPlatform_System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.OciAnonymousPullSession.ResolveImageMetadataAsync(System.String,Mauve.Oci.OciPlatform,System.Threading.CancellationToken)
+  name.vb: ResolveImageMetadataAsync(String, OciPlatform, CancellationToken)
+  fullName: Mauve.Oci.OciAnonymousPullSession.ResolveImageMetadataAsync(string, Mauve.Oci.OciPlatform, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.OciAnonymousPullSession.ResolveImageMetadataAsync(String, Mauve.Oci.OciPlatform, System.Threading.CancellationToken)
+  nameWithType: OciAnonymousPullSession.ResolveImageMetadataAsync(string, OciPlatform, CancellationToken)
+  nameWithType.vb: OciAnonymousPullSession.ResolveImageMetadataAsync(String, OciPlatform, CancellationToken)
+- uid: Mauve.Oci.OciAnonymousPullSession.ResolveImageMetadataAsync*
+  name: ResolveImageMetadataAsync
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession_ResolveImageMetadataAsync_
+  commentId: Overload:Mauve.Oci.OciAnonymousPullSession.ResolveImageMetadataAsync
+  fullName: Mauve.Oci.OciAnonymousPullSession.ResolveImageMetadataAsync
+  nameWithType: OciAnonymousPullSession.ResolveImageMetadataAsync
+- uid: Mauve.Oci.OciAnonymousPullSession.ResolveManifestAsync(System.String,Mauve.Oci.OciPlatform,System.Threading.CancellationToken)
+  name: ResolveManifestAsync(string, OciPlatform, CancellationToken)
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession_ResolveManifestAsync_System_String_Mauve_Oci_OciPlatform_System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.OciAnonymousPullSession.ResolveManifestAsync(System.String,Mauve.Oci.OciPlatform,System.Threading.CancellationToken)
+  name.vb: ResolveManifestAsync(String, OciPlatform, CancellationToken)
+  fullName: Mauve.Oci.OciAnonymousPullSession.ResolveManifestAsync(string, Mauve.Oci.OciPlatform, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.OciAnonymousPullSession.ResolveManifestAsync(String, Mauve.Oci.OciPlatform, System.Threading.CancellationToken)
+  nameWithType: OciAnonymousPullSession.ResolveManifestAsync(string, OciPlatform, CancellationToken)
+  nameWithType.vb: OciAnonymousPullSession.ResolveManifestAsync(String, OciPlatform, CancellationToken)
+- uid: Mauve.Oci.OciAnonymousPullSession.ResolveManifestAsync*
+  name: ResolveManifestAsync
+  href: api/Mauve.Oci.OciAnonymousPullSession.html#Mauve_Oci_OciAnonymousPullSession_ResolveManifestAsync_
+  commentId: Overload:Mauve.Oci.OciAnonymousPullSession.ResolveManifestAsync
+  fullName: Mauve.Oci.OciAnonymousPullSession.ResolveManifestAsync
+  nameWithType: OciAnonymousPullSession.ResolveManifestAsync
+- uid: Mauve.Oci.OciBasicChallenge
+  name: OciBasicChallenge
+  href: api/Mauve.Oci.OciBasicChallenge.html
+  commentId: T:Mauve.Oci.OciBasicChallenge
+  fullName: Mauve.Oci.OciBasicChallenge
+  nameWithType: OciBasicChallenge
+- uid: Mauve.Oci.OciBasicChallenge.#ctor(System.String)
+  name: OciBasicChallenge(string)
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge__ctor_System_String_
+  commentId: M:Mauve.Oci.OciBasicChallenge.#ctor(System.String)
+  name.vb: New(String)
+  fullName: Mauve.Oci.OciBasicChallenge.OciBasicChallenge(string)
+  fullName.vb: Mauve.Oci.OciBasicChallenge.New(String)
+  nameWithType: OciBasicChallenge.OciBasicChallenge(string)
+  nameWithType.vb: OciBasicChallenge.New(String)
+- uid: Mauve.Oci.OciBasicChallenge.#ctor*
+  name: OciBasicChallenge
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge__ctor_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.OciBasicChallenge.OciBasicChallenge
+  fullName.vb: Mauve.Oci.OciBasicChallenge.New
+  nameWithType: OciBasicChallenge.OciBasicChallenge
+  nameWithType.vb: OciBasicChallenge.New
+- uid: Mauve.Oci.OciBasicChallenge.Deconstruct(System.String@)
+  name: Deconstruct(out string)
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Deconstruct_System_String__
+  commentId: M:Mauve.Oci.OciBasicChallenge.Deconstruct(System.String@)
+  name.vb: Deconstruct(String)
+  fullName: Mauve.Oci.OciBasicChallenge.Deconstruct(out string)
+  fullName.vb: Mauve.Oci.OciBasicChallenge.Deconstruct(String)
+  nameWithType: OciBasicChallenge.Deconstruct(out string)
+  nameWithType.vb: OciBasicChallenge.Deconstruct(String)
+- uid: Mauve.Oci.OciBasicChallenge.Deconstruct*
+  name: Deconstruct
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Deconstruct_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.Deconstruct
+  fullName: Mauve.Oci.OciBasicChallenge.Deconstruct
+  nameWithType: OciBasicChallenge.Deconstruct
+- uid: Mauve.Oci.OciBasicChallenge.Equals(Mauve.Oci.OciBasicChallenge)
+  name: Equals(OciBasicChallenge?)
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Equals_Mauve_Oci_OciBasicChallenge_
+  commentId: M:Mauve.Oci.OciBasicChallenge.Equals(Mauve.Oci.OciBasicChallenge)
+  name.vb: Equals(OciBasicChallenge)
+  fullName: Mauve.Oci.OciBasicChallenge.Equals(Mauve.Oci.OciBasicChallenge?)
+  fullName.vb: Mauve.Oci.OciBasicChallenge.Equals(Mauve.Oci.OciBasicChallenge)
+  nameWithType: OciBasicChallenge.Equals(OciBasicChallenge?)
+  nameWithType.vb: OciBasicChallenge.Equals(OciBasicChallenge)
+- uid: Mauve.Oci.OciBasicChallenge.Equals(System.Object)
+  name: Equals(object?)
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Equals_System_Object_
+  commentId: M:Mauve.Oci.OciBasicChallenge.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: Mauve.Oci.OciBasicChallenge.Equals(object?)
+  fullName.vb: Mauve.Oci.OciBasicChallenge.Equals(Object)
+  nameWithType: OciBasicChallenge.Equals(object?)
+  nameWithType.vb: OciBasicChallenge.Equals(Object)
+- uid: Mauve.Oci.OciBasicChallenge.Equals*
+  name: Equals
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Equals_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.Equals
+  fullName: Mauve.Oci.OciBasicChallenge.Equals
+  nameWithType: OciBasicChallenge.Equals
+- uid: Mauve.Oci.OciBasicChallenge.GetHashCode
+  name: GetHashCode()
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_GetHashCode
+  commentId: M:Mauve.Oci.OciBasicChallenge.GetHashCode
+  fullName: Mauve.Oci.OciBasicChallenge.GetHashCode()
+  nameWithType: OciBasicChallenge.GetHashCode()
+- uid: Mauve.Oci.OciBasicChallenge.GetHashCode*
+  name: GetHashCode
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_GetHashCode_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.GetHashCode
+  fullName: Mauve.Oci.OciBasicChallenge.GetHashCode
+  nameWithType: OciBasicChallenge.GetHashCode
+- uid: Mauve.Oci.OciBasicChallenge.Parse(System.String)
+  name: Parse(string)
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Parse_System_String_
+  commentId: M:Mauve.Oci.OciBasicChallenge.Parse(System.String)
+  name.vb: Parse(String)
+  fullName: Mauve.Oci.OciBasicChallenge.Parse(string)
+  fullName.vb: Mauve.Oci.OciBasicChallenge.Parse(String)
+  nameWithType: OciBasicChallenge.Parse(string)
+  nameWithType.vb: OciBasicChallenge.Parse(String)
+- uid: Mauve.Oci.OciBasicChallenge.Parse*
+  name: Parse
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Parse_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.Parse
+  fullName: Mauve.Oci.OciBasicChallenge.Parse
+  nameWithType: OciBasicChallenge.Parse
+- uid: Mauve.Oci.OciBasicChallenge.Realm
+  name: Realm
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Realm
+  commentId: P:Mauve.Oci.OciBasicChallenge.Realm
+  fullName: Mauve.Oci.OciBasicChallenge.Realm
+  nameWithType: OciBasicChallenge.Realm
+- uid: Mauve.Oci.OciBasicChallenge.Realm*
+  name: Realm
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_Realm_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.Realm
+  fullName: Mauve.Oci.OciBasicChallenge.Realm
+  nameWithType: OciBasicChallenge.Realm
+- uid: Mauve.Oci.OciBasicChallenge.ToString
+  name: ToString()
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_ToString
+  commentId: M:Mauve.Oci.OciBasicChallenge.ToString
+  fullName: Mauve.Oci.OciBasicChallenge.ToString()
+  nameWithType: OciBasicChallenge.ToString()
+- uid: Mauve.Oci.OciBasicChallenge.ToString*
+  name: ToString
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_ToString_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.ToString
+  fullName: Mauve.Oci.OciBasicChallenge.ToString
+  nameWithType: OciBasicChallenge.ToString
+- uid: Mauve.Oci.OciBasicChallenge.op_Equality(Mauve.Oci.OciBasicChallenge,Mauve.Oci.OciBasicChallenge)
+  name: operator ==(OciBasicChallenge?, OciBasicChallenge?)
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_op_Equality_Mauve_Oci_OciBasicChallenge_Mauve_Oci_OciBasicChallenge_
+  commentId: M:Mauve.Oci.OciBasicChallenge.op_Equality(Mauve.Oci.OciBasicChallenge,Mauve.Oci.OciBasicChallenge)
+  name.vb: =(OciBasicChallenge, OciBasicChallenge)
+  fullName: Mauve.Oci.OciBasicChallenge.operator ==(Mauve.Oci.OciBasicChallenge?, Mauve.Oci.OciBasicChallenge?)
+  fullName.vb: Mauve.Oci.OciBasicChallenge.=(Mauve.Oci.OciBasicChallenge, Mauve.Oci.OciBasicChallenge)
+  nameWithType: OciBasicChallenge.operator ==(OciBasicChallenge?, OciBasicChallenge?)
+  nameWithType.vb: OciBasicChallenge.=(OciBasicChallenge, OciBasicChallenge)
+- uid: Mauve.Oci.OciBasicChallenge.op_Equality*
+  name: operator ==
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_op_Equality_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.op_Equality
+  name.vb: =
+  fullName: Mauve.Oci.OciBasicChallenge.operator ==
+  fullName.vb: Mauve.Oci.OciBasicChallenge.=
+  nameWithType: OciBasicChallenge.operator ==
+  nameWithType.vb: OciBasicChallenge.=
+- uid: Mauve.Oci.OciBasicChallenge.op_Inequality(Mauve.Oci.OciBasicChallenge,Mauve.Oci.OciBasicChallenge)
+  name: operator !=(OciBasicChallenge?, OciBasicChallenge?)
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_op_Inequality_Mauve_Oci_OciBasicChallenge_Mauve_Oci_OciBasicChallenge_
+  commentId: M:Mauve.Oci.OciBasicChallenge.op_Inequality(Mauve.Oci.OciBasicChallenge,Mauve.Oci.OciBasicChallenge)
+  name.vb: <>(OciBasicChallenge, OciBasicChallenge)
+  fullName: Mauve.Oci.OciBasicChallenge.operator !=(Mauve.Oci.OciBasicChallenge?, Mauve.Oci.OciBasicChallenge?)
+  fullName.vb: Mauve.Oci.OciBasicChallenge.<>(Mauve.Oci.OciBasicChallenge, Mauve.Oci.OciBasicChallenge)
+  nameWithType: OciBasicChallenge.operator !=(OciBasicChallenge?, OciBasicChallenge?)
+  nameWithType.vb: OciBasicChallenge.<>(OciBasicChallenge, OciBasicChallenge)
+- uid: Mauve.Oci.OciBasicChallenge.op_Inequality*
+  name: operator !=
+  href: api/Mauve.Oci.OciBasicChallenge.html#Mauve_Oci_OciBasicChallenge_op_Inequality_
+  commentId: Overload:Mauve.Oci.OciBasicChallenge.op_Inequality
+  name.vb: <>
+  fullName: Mauve.Oci.OciBasicChallenge.operator !=
+  fullName.vb: Mauve.Oci.OciBasicChallenge.<>
+  nameWithType: OciBasicChallenge.operator !=
+  nameWithType.vb: OciBasicChallenge.<>
+- uid: Mauve.Oci.OciBearerChallenge
+  name: OciBearerChallenge
+  href: api/Mauve.Oci.OciBearerChallenge.html
+  commentId: T:Mauve.Oci.OciBearerChallenge
+  fullName: Mauve.Oci.OciBearerChallenge
+  nameWithType: OciBearerChallenge
+- uid: Mauve.Oci.OciBearerChallenge.#ctor(System.Uri,System.String,System.String)
+  name: OciBearerChallenge(Uri, string, string)
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge__ctor_System_Uri_System_String_System_String_
+  commentId: M:Mauve.Oci.OciBearerChallenge.#ctor(System.Uri,System.String,System.String)
+  name.vb: New(Uri, String, String)
+  fullName: Mauve.Oci.OciBearerChallenge.OciBearerChallenge(System.Uri, string, string)
+  fullName.vb: Mauve.Oci.OciBearerChallenge.New(System.Uri, String, String)
+  nameWithType: OciBearerChallenge.OciBearerChallenge(Uri, string, string)
+  nameWithType.vb: OciBearerChallenge.New(Uri, String, String)
+- uid: Mauve.Oci.OciBearerChallenge.#ctor*
+  name: OciBearerChallenge
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge__ctor_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.OciBearerChallenge.OciBearerChallenge
+  fullName.vb: Mauve.Oci.OciBearerChallenge.New
+  nameWithType: OciBearerChallenge.OciBearerChallenge
+  nameWithType.vb: OciBearerChallenge.New
+- uid: Mauve.Oci.OciBearerChallenge.CreateTokenUri
+  name: CreateTokenUri()
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_CreateTokenUri
+  commentId: M:Mauve.Oci.OciBearerChallenge.CreateTokenUri
+  fullName: Mauve.Oci.OciBearerChallenge.CreateTokenUri()
+  nameWithType: OciBearerChallenge.CreateTokenUri()
+- uid: Mauve.Oci.OciBearerChallenge.CreateTokenUri*
+  name: CreateTokenUri
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_CreateTokenUri_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.CreateTokenUri
+  fullName: Mauve.Oci.OciBearerChallenge.CreateTokenUri
+  nameWithType: OciBearerChallenge.CreateTokenUri
+- uid: Mauve.Oci.OciBearerChallenge.Deconstruct(System.Uri@,System.String@,System.String@)
+  name: Deconstruct(out Uri, out string, out string)
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Deconstruct_System_Uri__System_String__System_String__
+  commentId: M:Mauve.Oci.OciBearerChallenge.Deconstruct(System.Uri@,System.String@,System.String@)
+  name.vb: Deconstruct(Uri, String, String)
+  fullName: Mauve.Oci.OciBearerChallenge.Deconstruct(out System.Uri, out string, out string)
+  fullName.vb: Mauve.Oci.OciBearerChallenge.Deconstruct(System.Uri, String, String)
+  nameWithType: OciBearerChallenge.Deconstruct(out Uri, out string, out string)
+  nameWithType.vb: OciBearerChallenge.Deconstruct(Uri, String, String)
+- uid: Mauve.Oci.OciBearerChallenge.Deconstruct*
+  name: Deconstruct
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Deconstruct_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.Deconstruct
+  fullName: Mauve.Oci.OciBearerChallenge.Deconstruct
+  nameWithType: OciBearerChallenge.Deconstruct
+- uid: Mauve.Oci.OciBearerChallenge.Equals(Mauve.Oci.OciBearerChallenge)
+  name: Equals(OciBearerChallenge?)
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Equals_Mauve_Oci_OciBearerChallenge_
+  commentId: M:Mauve.Oci.OciBearerChallenge.Equals(Mauve.Oci.OciBearerChallenge)
+  name.vb: Equals(OciBearerChallenge)
+  fullName: Mauve.Oci.OciBearerChallenge.Equals(Mauve.Oci.OciBearerChallenge?)
+  fullName.vb: Mauve.Oci.OciBearerChallenge.Equals(Mauve.Oci.OciBearerChallenge)
+  nameWithType: OciBearerChallenge.Equals(OciBearerChallenge?)
+  nameWithType.vb: OciBearerChallenge.Equals(OciBearerChallenge)
+- uid: Mauve.Oci.OciBearerChallenge.Equals(System.Object)
+  name: Equals(object?)
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Equals_System_Object_
+  commentId: M:Mauve.Oci.OciBearerChallenge.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: Mauve.Oci.OciBearerChallenge.Equals(object?)
+  fullName.vb: Mauve.Oci.OciBearerChallenge.Equals(Object)
+  nameWithType: OciBearerChallenge.Equals(object?)
+  nameWithType.vb: OciBearerChallenge.Equals(Object)
+- uid: Mauve.Oci.OciBearerChallenge.Equals*
+  name: Equals
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Equals_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.Equals
+  fullName: Mauve.Oci.OciBearerChallenge.Equals
+  nameWithType: OciBearerChallenge.Equals
+- uid: Mauve.Oci.OciBearerChallenge.GetHashCode
+  name: GetHashCode()
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_GetHashCode
+  commentId: M:Mauve.Oci.OciBearerChallenge.GetHashCode
+  fullName: Mauve.Oci.OciBearerChallenge.GetHashCode()
+  nameWithType: OciBearerChallenge.GetHashCode()
+- uid: Mauve.Oci.OciBearerChallenge.GetHashCode*
+  name: GetHashCode
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_GetHashCode_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.GetHashCode
+  fullName: Mauve.Oci.OciBearerChallenge.GetHashCode
+  nameWithType: OciBearerChallenge.GetHashCode
+- uid: Mauve.Oci.OciBearerChallenge.MaximumHeaderBytes
+  name: MaximumHeaderBytes
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_MaximumHeaderBytes
+  commentId: F:Mauve.Oci.OciBearerChallenge.MaximumHeaderBytes
+  fullName: Mauve.Oci.OciBearerChallenge.MaximumHeaderBytes
+  nameWithType: OciBearerChallenge.MaximumHeaderBytes
+- uid: Mauve.Oci.OciBearerChallenge.MaximumParameters
+  name: MaximumParameters
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_MaximumParameters
+  commentId: F:Mauve.Oci.OciBearerChallenge.MaximumParameters
+  fullName: Mauve.Oci.OciBearerChallenge.MaximumParameters
+  nameWithType: OciBearerChallenge.MaximumParameters
+- uid: Mauve.Oci.OciBearerChallenge.Parse(System.String)
+  name: Parse(string)
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Parse_System_String_
+  commentId: M:Mauve.Oci.OciBearerChallenge.Parse(System.String)
+  name.vb: Parse(String)
+  fullName: Mauve.Oci.OciBearerChallenge.Parse(string)
+  fullName.vb: Mauve.Oci.OciBearerChallenge.Parse(String)
+  nameWithType: OciBearerChallenge.Parse(string)
+  nameWithType.vb: OciBearerChallenge.Parse(String)
+- uid: Mauve.Oci.OciBearerChallenge.Parse*
+  name: Parse
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Parse_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.Parse
+  fullName: Mauve.Oci.OciBearerChallenge.Parse
+  nameWithType: OciBearerChallenge.Parse
+- uid: Mauve.Oci.OciBearerChallenge.Realm
+  name: Realm
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Realm
+  commentId: P:Mauve.Oci.OciBearerChallenge.Realm
+  fullName: Mauve.Oci.OciBearerChallenge.Realm
+  nameWithType: OciBearerChallenge.Realm
+- uid: Mauve.Oci.OciBearerChallenge.Realm*
+  name: Realm
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Realm_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.Realm
+  fullName: Mauve.Oci.OciBearerChallenge.Realm
+  nameWithType: OciBearerChallenge.Realm
+- uid: Mauve.Oci.OciBearerChallenge.Scope
+  name: Scope
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Scope
+  commentId: P:Mauve.Oci.OciBearerChallenge.Scope
+  fullName: Mauve.Oci.OciBearerChallenge.Scope
+  nameWithType: OciBearerChallenge.Scope
+- uid: Mauve.Oci.OciBearerChallenge.Scope*
+  name: Scope
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Scope_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.Scope
+  fullName: Mauve.Oci.OciBearerChallenge.Scope
+  nameWithType: OciBearerChallenge.Scope
+- uid: Mauve.Oci.OciBearerChallenge.Service
+  name: Service
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Service
+  commentId: P:Mauve.Oci.OciBearerChallenge.Service
+  fullName: Mauve.Oci.OciBearerChallenge.Service
+  nameWithType: OciBearerChallenge.Service
+- uid: Mauve.Oci.OciBearerChallenge.Service*
+  name: Service
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_Service_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.Service
+  fullName: Mauve.Oci.OciBearerChallenge.Service
+  nameWithType: OciBearerChallenge.Service
+- uid: Mauve.Oci.OciBearerChallenge.ToString
+  name: ToString()
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_ToString
+  commentId: M:Mauve.Oci.OciBearerChallenge.ToString
+  fullName: Mauve.Oci.OciBearerChallenge.ToString()
+  nameWithType: OciBearerChallenge.ToString()
+- uid: Mauve.Oci.OciBearerChallenge.ToString*
+  name: ToString
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_ToString_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.ToString
+  fullName: Mauve.Oci.OciBearerChallenge.ToString
+  nameWithType: OciBearerChallenge.ToString
+- uid: Mauve.Oci.OciBearerChallenge.op_Equality(Mauve.Oci.OciBearerChallenge,Mauve.Oci.OciBearerChallenge)
+  name: operator ==(OciBearerChallenge?, OciBearerChallenge?)
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_op_Equality_Mauve_Oci_OciBearerChallenge_Mauve_Oci_OciBearerChallenge_
+  commentId: M:Mauve.Oci.OciBearerChallenge.op_Equality(Mauve.Oci.OciBearerChallenge,Mauve.Oci.OciBearerChallenge)
+  name.vb: =(OciBearerChallenge, OciBearerChallenge)
+  fullName: Mauve.Oci.OciBearerChallenge.operator ==(Mauve.Oci.OciBearerChallenge?, Mauve.Oci.OciBearerChallenge?)
+  fullName.vb: Mauve.Oci.OciBearerChallenge.=(Mauve.Oci.OciBearerChallenge, Mauve.Oci.OciBearerChallenge)
+  nameWithType: OciBearerChallenge.operator ==(OciBearerChallenge?, OciBearerChallenge?)
+  nameWithType.vb: OciBearerChallenge.=(OciBearerChallenge, OciBearerChallenge)
+- uid: Mauve.Oci.OciBearerChallenge.op_Equality*
+  name: operator ==
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_op_Equality_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.op_Equality
+  name.vb: =
+  fullName: Mauve.Oci.OciBearerChallenge.operator ==
+  fullName.vb: Mauve.Oci.OciBearerChallenge.=
+  nameWithType: OciBearerChallenge.operator ==
+  nameWithType.vb: OciBearerChallenge.=
+- uid: Mauve.Oci.OciBearerChallenge.op_Inequality(Mauve.Oci.OciBearerChallenge,Mauve.Oci.OciBearerChallenge)
+  name: operator !=(OciBearerChallenge?, OciBearerChallenge?)
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_op_Inequality_Mauve_Oci_OciBearerChallenge_Mauve_Oci_OciBearerChallenge_
+  commentId: M:Mauve.Oci.OciBearerChallenge.op_Inequality(Mauve.Oci.OciBearerChallenge,Mauve.Oci.OciBearerChallenge)
+  name.vb: <>(OciBearerChallenge, OciBearerChallenge)
+  fullName: Mauve.Oci.OciBearerChallenge.operator !=(Mauve.Oci.OciBearerChallenge?, Mauve.Oci.OciBearerChallenge?)
+  fullName.vb: Mauve.Oci.OciBearerChallenge.<>(Mauve.Oci.OciBearerChallenge, Mauve.Oci.OciBearerChallenge)
+  nameWithType: OciBearerChallenge.operator !=(OciBearerChallenge?, OciBearerChallenge?)
+  nameWithType.vb: OciBearerChallenge.<>(OciBearerChallenge, OciBearerChallenge)
+- uid: Mauve.Oci.OciBearerChallenge.op_Inequality*
+  name: operator !=
+  href: api/Mauve.Oci.OciBearerChallenge.html#Mauve_Oci_OciBearerChallenge_op_Inequality_
+  commentId: Overload:Mauve.Oci.OciBearerChallenge.op_Inequality
+  name.vb: <>
+  fullName: Mauve.Oci.OciBearerChallenge.operator !=
+  fullName.vb: Mauve.Oci.OciBearerChallenge.<>
+  nameWithType: OciBearerChallenge.operator !=
+  nameWithType.vb: OciBearerChallenge.<>
+- uid: Mauve.Oci.OciBlobRedirect
+  name: OciBlobRedirect
+  href: api/Mauve.Oci.OciBlobRedirect.html
+  commentId: T:Mauve.Oci.OciBlobRedirect
+  fullName: Mauve.Oci.OciBlobRedirect
+  nameWithType: OciBlobRedirect
+- uid: Mauve.Oci.OciBlobRedirect.AllowRegistryBearer
+  name: AllowRegistryBearer
+  href: api/Mauve.Oci.OciBlobRedirect.html#Mauve_Oci_OciBlobRedirect_AllowRegistryBearer
+  commentId: P:Mauve.Oci.OciBlobRedirect.AllowRegistryBearer
+  fullName: Mauve.Oci.OciBlobRedirect.AllowRegistryBearer
+  nameWithType: OciBlobRedirect.AllowRegistryBearer
+- uid: Mauve.Oci.OciBlobRedirect.AllowRegistryBearer*
+  name: AllowRegistryBearer
+  href: api/Mauve.Oci.OciBlobRedirect.html#Mauve_Oci_OciBlobRedirect_AllowRegistryBearer_
+  commentId: Overload:Mauve.Oci.OciBlobRedirect.AllowRegistryBearer
+  fullName: Mauve.Oci.OciBlobRedirect.AllowRegistryBearer
+  nameWithType: OciBlobRedirect.AllowRegistryBearer
+- uid: Mauve.Oci.OciBlobRedirect.Resolve(System.Uri,System.Uri,System.Uri)
+  name: Resolve(Uri, Uri?, Uri)
+  href: api/Mauve.Oci.OciBlobRedirect.html#Mauve_Oci_OciBlobRedirect_Resolve_System_Uri_System_Uri_System_Uri_
+  commentId: M:Mauve.Oci.OciBlobRedirect.Resolve(System.Uri,System.Uri,System.Uri)
+  name.vb: Resolve(Uri, Uri, Uri)
+  fullName: Mauve.Oci.OciBlobRedirect.Resolve(System.Uri, System.Uri?, System.Uri)
+  fullName.vb: Mauve.Oci.OciBlobRedirect.Resolve(System.Uri, System.Uri, System.Uri)
+  nameWithType: OciBlobRedirect.Resolve(Uri, Uri?, Uri)
+  nameWithType.vb: OciBlobRedirect.Resolve(Uri, Uri, Uri)
+- uid: Mauve.Oci.OciBlobRedirect.Resolve*
+  name: Resolve
+  href: api/Mauve.Oci.OciBlobRedirect.html#Mauve_Oci_OciBlobRedirect_Resolve_
+  commentId: Overload:Mauve.Oci.OciBlobRedirect.Resolve
+  fullName: Mauve.Oci.OciBlobRedirect.Resolve
+  nameWithType: OciBlobRedirect.Resolve
+- uid: Mauve.Oci.OciBlobRedirect.Target
+  name: Target
+  href: api/Mauve.Oci.OciBlobRedirect.html#Mauve_Oci_OciBlobRedirect_Target
+  commentId: P:Mauve.Oci.OciBlobRedirect.Target
+  fullName: Mauve.Oci.OciBlobRedirect.Target
+  nameWithType: OciBlobRedirect.Target
+- uid: Mauve.Oci.OciBlobRedirect.Target*
+  name: Target
+  href: api/Mauve.Oci.OciBlobRedirect.html#Mauve_Oci_OciBlobRedirect_Target_
+  commentId: Overload:Mauve.Oci.OciBlobRedirect.Target
+  fullName: Mauve.Oci.OciBlobRedirect.Target
+  nameWithType: OciBlobRedirect.Target
+- uid: Mauve.Oci.OciDescriptor
+  name: OciDescriptor
+  href: api/Mauve.Oci.OciDescriptor.html
+  commentId: T:Mauve.Oci.OciDescriptor
+  fullName: Mauve.Oci.OciDescriptor
+  nameWithType: OciDescriptor
+- uid: Mauve.Oci.OciDescriptor.#ctor(System.String,System.String,System.Int64)
+  name: OciDescriptor(string, string, long)
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor__ctor_System_String_System_String_System_Int64_
+  commentId: M:Mauve.Oci.OciDescriptor.#ctor(System.String,System.String,System.Int64)
+  name.vb: New(String, String, Long)
+  fullName: Mauve.Oci.OciDescriptor.OciDescriptor(string, string, long)
+  fullName.vb: Mauve.Oci.OciDescriptor.New(String, String, Long)
+  nameWithType: OciDescriptor.OciDescriptor(string, string, long)
+  nameWithType.vb: OciDescriptor.New(String, String, Long)
+- uid: Mauve.Oci.OciDescriptor.#ctor*
+  name: OciDescriptor
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor__ctor_
+  commentId: Overload:Mauve.Oci.OciDescriptor.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.OciDescriptor.OciDescriptor
+  fullName.vb: Mauve.Oci.OciDescriptor.New
+  nameWithType: OciDescriptor.OciDescriptor
+  nameWithType.vb: OciDescriptor.New
+- uid: Mauve.Oci.OciDescriptor.Deconstruct(System.String@,System.String@,System.Int64@)
+  name: Deconstruct(out string, out string, out long)
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Deconstruct_System_String__System_String__System_Int64__
+  commentId: M:Mauve.Oci.OciDescriptor.Deconstruct(System.String@,System.String@,System.Int64@)
+  name.vb: Deconstruct(String, String, Long)
+  fullName: Mauve.Oci.OciDescriptor.Deconstruct(out string, out string, out long)
+  fullName.vb: Mauve.Oci.OciDescriptor.Deconstruct(String, String, Long)
+  nameWithType: OciDescriptor.Deconstruct(out string, out string, out long)
+  nameWithType.vb: OciDescriptor.Deconstruct(String, String, Long)
+- uid: Mauve.Oci.OciDescriptor.Deconstruct*
+  name: Deconstruct
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Deconstruct_
+  commentId: Overload:Mauve.Oci.OciDescriptor.Deconstruct
+  fullName: Mauve.Oci.OciDescriptor.Deconstruct
+  nameWithType: OciDescriptor.Deconstruct
+- uid: Mauve.Oci.OciDescriptor.Digest
+  name: Digest
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Digest
+  commentId: P:Mauve.Oci.OciDescriptor.Digest
+  fullName: Mauve.Oci.OciDescriptor.Digest
+  nameWithType: OciDescriptor.Digest
+- uid: Mauve.Oci.OciDescriptor.Digest*
+  name: Digest
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Digest_
+  commentId: Overload:Mauve.Oci.OciDescriptor.Digest
+  fullName: Mauve.Oci.OciDescriptor.Digest
+  nameWithType: OciDescriptor.Digest
+- uid: Mauve.Oci.OciDescriptor.Equals(Mauve.Oci.OciDescriptor)
+  name: Equals(OciDescriptor?)
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Equals_Mauve_Oci_OciDescriptor_
+  commentId: M:Mauve.Oci.OciDescriptor.Equals(Mauve.Oci.OciDescriptor)
+  name.vb: Equals(OciDescriptor)
+  fullName: Mauve.Oci.OciDescriptor.Equals(Mauve.Oci.OciDescriptor?)
+  fullName.vb: Mauve.Oci.OciDescriptor.Equals(Mauve.Oci.OciDescriptor)
+  nameWithType: OciDescriptor.Equals(OciDescriptor?)
+  nameWithType.vb: OciDescriptor.Equals(OciDescriptor)
+- uid: Mauve.Oci.OciDescriptor.Equals(System.Object)
+  name: Equals(object?)
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Equals_System_Object_
+  commentId: M:Mauve.Oci.OciDescriptor.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: Mauve.Oci.OciDescriptor.Equals(object?)
+  fullName.vb: Mauve.Oci.OciDescriptor.Equals(Object)
+  nameWithType: OciDescriptor.Equals(object?)
+  nameWithType.vb: OciDescriptor.Equals(Object)
+- uid: Mauve.Oci.OciDescriptor.Equals*
+  name: Equals
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Equals_
+  commentId: Overload:Mauve.Oci.OciDescriptor.Equals
+  fullName: Mauve.Oci.OciDescriptor.Equals
+  nameWithType: OciDescriptor.Equals
+- uid: Mauve.Oci.OciDescriptor.GetHashCode
+  name: GetHashCode()
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_GetHashCode
+  commentId: M:Mauve.Oci.OciDescriptor.GetHashCode
+  fullName: Mauve.Oci.OciDescriptor.GetHashCode()
+  nameWithType: OciDescriptor.GetHashCode()
+- uid: Mauve.Oci.OciDescriptor.GetHashCode*
+  name: GetHashCode
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_GetHashCode_
+  commentId: Overload:Mauve.Oci.OciDescriptor.GetHashCode
+  fullName: Mauve.Oci.OciDescriptor.GetHashCode
+  nameWithType: OciDescriptor.GetHashCode
+- uid: Mauve.Oci.OciDescriptor.MediaType
+  name: MediaType
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_MediaType
+  commentId: P:Mauve.Oci.OciDescriptor.MediaType
+  fullName: Mauve.Oci.OciDescriptor.MediaType
+  nameWithType: OciDescriptor.MediaType
+- uid: Mauve.Oci.OciDescriptor.MediaType*
+  name: MediaType
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_MediaType_
+  commentId: Overload:Mauve.Oci.OciDescriptor.MediaType
+  fullName: Mauve.Oci.OciDescriptor.MediaType
+  nameWithType: OciDescriptor.MediaType
+- uid: Mauve.Oci.OciDescriptor.Size
+  name: Size
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Size
+  commentId: P:Mauve.Oci.OciDescriptor.Size
+  fullName: Mauve.Oci.OciDescriptor.Size
+  nameWithType: OciDescriptor.Size
+- uid: Mauve.Oci.OciDescriptor.Size*
+  name: Size
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_Size_
+  commentId: Overload:Mauve.Oci.OciDescriptor.Size
+  fullName: Mauve.Oci.OciDescriptor.Size
+  nameWithType: OciDescriptor.Size
+- uid: Mauve.Oci.OciDescriptor.ToString
+  name: ToString()
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_ToString
+  commentId: M:Mauve.Oci.OciDescriptor.ToString
+  fullName: Mauve.Oci.OciDescriptor.ToString()
+  nameWithType: OciDescriptor.ToString()
+- uid: Mauve.Oci.OciDescriptor.ToString*
+  name: ToString
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_ToString_
+  commentId: Overload:Mauve.Oci.OciDescriptor.ToString
+  fullName: Mauve.Oci.OciDescriptor.ToString
+  nameWithType: OciDescriptor.ToString
+- uid: Mauve.Oci.OciDescriptor.op_Equality(Mauve.Oci.OciDescriptor,Mauve.Oci.OciDescriptor)
+  name: operator ==(OciDescriptor?, OciDescriptor?)
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_op_Equality_Mauve_Oci_OciDescriptor_Mauve_Oci_OciDescriptor_
+  commentId: M:Mauve.Oci.OciDescriptor.op_Equality(Mauve.Oci.OciDescriptor,Mauve.Oci.OciDescriptor)
+  name.vb: =(OciDescriptor, OciDescriptor)
+  fullName: Mauve.Oci.OciDescriptor.operator ==(Mauve.Oci.OciDescriptor?, Mauve.Oci.OciDescriptor?)
+  fullName.vb: Mauve.Oci.OciDescriptor.=(Mauve.Oci.OciDescriptor, Mauve.Oci.OciDescriptor)
+  nameWithType: OciDescriptor.operator ==(OciDescriptor?, OciDescriptor?)
+  nameWithType.vb: OciDescriptor.=(OciDescriptor, OciDescriptor)
+- uid: Mauve.Oci.OciDescriptor.op_Equality*
+  name: operator ==
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_op_Equality_
+  commentId: Overload:Mauve.Oci.OciDescriptor.op_Equality
+  name.vb: =
+  fullName: Mauve.Oci.OciDescriptor.operator ==
+  fullName.vb: Mauve.Oci.OciDescriptor.=
+  nameWithType: OciDescriptor.operator ==
+  nameWithType.vb: OciDescriptor.=
+- uid: Mauve.Oci.OciDescriptor.op_Inequality(Mauve.Oci.OciDescriptor,Mauve.Oci.OciDescriptor)
+  name: operator !=(OciDescriptor?, OciDescriptor?)
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_op_Inequality_Mauve_Oci_OciDescriptor_Mauve_Oci_OciDescriptor_
+  commentId: M:Mauve.Oci.OciDescriptor.op_Inequality(Mauve.Oci.OciDescriptor,Mauve.Oci.OciDescriptor)
+  name.vb: <>(OciDescriptor, OciDescriptor)
+  fullName: Mauve.Oci.OciDescriptor.operator !=(Mauve.Oci.OciDescriptor?, Mauve.Oci.OciDescriptor?)
+  fullName.vb: Mauve.Oci.OciDescriptor.<>(Mauve.Oci.OciDescriptor, Mauve.Oci.OciDescriptor)
+  nameWithType: OciDescriptor.operator !=(OciDescriptor?, OciDescriptor?)
+  nameWithType.vb: OciDescriptor.<>(OciDescriptor, OciDescriptor)
+- uid: Mauve.Oci.OciDescriptor.op_Inequality*
+  name: operator !=
+  href: api/Mauve.Oci.OciDescriptor.html#Mauve_Oci_OciDescriptor_op_Inequality_
+  commentId: Overload:Mauve.Oci.OciDescriptor.op_Inequality
+  name.vb: <>
+  fullName: Mauve.Oci.OciDescriptor.operator !=
+  fullName.vb: Mauve.Oci.OciDescriptor.<>
+  nameWithType: OciDescriptor.operator !=
+  nameWithType.vb: OciDescriptor.<>
+- uid: Mauve.Oci.OciDigest
+  name: OciDigest
+  href: api/Mauve.Oci.OciDigest.html
+  commentId: T:Mauve.Oci.OciDigest
+  fullName: Mauve.Oci.OciDigest
+  nameWithType: OciDigest
+- uid: Mauve.Oci.OciDigest.Validate(System.String)
+  name: Validate(string)
+  href: api/Mauve.Oci.OciDigest.html#Mauve_Oci_OciDigest_Validate_System_String_
+  commentId: M:Mauve.Oci.OciDigest.Validate(System.String)
+  name.vb: Validate(String)
+  fullName: Mauve.Oci.OciDigest.Validate(string)
+  fullName.vb: Mauve.Oci.OciDigest.Validate(String)
+  nameWithType: OciDigest.Validate(string)
+  nameWithType.vb: OciDigest.Validate(String)
+- uid: Mauve.Oci.OciDigest.Validate*
+  name: Validate
+  href: api/Mauve.Oci.OciDigest.html#Mauve_Oci_OciDigest_Validate_
+  commentId: Overload:Mauve.Oci.OciDigest.Validate
+  fullName: Mauve.Oci.OciDigest.Validate
+  nameWithType: OciDigest.Validate
+- uid: Mauve.Oci.OciDigest.Verify(System.ReadOnlySpan{System.Byte},System.String)
+  name: Verify(ReadOnlySpan<byte>, string)
+  href: api/Mauve.Oci.OciDigest.html#Mauve_Oci_OciDigest_Verify_System_ReadOnlySpan_System_Byte__System_String_
+  commentId: M:Mauve.Oci.OciDigest.Verify(System.ReadOnlySpan{System.Byte},System.String)
+  name.vb: Verify(ReadOnlySpan(Of Byte), String)
+  fullName: Mauve.Oci.OciDigest.Verify(System.ReadOnlySpan<byte>, string)
+  fullName.vb: Mauve.Oci.OciDigest.Verify(System.ReadOnlySpan(Of Byte), String)
+  nameWithType: OciDigest.Verify(ReadOnlySpan<byte>, string)
+  nameWithType.vb: OciDigest.Verify(ReadOnlySpan(Of Byte), String)
+- uid: Mauve.Oci.OciDigest.Verify*
+  name: Verify
+  href: api/Mauve.Oci.OciDigest.html#Mauve_Oci_OciDigest_Verify_
+  commentId: Overload:Mauve.Oci.OciDigest.Verify
+  fullName: Mauve.Oci.OciDigest.Verify
+  nameWithType: OciDigest.Verify
+- uid: Mauve.Oci.OciImageConfig
+  name: OciImageConfig
+  href: api/Mauve.Oci.OciImageConfig.html
+  commentId: T:Mauve.Oci.OciImageConfig
+  fullName: Mauve.Oci.OciImageConfig
+  nameWithType: OciImageConfig
+- uid: Mauve.Oci.OciImageConfig.DiffIds
+  name: DiffIds
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_DiffIds
+  commentId: P:Mauve.Oci.OciImageConfig.DiffIds
+  fullName: Mauve.Oci.OciImageConfig.DiffIds
+  nameWithType: OciImageConfig.DiffIds
+- uid: Mauve.Oci.OciImageConfig.DiffIds*
+  name: DiffIds
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_DiffIds_
+  commentId: Overload:Mauve.Oci.OciImageConfig.DiffIds
+  fullName: Mauve.Oci.OciImageConfig.DiffIds
+  nameWithType: OciImageConfig.DiffIds
+- uid: Mauve.Oci.OciImageConfig.Environment
+  name: Environment
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_Environment
+  commentId: P:Mauve.Oci.OciImageConfig.Environment
+  fullName: Mauve.Oci.OciImageConfig.Environment
+  nameWithType: OciImageConfig.Environment
+- uid: Mauve.Oci.OciImageConfig.Environment*
+  name: Environment
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_Environment_
+  commentId: Overload:Mauve.Oci.OciImageConfig.Environment
+  fullName: Mauve.Oci.OciImageConfig.Environment
+  nameWithType: OciImageConfig.Environment
+- uid: Mauve.Oci.OciImageConfig.MaximumBytes
+  name: MaximumBytes
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_MaximumBytes
+  commentId: F:Mauve.Oci.OciImageConfig.MaximumBytes
+  fullName: Mauve.Oci.OciImageConfig.MaximumBytes
+  nameWithType: OciImageConfig.MaximumBytes
+- uid: Mauve.Oci.OciImageConfig.MaximumLayers
+  name: MaximumLayers
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_MaximumLayers
+  commentId: F:Mauve.Oci.OciImageConfig.MaximumLayers
+  fullName: Mauve.Oci.OciImageConfig.MaximumLayers
+  nameWithType: OciImageConfig.MaximumLayers
+- uid: Mauve.Oci.OciImageConfig.Parse(System.ReadOnlyMemory{System.Byte},Mauve.Oci.OciPlatform,System.Int32)
+  name: Parse(ReadOnlyMemory<byte>, OciPlatform, int)
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_Parse_System_ReadOnlyMemory_System_Byte__Mauve_Oci_OciPlatform_System_Int32_
+  commentId: M:Mauve.Oci.OciImageConfig.Parse(System.ReadOnlyMemory{System.Byte},Mauve.Oci.OciPlatform,System.Int32)
+  name.vb: Parse(ReadOnlyMemory(Of Byte), OciPlatform, Integer)
+  fullName: Mauve.Oci.OciImageConfig.Parse(System.ReadOnlyMemory<byte>, Mauve.Oci.OciPlatform, int)
+  fullName.vb: Mauve.Oci.OciImageConfig.Parse(System.ReadOnlyMemory(Of Byte), Mauve.Oci.OciPlatform, Integer)
+  nameWithType: OciImageConfig.Parse(ReadOnlyMemory<byte>, OciPlatform, int)
+  nameWithType.vb: OciImageConfig.Parse(ReadOnlyMemory(Of Byte), OciPlatform, Integer)
+- uid: Mauve.Oci.OciImageConfig.Parse*
+  name: Parse
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_Parse_
+  commentId: Overload:Mauve.Oci.OciImageConfig.Parse
+  fullName: Mauve.Oci.OciImageConfig.Parse
+  nameWithType: OciImageConfig.Parse
+- uid: Mauve.Oci.OciImageConfig.Platform
+  name: Platform
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_Platform
+  commentId: P:Mauve.Oci.OciImageConfig.Platform
+  fullName: Mauve.Oci.OciImageConfig.Platform
+  nameWithType: OciImageConfig.Platform
+- uid: Mauve.Oci.OciImageConfig.Platform*
+  name: Platform
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_Platform_
+  commentId: Overload:Mauve.Oci.OciImageConfig.Platform
+  fullName: Mauve.Oci.OciImageConfig.Platform
+  nameWithType: OciImageConfig.Platform
+- uid: Mauve.Oci.OciImageConfig.WorkingDirectory
+  name: WorkingDirectory
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_WorkingDirectory
+  commentId: P:Mauve.Oci.OciImageConfig.WorkingDirectory
+  fullName: Mauve.Oci.OciImageConfig.WorkingDirectory
+  nameWithType: OciImageConfig.WorkingDirectory
+- uid: Mauve.Oci.OciImageConfig.WorkingDirectory*
+  name: WorkingDirectory
+  href: api/Mauve.Oci.OciImageConfig.html#Mauve_Oci_OciImageConfig_WorkingDirectory_
+  commentId: Overload:Mauve.Oci.OciImageConfig.WorkingDirectory
+  fullName: Mauve.Oci.OciImageConfig.WorkingDirectory
+  nameWithType: OciImageConfig.WorkingDirectory
+- uid: Mauve.Oci.OciImageReference
+  name: OciImageReference
+  href: api/Mauve.Oci.OciImageReference.html
+  commentId: T:Mauve.Oci.OciImageReference
+  fullName: Mauve.Oci.OciImageReference
+  nameWithType: OciImageReference
+- uid: Mauve.Oci.OciImageReference.#ctor(System.String,System.String,System.String)
+  name: OciImageReference(string, string, string)
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference__ctor_System_String_System_String_System_String_
+  commentId: M:Mauve.Oci.OciImageReference.#ctor(System.String,System.String,System.String)
+  name.vb: New(String, String, String)
+  fullName: Mauve.Oci.OciImageReference.OciImageReference(string, string, string)
+  fullName.vb: Mauve.Oci.OciImageReference.New(String, String, String)
+  nameWithType: OciImageReference.OciImageReference(string, string, string)
+  nameWithType.vb: OciImageReference.New(String, String, String)
+- uid: Mauve.Oci.OciImageReference.#ctor*
+  name: OciImageReference
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference__ctor_
+  commentId: Overload:Mauve.Oci.OciImageReference.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.OciImageReference.OciImageReference
+  fullName.vb: Mauve.Oci.OciImageReference.New
+  nameWithType: OciImageReference.OciImageReference
+  nameWithType.vb: OciImageReference.New
+- uid: Mauve.Oci.OciImageReference.Algorithm
+  name: Algorithm
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Algorithm
+  commentId: P:Mauve.Oci.OciImageReference.Algorithm
+  fullName: Mauve.Oci.OciImageReference.Algorithm
+  nameWithType: OciImageReference.Algorithm
+- uid: Mauve.Oci.OciImageReference.Algorithm*
+  name: Algorithm
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Algorithm_
+  commentId: Overload:Mauve.Oci.OciImageReference.Algorithm
+  fullName: Mauve.Oci.OciImageReference.Algorithm
+  nameWithType: OciImageReference.Algorithm
+- uid: Mauve.Oci.OciImageReference.Deconstruct(System.String@,System.String@,System.String@)
+  name: Deconstruct(out string, out string, out string)
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Deconstruct_System_String__System_String__System_String__
+  commentId: M:Mauve.Oci.OciImageReference.Deconstruct(System.String@,System.String@,System.String@)
+  name.vb: Deconstruct(String, String, String)
+  fullName: Mauve.Oci.OciImageReference.Deconstruct(out string, out string, out string)
+  fullName.vb: Mauve.Oci.OciImageReference.Deconstruct(String, String, String)
+  nameWithType: OciImageReference.Deconstruct(out string, out string, out string)
+  nameWithType.vb: OciImageReference.Deconstruct(String, String, String)
+- uid: Mauve.Oci.OciImageReference.Deconstruct*
+  name: Deconstruct
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Deconstruct_
+  commentId: Overload:Mauve.Oci.OciImageReference.Deconstruct
+  fullName: Mauve.Oci.OciImageReference.Deconstruct
+  nameWithType: OciImageReference.Deconstruct
+- uid: Mauve.Oci.OciImageReference.Digest
+  name: Digest
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Digest
+  commentId: P:Mauve.Oci.OciImageReference.Digest
+  fullName: Mauve.Oci.OciImageReference.Digest
+  nameWithType: OciImageReference.Digest
+- uid: Mauve.Oci.OciImageReference.Digest*
+  name: Digest
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Digest_
+  commentId: Overload:Mauve.Oci.OciImageReference.Digest
+  fullName: Mauve.Oci.OciImageReference.Digest
+  nameWithType: OciImageReference.Digest
+- uid: Mauve.Oci.OciImageReference.Equals(Mauve.Oci.OciImageReference)
+  name: Equals(OciImageReference?)
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Equals_Mauve_Oci_OciImageReference_
+  commentId: M:Mauve.Oci.OciImageReference.Equals(Mauve.Oci.OciImageReference)
+  name.vb: Equals(OciImageReference)
+  fullName: Mauve.Oci.OciImageReference.Equals(Mauve.Oci.OciImageReference?)
+  fullName.vb: Mauve.Oci.OciImageReference.Equals(Mauve.Oci.OciImageReference)
+  nameWithType: OciImageReference.Equals(OciImageReference?)
+  nameWithType.vb: OciImageReference.Equals(OciImageReference)
+- uid: Mauve.Oci.OciImageReference.Equals(System.Object)
+  name: Equals(object?)
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Equals_System_Object_
+  commentId: M:Mauve.Oci.OciImageReference.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: Mauve.Oci.OciImageReference.Equals(object?)
+  fullName.vb: Mauve.Oci.OciImageReference.Equals(Object)
+  nameWithType: OciImageReference.Equals(object?)
+  nameWithType.vb: OciImageReference.Equals(Object)
+- uid: Mauve.Oci.OciImageReference.Equals*
+  name: Equals
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_Equals_
+  commentId: Overload:Mauve.Oci.OciImageReference.Equals
+  fullName: Mauve.Oci.OciImageReference.Equals
+  nameWithType: OciImageReference.Equals
+- uid: Mauve.Oci.OciImageReference.GetHashCode
+  name: GetHashCode()
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_GetHashCode
+  commentId: M:Mauve.Oci.OciImageReference.GetHashCode
+  fullName: Mauve.Oci.OciImageReference.GetHashCode()
+  nameWithType: OciImageReference.GetHashCode()
+- uid: Mauve.Oci.OciImageReference.GetHashCode*
+  name: GetHashCode
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_GetHashCode_
+  commentId: Overload:Mauve.Oci.OciImageReference.GetHashCode
+  fullName: Mauve.Oci.OciImageReference.GetHashCode
+  nameWithType: OciImageReference.GetHashCode
+- uid: Mauve.Oci.OciImageReference.RegistryAndRepository
+  name: RegistryAndRepository
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_RegistryAndRepository
+  commentId: P:Mauve.Oci.OciImageReference.RegistryAndRepository
+  fullName: Mauve.Oci.OciImageReference.RegistryAndRepository
+  nameWithType: OciImageReference.RegistryAndRepository
+- uid: Mauve.Oci.OciImageReference.RegistryAndRepository*
+  name: RegistryAndRepository
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_RegistryAndRepository_
+  commentId: Overload:Mauve.Oci.OciImageReference.RegistryAndRepository
+  fullName: Mauve.Oci.OciImageReference.RegistryAndRepository
+  nameWithType: OciImageReference.RegistryAndRepository
+- uid: Mauve.Oci.OciImageReference.ToString
+  name: ToString()
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_ToString
+  commentId: M:Mauve.Oci.OciImageReference.ToString
+  fullName: Mauve.Oci.OciImageReference.ToString()
+  nameWithType: OciImageReference.ToString()
+- uid: Mauve.Oci.OciImageReference.ToString*
+  name: ToString
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_ToString_
+  commentId: Overload:Mauve.Oci.OciImageReference.ToString
+  fullName: Mauve.Oci.OciImageReference.ToString
+  nameWithType: OciImageReference.ToString
+- uid: Mauve.Oci.OciImageReference.TryParse(System.String,Mauve.Oci.OciImageReference@)
+  name: TryParse(string, out OciImageReference?)
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_TryParse_System_String_Mauve_Oci_OciImageReference__
+  commentId: M:Mauve.Oci.OciImageReference.TryParse(System.String,Mauve.Oci.OciImageReference@)
+  name.vb: TryParse(String, OciImageReference)
+  fullName: Mauve.Oci.OciImageReference.TryParse(string, out Mauve.Oci.OciImageReference?)
+  fullName.vb: Mauve.Oci.OciImageReference.TryParse(String, Mauve.Oci.OciImageReference)
+  nameWithType: OciImageReference.TryParse(string, out OciImageReference?)
+  nameWithType.vb: OciImageReference.TryParse(String, OciImageReference)
+- uid: Mauve.Oci.OciImageReference.TryParse*
+  name: TryParse
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_TryParse_
+  commentId: Overload:Mauve.Oci.OciImageReference.TryParse
+  fullName: Mauve.Oci.OciImageReference.TryParse
+  nameWithType: OciImageReference.TryParse
+- uid: Mauve.Oci.OciImageReference.op_Equality(Mauve.Oci.OciImageReference,Mauve.Oci.OciImageReference)
+  name: operator ==(OciImageReference?, OciImageReference?)
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_op_Equality_Mauve_Oci_OciImageReference_Mauve_Oci_OciImageReference_
+  commentId: M:Mauve.Oci.OciImageReference.op_Equality(Mauve.Oci.OciImageReference,Mauve.Oci.OciImageReference)
+  name.vb: =(OciImageReference, OciImageReference)
+  fullName: Mauve.Oci.OciImageReference.operator ==(Mauve.Oci.OciImageReference?, Mauve.Oci.OciImageReference?)
+  fullName.vb: Mauve.Oci.OciImageReference.=(Mauve.Oci.OciImageReference, Mauve.Oci.OciImageReference)
+  nameWithType: OciImageReference.operator ==(OciImageReference?, OciImageReference?)
+  nameWithType.vb: OciImageReference.=(OciImageReference, OciImageReference)
+- uid: Mauve.Oci.OciImageReference.op_Equality*
+  name: operator ==
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_op_Equality_
+  commentId: Overload:Mauve.Oci.OciImageReference.op_Equality
+  name.vb: =
+  fullName: Mauve.Oci.OciImageReference.operator ==
+  fullName.vb: Mauve.Oci.OciImageReference.=
+  nameWithType: OciImageReference.operator ==
+  nameWithType.vb: OciImageReference.=
+- uid: Mauve.Oci.OciImageReference.op_Inequality(Mauve.Oci.OciImageReference,Mauve.Oci.OciImageReference)
+  name: operator !=(OciImageReference?, OciImageReference?)
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_op_Inequality_Mauve_Oci_OciImageReference_Mauve_Oci_OciImageReference_
+  commentId: M:Mauve.Oci.OciImageReference.op_Inequality(Mauve.Oci.OciImageReference,Mauve.Oci.OciImageReference)
+  name.vb: <>(OciImageReference, OciImageReference)
+  fullName: Mauve.Oci.OciImageReference.operator !=(Mauve.Oci.OciImageReference?, Mauve.Oci.OciImageReference?)
+  fullName.vb: Mauve.Oci.OciImageReference.<>(Mauve.Oci.OciImageReference, Mauve.Oci.OciImageReference)
+  nameWithType: OciImageReference.operator !=(OciImageReference?, OciImageReference?)
+  nameWithType.vb: OciImageReference.<>(OciImageReference, OciImageReference)
+- uid: Mauve.Oci.OciImageReference.op_Inequality*
+  name: operator !=
+  href: api/Mauve.Oci.OciImageReference.html#Mauve_Oci_OciImageReference_op_Inequality_
+  commentId: Overload:Mauve.Oci.OciImageReference.op_Inequality
+  name.vb: <>
+  fullName: Mauve.Oci.OciImageReference.operator !=
+  fullName.vb: Mauve.Oci.OciImageReference.<>
+  nameWithType: OciImageReference.operator !=
+  nameWithType.vb: OciImageReference.<>
+- uid: Mauve.Oci.OciManifest
+  name: OciManifest
+  href: api/Mauve.Oci.OciManifest.html
+  commentId: T:Mauve.Oci.OciManifest
+  fullName: Mauve.Oci.OciManifest
+  nameWithType: OciManifest
+- uid: Mauve.Oci.OciManifest.DockerManifestListMediaType
+  name: DockerManifestListMediaType
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_DockerManifestListMediaType
+  commentId: F:Mauve.Oci.OciManifest.DockerManifestListMediaType
+  fullName: Mauve.Oci.OciManifest.DockerManifestListMediaType
+  nameWithType: OciManifest.DockerManifestListMediaType
+- uid: Mauve.Oci.OciManifest.DockerManifestMediaType
+  name: DockerManifestMediaType
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_DockerManifestMediaType
+  commentId: F:Mauve.Oci.OciManifest.DockerManifestMediaType
+  fullName: Mauve.Oci.OciManifest.DockerManifestMediaType
+  nameWithType: OciManifest.DockerManifestMediaType
+- uid: Mauve.Oci.OciManifest.GetImageDescriptors
+  name: GetImageDescriptors()
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_GetImageDescriptors
+  commentId: M:Mauve.Oci.OciManifest.GetImageDescriptors
+  fullName: Mauve.Oci.OciManifest.GetImageDescriptors()
+  nameWithType: OciManifest.GetImageDescriptors()
+- uid: Mauve.Oci.OciManifest.GetImageDescriptors*
+  name: GetImageDescriptors
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_GetImageDescriptors_
+  commentId: Overload:Mauve.Oci.OciManifest.GetImageDescriptors
+  fullName: Mauve.Oci.OciManifest.GetImageDescriptors
+  nameWithType: OciManifest.GetImageDescriptors
+- uid: Mauve.Oci.OciManifest.ImageIndexMediaType
+  name: ImageIndexMediaType
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_ImageIndexMediaType
+  commentId: F:Mauve.Oci.OciManifest.ImageIndexMediaType
+  fullName: Mauve.Oci.OciManifest.ImageIndexMediaType
+  nameWithType: OciManifest.ImageIndexMediaType
+- uid: Mauve.Oci.OciManifest.ImageManifestMediaType
+  name: ImageManifestMediaType
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_ImageManifestMediaType
+  commentId: F:Mauve.Oci.OciManifest.ImageManifestMediaType
+  fullName: Mauve.Oci.OciManifest.ImageManifestMediaType
+  nameWithType: OciManifest.ImageManifestMediaType
+- uid: Mauve.Oci.OciManifest.IsIndex
+  name: IsIndex
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_IsIndex
+  commentId: P:Mauve.Oci.OciManifest.IsIndex
+  fullName: Mauve.Oci.OciManifest.IsIndex
+  nameWithType: OciManifest.IsIndex
+- uid: Mauve.Oci.OciManifest.IsIndex*
+  name: IsIndex
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_IsIndex_
+  commentId: Overload:Mauve.Oci.OciManifest.IsIndex
+  fullName: Mauve.Oci.OciManifest.IsIndex
+  nameWithType: OciManifest.IsIndex
+- uid: Mauve.Oci.OciManifest.MaximumBytes
+  name: MaximumBytes
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_MaximumBytes
+  commentId: F:Mauve.Oci.OciManifest.MaximumBytes
+  fullName: Mauve.Oci.OciManifest.MaximumBytes
+  nameWithType: OciManifest.MaximumBytes
+- uid: Mauve.Oci.OciManifest.MediaType
+  name: MediaType
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_MediaType
+  commentId: P:Mauve.Oci.OciManifest.MediaType
+  fullName: Mauve.Oci.OciManifest.MediaType
+  nameWithType: OciManifest.MediaType
+- uid: Mauve.Oci.OciManifest.MediaType*
+  name: MediaType
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_MediaType_
+  commentId: Overload:Mauve.Oci.OciManifest.MediaType
+  fullName: Mauve.Oci.OciManifest.MediaType
+  nameWithType: OciManifest.MediaType
+- uid: Mauve.Oci.OciManifest.Parse(System.ReadOnlySpan{System.Byte})
+  name: Parse(ReadOnlySpan<byte>)
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_Parse_System_ReadOnlySpan_System_Byte__
+  commentId: M:Mauve.Oci.OciManifest.Parse(System.ReadOnlySpan{System.Byte})
+  name.vb: Parse(ReadOnlySpan(Of Byte))
+  fullName: Mauve.Oci.OciManifest.Parse(System.ReadOnlySpan<byte>)
+  fullName.vb: Mauve.Oci.OciManifest.Parse(System.ReadOnlySpan(Of Byte))
+  nameWithType: OciManifest.Parse(ReadOnlySpan<byte>)
+  nameWithType.vb: OciManifest.Parse(ReadOnlySpan(Of Byte))
+- uid: Mauve.Oci.OciManifest.Parse*
+  name: Parse
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_Parse_
+  commentId: Overload:Mauve.Oci.OciManifest.Parse
+  fullName: Mauve.Oci.OciManifest.Parse
+  nameWithType: OciManifest.Parse
+- uid: Mauve.Oci.OciManifest.SelectPlatform(Mauve.Oci.OciPlatform)
+  name: SelectPlatform(OciPlatform)
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_SelectPlatform_Mauve_Oci_OciPlatform_
+  commentId: M:Mauve.Oci.OciManifest.SelectPlatform(Mauve.Oci.OciPlatform)
+  fullName: Mauve.Oci.OciManifest.SelectPlatform(Mauve.Oci.OciPlatform)
+  nameWithType: OciManifest.SelectPlatform(OciPlatform)
+- uid: Mauve.Oci.OciManifest.SelectPlatform*
+  name: SelectPlatform
+  href: api/Mauve.Oci.OciManifest.html#Mauve_Oci_OciManifest_SelectPlatform_
+  commentId: Overload:Mauve.Oci.OciManifest.SelectPlatform
+  fullName: Mauve.Oci.OciManifest.SelectPlatform
+  nameWithType: OciManifest.SelectPlatform
+- uid: Mauve.Oci.OciManifestResolver
+  name: OciManifestResolver
+  href: api/Mauve.Oci.OciManifestResolver.html
+  commentId: T:Mauve.Oci.OciManifestResolver
+  fullName: Mauve.Oci.OciManifestResolver
+  nameWithType: OciManifestResolver
+- uid: Mauve.Oci.OciManifestResolver.ResolveAsync(System.String,Mauve.Oci.OciPlatform,System.Func{System.String,System.Nullable{System.Int64},System.Threading.CancellationToken,System.Threading.Tasks.ValueTask{System.Byte[]}},System.Threading.CancellationToken)
+  name: ResolveAsync(string, OciPlatform, Func<string, long?, CancellationToken, ValueTask<byte[]>>, CancellationToken)
+  href: api/Mauve.Oci.OciManifestResolver.html#Mauve_Oci_OciManifestResolver_ResolveAsync_System_String_Mauve_Oci_OciPlatform_System_Func_System_String_System_Nullable_System_Int64__System_Threading_CancellationToken_System_Threading_Tasks_ValueTask_System_Byte_____System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.OciManifestResolver.ResolveAsync(System.String,Mauve.Oci.OciPlatform,System.Func{System.String,System.Nullable{System.Int64},System.Threading.CancellationToken,System.Threading.Tasks.ValueTask{System.Byte[]}},System.Threading.CancellationToken)
+  name.vb: ResolveAsync(String, OciPlatform, Func(Of String, Long?, CancellationToken, ValueTask(Of Byte())), CancellationToken)
+  fullName: Mauve.Oci.OciManifestResolver.ResolveAsync(string, Mauve.Oci.OciPlatform, System.Func<string, long?, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<byte[]>>, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.OciManifestResolver.ResolveAsync(String, Mauve.Oci.OciPlatform, System.Func(Of String, Long?, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask(Of Byte())), System.Threading.CancellationToken)
+  nameWithType: OciManifestResolver.ResolveAsync(string, OciPlatform, Func<string, long?, CancellationToken, ValueTask<byte[]>>, CancellationToken)
+  nameWithType.vb: OciManifestResolver.ResolveAsync(String, OciPlatform, Func(Of String, Long?, CancellationToken, ValueTask(Of Byte())), CancellationToken)
+- uid: Mauve.Oci.OciManifestResolver.ResolveAsync*
+  name: ResolveAsync
+  href: api/Mauve.Oci.OciManifestResolver.html#Mauve_Oci_OciManifestResolver_ResolveAsync_
+  commentId: Overload:Mauve.Oci.OciManifestResolver.ResolveAsync
+  fullName: Mauve.Oci.OciManifestResolver.ResolveAsync
+  nameWithType: OciManifestResolver.ResolveAsync
+- uid: Mauve.Oci.OciPlatform
+  name: OciPlatform
+  href: api/Mauve.Oci.OciPlatform.html
+  commentId: T:Mauve.Oci.OciPlatform
+  fullName: Mauve.Oci.OciPlatform
+  nameWithType: OciPlatform
+- uid: Mauve.Oci.OciPlatform.LinuxAmd64
+  name: LinuxAmd64
+  href: api/Mauve.Oci.OciPlatform.html#Mauve_Oci_OciPlatform_LinuxAmd64
+  commentId: F:Mauve.Oci.OciPlatform.LinuxAmd64
+  fullName: Mauve.Oci.OciPlatform.LinuxAmd64
+  nameWithType: OciPlatform.LinuxAmd64
+- uid: Mauve.Oci.OciPlatform.LinuxArm64
+  name: LinuxArm64
+  href: api/Mauve.Oci.OciPlatform.html#Mauve_Oci_OciPlatform_LinuxArm64
+  commentId: F:Mauve.Oci.OciPlatform.LinuxArm64
+  fullName: Mauve.Oci.OciPlatform.LinuxArm64
+  nameWithType: OciPlatform.LinuxArm64
+- uid: Mauve.Oci.OciRegistryRequestKind
+  name: OciRegistryRequestKind
+  href: api/Mauve.Oci.OciRegistryRequestKind.html
+  commentId: T:Mauve.Oci.OciRegistryRequestKind
+  fullName: Mauve.Oci.OciRegistryRequestKind
+  nameWithType: OciRegistryRequestKind
+- uid: Mauve.Oci.OciRegistryRequestKind.Blob
+  name: Blob
+  href: api/Mauve.Oci.OciRegistryRequestKind.html#Mauve_Oci_OciRegistryRequestKind_Blob
+  commentId: F:Mauve.Oci.OciRegistryRequestKind.Blob
+  fullName: Mauve.Oci.OciRegistryRequestKind.Blob
+  nameWithType: OciRegistryRequestKind.Blob
+- uid: Mauve.Oci.OciRegistryRequestKind.Manifest
+  name: Manifest
+  href: api/Mauve.Oci.OciRegistryRequestKind.html#Mauve_Oci_OciRegistryRequestKind_Manifest
+  commentId: F:Mauve.Oci.OciRegistryRequestKind.Manifest
+  fullName: Mauve.Oci.OciRegistryRequestKind.Manifest
+  nameWithType: OciRegistryRequestKind.Manifest
+- uid: Mauve.Oci.OciRegistryRequestKind.Token
+  name: Token
+  href: api/Mauve.Oci.OciRegistryRequestKind.html#Mauve_Oci_OciRegistryRequestKind_Token
+  commentId: F:Mauve.Oci.OciRegistryRequestKind.Token
+  fullName: Mauve.Oci.OciRegistryRequestKind.Token
+  nameWithType: OciRegistryRequestKind.Token
+- uid: Mauve.Oci.OciRegistryTransport
+  name: OciRegistryTransport
+  href: api/Mauve.Oci.OciRegistryTransport.html
+  commentId: T:Mauve.Oci.OciRegistryTransport
+  fullName: Mauve.Oci.OciRegistryTransport
+  nameWithType: OciRegistryTransport
+- uid: Mauve.Oci.OciRegistryTransport.#ctor(System.TimeSpan)
+  name: OciRegistryTransport(TimeSpan)
+  href: api/Mauve.Oci.OciRegistryTransport.html#Mauve_Oci_OciRegistryTransport__ctor_System_TimeSpan_
+  commentId: M:Mauve.Oci.OciRegistryTransport.#ctor(System.TimeSpan)
+  name.vb: New(TimeSpan)
+  fullName: Mauve.Oci.OciRegistryTransport.OciRegistryTransport(System.TimeSpan)
+  fullName.vb: Mauve.Oci.OciRegistryTransport.New(System.TimeSpan)
+  nameWithType: OciRegistryTransport.OciRegistryTransport(TimeSpan)
+  nameWithType.vb: OciRegistryTransport.New(TimeSpan)
+- uid: Mauve.Oci.OciRegistryTransport.#ctor(System.TimeSpan,System.Func{System.Net.Http.SocketsHttpConnectionContext,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask{System.IO.Stream}})
+  name: OciRegistryTransport(TimeSpan, Func<SocketsHttpConnectionContext, CancellationToken, ValueTask<Stream>>?)
+  href: api/Mauve.Oci.OciRegistryTransport.html#Mauve_Oci_OciRegistryTransport__ctor_System_TimeSpan_System_Func_System_Net_Http_SocketsHttpConnectionContext_System_Threading_CancellationToken_System_Threading_Tasks_ValueTask_System_IO_Stream___
+  commentId: M:Mauve.Oci.OciRegistryTransport.#ctor(System.TimeSpan,System.Func{System.Net.Http.SocketsHttpConnectionContext,System.Threading.CancellationToken,System.Threading.Tasks.ValueTask{System.IO.Stream}})
+  name.vb: New(TimeSpan, Func(Of SocketsHttpConnectionContext, CancellationToken, ValueTask(Of Stream)))
+  fullName: Mauve.Oci.OciRegistryTransport.OciRegistryTransport(System.TimeSpan, System.Func<System.Net.Http.SocketsHttpConnectionContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<System.IO.Stream>>?)
+  fullName.vb: Mauve.Oci.OciRegistryTransport.New(System.TimeSpan, System.Func(Of System.Net.Http.SocketsHttpConnectionContext, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask(Of System.IO.Stream)))
+  nameWithType: OciRegistryTransport.OciRegistryTransport(TimeSpan, Func<SocketsHttpConnectionContext, CancellationToken, ValueTask<Stream>>?)
+  nameWithType.vb: OciRegistryTransport.New(TimeSpan, Func(Of SocketsHttpConnectionContext, CancellationToken, ValueTask(Of Stream)))
+- uid: Mauve.Oci.OciRegistryTransport.#ctor*
+  name: OciRegistryTransport
+  href: api/Mauve.Oci.OciRegistryTransport.html#Mauve_Oci_OciRegistryTransport__ctor_
+  commentId: Overload:Mauve.Oci.OciRegistryTransport.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.OciRegistryTransport.OciRegistryTransport
+  fullName.vb: Mauve.Oci.OciRegistryTransport.New
+  nameWithType: OciRegistryTransport.OciRegistryTransport
+  nameWithType.vb: OciRegistryTransport.New
+- uid: Mauve.Oci.OciRegistryTransport.Dispose
+  name: Dispose()
+  href: api/Mauve.Oci.OciRegistryTransport.html#Mauve_Oci_OciRegistryTransport_Dispose
+  commentId: M:Mauve.Oci.OciRegistryTransport.Dispose
+  fullName: Mauve.Oci.OciRegistryTransport.Dispose()
+  nameWithType: OciRegistryTransport.Dispose()
+- uid: Mauve.Oci.OciRegistryTransport.Dispose*
+  name: Dispose
+  href: api/Mauve.Oci.OciRegistryTransport.html#Mauve_Oci_OciRegistryTransport_Dispose_
+  commentId: Overload:Mauve.Oci.OciRegistryTransport.Dispose
+  fullName: Mauve.Oci.OciRegistryTransport.Dispose
+  nameWithType: OciRegistryTransport.Dispose
+- uid: Mauve.Oci.OciRegistryTransport.GetAsync(System.Uri,Mauve.Oci.OciRegistryRequestKind,System.Func{System.Net.Http.Headers.AuthenticationHeaderValue},System.Threading.CancellationToken)
+  name: GetAsync(Uri, OciRegistryRequestKind, Func<AuthenticationHeaderValue?>?, CancellationToken)
+  href: api/Mauve.Oci.OciRegistryTransport.html#Mauve_Oci_OciRegistryTransport_GetAsync_System_Uri_Mauve_Oci_OciRegistryRequestKind_System_Func_System_Net_Http_Headers_AuthenticationHeaderValue__System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.OciRegistryTransport.GetAsync(System.Uri,Mauve.Oci.OciRegistryRequestKind,System.Func{System.Net.Http.Headers.AuthenticationHeaderValue},System.Threading.CancellationToken)
+  name.vb: GetAsync(Uri, OciRegistryRequestKind, Func(Of AuthenticationHeaderValue), CancellationToken)
+  fullName: Mauve.Oci.OciRegistryTransport.GetAsync(System.Uri, Mauve.Oci.OciRegistryRequestKind, System.Func<System.Net.Http.Headers.AuthenticationHeaderValue?>?, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.OciRegistryTransport.GetAsync(System.Uri, Mauve.Oci.OciRegistryRequestKind, System.Func(Of System.Net.Http.Headers.AuthenticationHeaderValue), System.Threading.CancellationToken)
+  nameWithType: OciRegistryTransport.GetAsync(Uri, OciRegistryRequestKind, Func<AuthenticationHeaderValue?>?, CancellationToken)
+  nameWithType.vb: OciRegistryTransport.GetAsync(Uri, OciRegistryRequestKind, Func(Of AuthenticationHeaderValue), CancellationToken)
+- uid: Mauve.Oci.OciRegistryTransport.GetAsync*
+  name: GetAsync
+  href: api/Mauve.Oci.OciRegistryTransport.html#Mauve_Oci_OciRegistryTransport_GetAsync_
+  commentId: Overload:Mauve.Oci.OciRegistryTransport.GetAsync
+  fullName: Mauve.Oci.OciRegistryTransport.GetAsync
+  nameWithType: OciRegistryTransport.GetAsync
+- uid: Mauve.Oci.OciResolvedManifest
+  name: OciResolvedManifest
+  href: api/Mauve.Oci.OciResolvedManifest.html
+  commentId: T:Mauve.Oci.OciResolvedManifest
+  fullName: Mauve.Oci.OciResolvedManifest
+  nameWithType: OciResolvedManifest
+- uid: Mauve.Oci.OciResolvedManifest.Config
+  name: Config
+  href: api/Mauve.Oci.OciResolvedManifest.html#Mauve_Oci_OciResolvedManifest_Config
+  commentId: P:Mauve.Oci.OciResolvedManifest.Config
+  fullName: Mauve.Oci.OciResolvedManifest.Config
+  nameWithType: OciResolvedManifest.Config
+- uid: Mauve.Oci.OciResolvedManifest.Config*
+  name: Config
+  href: api/Mauve.Oci.OciResolvedManifest.html#Mauve_Oci_OciResolvedManifest_Config_
+  commentId: Overload:Mauve.Oci.OciResolvedManifest.Config
+  fullName: Mauve.Oci.OciResolvedManifest.Config
+  nameWithType: OciResolvedManifest.Config
+- uid: Mauve.Oci.OciResolvedManifest.Layers
+  name: Layers
+  href: api/Mauve.Oci.OciResolvedManifest.html#Mauve_Oci_OciResolvedManifest_Layers
+  commentId: P:Mauve.Oci.OciResolvedManifest.Layers
+  fullName: Mauve.Oci.OciResolvedManifest.Layers
+  nameWithType: OciResolvedManifest.Layers
+- uid: Mauve.Oci.OciResolvedManifest.Layers*
+  name: Layers
+  href: api/Mauve.Oci.OciResolvedManifest.html#Mauve_Oci_OciResolvedManifest_Layers_
+  commentId: Overload:Mauve.Oci.OciResolvedManifest.Layers
+  fullName: Mauve.Oci.OciResolvedManifest.Layers
+  nameWithType: OciResolvedManifest.Layers
+- uid: Mauve.Oci.OciResolvedManifest.ManifestDigest
+  name: ManifestDigest
+  href: api/Mauve.Oci.OciResolvedManifest.html#Mauve_Oci_OciResolvedManifest_ManifestDigest
+  commentId: P:Mauve.Oci.OciResolvedManifest.ManifestDigest
+  fullName: Mauve.Oci.OciResolvedManifest.ManifestDigest
+  nameWithType: OciResolvedManifest.ManifestDigest
+- uid: Mauve.Oci.OciResolvedManifest.ManifestDigest*
+  name: ManifestDigest
+  href: api/Mauve.Oci.OciResolvedManifest.html#Mauve_Oci_OciResolvedManifest_ManifestDigest_
+  commentId: Overload:Mauve.Oci.OciResolvedManifest.ManifestDigest
+  fullName: Mauve.Oci.OciResolvedManifest.ManifestDigest
+  nameWithType: OciResolvedManifest.ManifestDigest
+- uid: Mauve.Oci.OciTokenExchange
+  name: OciTokenExchange
+  href: api/Mauve.Oci.OciTokenExchange.html
+  commentId: T:Mauve.Oci.OciTokenExchange
+  fullName: Mauve.Oci.OciTokenExchange
+  nameWithType: OciTokenExchange
+- uid: Mauve.Oci.OciTokenExchange.ExchangeAsync*
+  name: ExchangeAsync
+  href: api/Mauve.Oci.OciTokenExchange.html#Mauve_Oci_OciTokenExchange_ExchangeAsync_
+  commentId: Overload:Mauve.Oci.OciTokenExchange.ExchangeAsync
+  fullName: Mauve.Oci.OciTokenExchange.ExchangeAsync
+  nameWithType: OciTokenExchange.ExchangeAsync
+- uid: Mauve.Oci.OciTokenExchange.ExchangeAsync``1(Mauve.Oci.OciRegistryTransport,Mauve.Oci.OciBearerChallenge,Mauve.Oci.OciTokenExchangePolicy,System.Func{System.Net.Http.Headers.AuthenticationHeaderValue},System.Func{System.DateTimeOffset},System.Func{System.ReadOnlySpan{System.Char},System.Nullable{System.DateTimeOffset},``0},System.Threading.CancellationToken)
+  name: ExchangeAsync<TResult>(OciRegistryTransport, OciBearerChallenge, OciTokenExchangePolicy, Func<AuthenticationHeaderValue?>?, Func<DateTimeOffset>, Func<ReadOnlySpan<char>, DateTimeOffset?, TResult>, CancellationToken)
+  href: api/Mauve.Oci.OciTokenExchange.html#Mauve_Oci_OciTokenExchange_ExchangeAsync__1_Mauve_Oci_OciRegistryTransport_Mauve_Oci_OciBearerChallenge_Mauve_Oci_OciTokenExchangePolicy_System_Func_System_Net_Http_Headers_AuthenticationHeaderValue__System_Func_System_DateTimeOffset__System_Func_System_ReadOnlySpan_System_Char__System_Nullable_System_DateTimeOffset____0__System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.OciTokenExchange.ExchangeAsync``1(Mauve.Oci.OciRegistryTransport,Mauve.Oci.OciBearerChallenge,Mauve.Oci.OciTokenExchangePolicy,System.Func{System.Net.Http.Headers.AuthenticationHeaderValue},System.Func{System.DateTimeOffset},System.Func{System.ReadOnlySpan{System.Char},System.Nullable{System.DateTimeOffset},``0},System.Threading.CancellationToken)
+  name.vb: ExchangeAsync(Of TResult)(OciRegistryTransport, OciBearerChallenge, OciTokenExchangePolicy, Func(Of AuthenticationHeaderValue), Func(Of DateTimeOffset), Func(Of ReadOnlySpan(Of Char), DateTimeOffset?, TResult), CancellationToken)
+  fullName: Mauve.Oci.OciTokenExchange.ExchangeAsync<TResult>(Mauve.Oci.OciRegistryTransport, Mauve.Oci.OciBearerChallenge, Mauve.Oci.OciTokenExchangePolicy, System.Func<System.Net.Http.Headers.AuthenticationHeaderValue?>?, System.Func<System.DateTimeOffset>, System.Func<System.ReadOnlySpan<char>, System.DateTimeOffset?, TResult>, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.OciTokenExchange.ExchangeAsync(Of TResult)(Mauve.Oci.OciRegistryTransport, Mauve.Oci.OciBearerChallenge, Mauve.Oci.OciTokenExchangePolicy, System.Func(Of System.Net.Http.Headers.AuthenticationHeaderValue), System.Func(Of System.DateTimeOffset), System.Func(Of System.ReadOnlySpan(Of Char), System.DateTimeOffset?, TResult), System.Threading.CancellationToken)
+  nameWithType: OciTokenExchange.ExchangeAsync<TResult>(OciRegistryTransport, OciBearerChallenge, OciTokenExchangePolicy, Func<AuthenticationHeaderValue?>?, Func<DateTimeOffset>, Func<ReadOnlySpan<char>, DateTimeOffset?, TResult>, CancellationToken)
+  nameWithType.vb: OciTokenExchange.ExchangeAsync(Of TResult)(OciRegistryTransport, OciBearerChallenge, OciTokenExchangePolicy, Func(Of AuthenticationHeaderValue), Func(Of DateTimeOffset), Func(Of ReadOnlySpan(Of Char), DateTimeOffset?, TResult), CancellationToken)
+- uid: Mauve.Oci.OciTokenExchange.MaximumResponseBytes
+  name: MaximumResponseBytes
+  href: api/Mauve.Oci.OciTokenExchange.html#Mauve_Oci_OciTokenExchange_MaximumResponseBytes
+  commentId: F:Mauve.Oci.OciTokenExchange.MaximumResponseBytes
+  fullName: Mauve.Oci.OciTokenExchange.MaximumResponseBytes
+  nameWithType: OciTokenExchange.MaximumResponseBytes
+- uid: Mauve.Oci.OciTokenExchangePolicy
+  name: OciTokenExchangePolicy
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html
+  commentId: T:Mauve.Oci.OciTokenExchangePolicy
+  fullName: Mauve.Oci.OciTokenExchangePolicy
+  nameWithType: OciTokenExchangePolicy
+- uid: Mauve.Oci.OciTokenExchangePolicy.#ctor(System.Uri,System.String,System.Func{System.Uri,System.Boolean},System.Int32)
+  name: OciTokenExchangePolicy(Uri, string, Func<Uri, bool>, int)
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy__ctor_System_Uri_System_String_System_Func_System_Uri_System_Boolean__System_Int32_
+  commentId: M:Mauve.Oci.OciTokenExchangePolicy.#ctor(System.Uri,System.String,System.Func{System.Uri,System.Boolean},System.Int32)
+  name.vb: New(Uri, String, Func(Of Uri, Boolean), Integer)
+  fullName: Mauve.Oci.OciTokenExchangePolicy.OciTokenExchangePolicy(System.Uri, string, System.Func<System.Uri, bool>, int)
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.New(System.Uri, String, System.Func(Of System.Uri, Boolean), Integer)
+  nameWithType: OciTokenExchangePolicy.OciTokenExchangePolicy(Uri, string, Func<Uri, bool>, int)
+  nameWithType.vb: OciTokenExchangePolicy.New(Uri, String, Func(Of Uri, Boolean), Integer)
+- uid: Mauve.Oci.OciTokenExchangePolicy.#ctor*
+  name: OciTokenExchangePolicy
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy__ctor_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.OciTokenExchangePolicy.OciTokenExchangePolicy
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.New
+  nameWithType: OciTokenExchangePolicy.OciTokenExchangePolicy
+  nameWithType.vb: OciTokenExchangePolicy.New
+- uid: Mauve.Oci.OciTokenExchangePolicy.Deconstruct(System.Uri@,System.String@,System.Func{System.Uri,System.Boolean}@,System.Int32@)
+  name: Deconstruct(out Uri, out string, out Func<Uri, bool>, out int)
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_Deconstruct_System_Uri__System_String__System_Func_System_Uri_System_Boolean___System_Int32__
+  commentId: M:Mauve.Oci.OciTokenExchangePolicy.Deconstruct(System.Uri@,System.String@,System.Func{System.Uri,System.Boolean}@,System.Int32@)
+  name.vb: Deconstruct(Uri, String, Func(Of Uri, Boolean), Integer)
+  fullName: Mauve.Oci.OciTokenExchangePolicy.Deconstruct(out System.Uri, out string, out System.Func<System.Uri, bool>, out int)
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.Deconstruct(System.Uri, String, System.Func(Of System.Uri, Boolean), Integer)
+  nameWithType: OciTokenExchangePolicy.Deconstruct(out Uri, out string, out Func<Uri, bool>, out int)
+  nameWithType.vb: OciTokenExchangePolicy.Deconstruct(Uri, String, Func(Of Uri, Boolean), Integer)
+- uid: Mauve.Oci.OciTokenExchangePolicy.Deconstruct*
+  name: Deconstruct
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_Deconstruct_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.Deconstruct
+  fullName: Mauve.Oci.OciTokenExchangePolicy.Deconstruct
+  nameWithType: OciTokenExchangePolicy.Deconstruct
+- uid: Mauve.Oci.OciTokenExchangePolicy.Equals(Mauve.Oci.OciTokenExchangePolicy)
+  name: Equals(OciTokenExchangePolicy?)
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_Equals_Mauve_Oci_OciTokenExchangePolicy_
+  commentId: M:Mauve.Oci.OciTokenExchangePolicy.Equals(Mauve.Oci.OciTokenExchangePolicy)
+  name.vb: Equals(OciTokenExchangePolicy)
+  fullName: Mauve.Oci.OciTokenExchangePolicy.Equals(Mauve.Oci.OciTokenExchangePolicy?)
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.Equals(Mauve.Oci.OciTokenExchangePolicy)
+  nameWithType: OciTokenExchangePolicy.Equals(OciTokenExchangePolicy?)
+  nameWithType.vb: OciTokenExchangePolicy.Equals(OciTokenExchangePolicy)
+- uid: Mauve.Oci.OciTokenExchangePolicy.Equals(System.Object)
+  name: Equals(object?)
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_Equals_System_Object_
+  commentId: M:Mauve.Oci.OciTokenExchangePolicy.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: Mauve.Oci.OciTokenExchangePolicy.Equals(object?)
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.Equals(Object)
+  nameWithType: OciTokenExchangePolicy.Equals(object?)
+  nameWithType.vb: OciTokenExchangePolicy.Equals(Object)
+- uid: Mauve.Oci.OciTokenExchangePolicy.Equals*
+  name: Equals
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_Equals_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.Equals
+  fullName: Mauve.Oci.OciTokenExchangePolicy.Equals
+  nameWithType: OciTokenExchangePolicy.Equals
+- uid: Mauve.Oci.OciTokenExchangePolicy.GetHashCode
+  name: GetHashCode()
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_GetHashCode
+  commentId: M:Mauve.Oci.OciTokenExchangePolicy.GetHashCode
+  fullName: Mauve.Oci.OciTokenExchangePolicy.GetHashCode()
+  nameWithType: OciTokenExchangePolicy.GetHashCode()
+- uid: Mauve.Oci.OciTokenExchangePolicy.GetHashCode*
+  name: GetHashCode
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_GetHashCode_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.GetHashCode
+  fullName: Mauve.Oci.OciTokenExchangePolicy.GetHashCode
+  nameWithType: OciTokenExchangePolicy.GetHashCode
+- uid: Mauve.Oci.OciTokenExchangePolicy.IsTrustedRealm
+  name: IsTrustedRealm
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_IsTrustedRealm
+  commentId: P:Mauve.Oci.OciTokenExchangePolicy.IsTrustedRealm
+  fullName: Mauve.Oci.OciTokenExchangePolicy.IsTrustedRealm
+  nameWithType: OciTokenExchangePolicy.IsTrustedRealm
+- uid: Mauve.Oci.OciTokenExchangePolicy.IsTrustedRealm*
+  name: IsTrustedRealm
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_IsTrustedRealm_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.IsTrustedRealm
+  fullName: Mauve.Oci.OciTokenExchangePolicy.IsTrustedRealm
+  nameWithType: OciTokenExchangePolicy.IsTrustedRealm
+- uid: Mauve.Oci.OciTokenExchangePolicy.MaximumResponseBytes
+  name: MaximumResponseBytes
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_MaximumResponseBytes
+  commentId: P:Mauve.Oci.OciTokenExchangePolicy.MaximumResponseBytes
+  fullName: Mauve.Oci.OciTokenExchangePolicy.MaximumResponseBytes
+  nameWithType: OciTokenExchangePolicy.MaximumResponseBytes
+- uid: Mauve.Oci.OciTokenExchangePolicy.MaximumResponseBytes*
+  name: MaximumResponseBytes
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_MaximumResponseBytes_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.MaximumResponseBytes
+  fullName: Mauve.Oci.OciTokenExchangePolicy.MaximumResponseBytes
+  nameWithType: OciTokenExchangePolicy.MaximumResponseBytes
+- uid: Mauve.Oci.OciTokenExchangePolicy.RegistryOrigin
+  name: RegistryOrigin
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_RegistryOrigin
+  commentId: P:Mauve.Oci.OciTokenExchangePolicy.RegistryOrigin
+  fullName: Mauve.Oci.OciTokenExchangePolicy.RegistryOrigin
+  nameWithType: OciTokenExchangePolicy.RegistryOrigin
+- uid: Mauve.Oci.OciTokenExchangePolicy.RegistryOrigin*
+  name: RegistryOrigin
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_RegistryOrigin_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.RegistryOrigin
+  fullName: Mauve.Oci.OciTokenExchangePolicy.RegistryOrigin
+  nameWithType: OciTokenExchangePolicy.RegistryOrigin
+- uid: Mauve.Oci.OciTokenExchangePolicy.Repository
+  name: Repository
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_Repository
+  commentId: P:Mauve.Oci.OciTokenExchangePolicy.Repository
+  fullName: Mauve.Oci.OciTokenExchangePolicy.Repository
+  nameWithType: OciTokenExchangePolicy.Repository
+- uid: Mauve.Oci.OciTokenExchangePolicy.Repository*
+  name: Repository
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_Repository_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.Repository
+  fullName: Mauve.Oci.OciTokenExchangePolicy.Repository
+  nameWithType: OciTokenExchangePolicy.Repository
+- uid: Mauve.Oci.OciTokenExchangePolicy.ToString
+  name: ToString()
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_ToString
+  commentId: M:Mauve.Oci.OciTokenExchangePolicy.ToString
+  fullName: Mauve.Oci.OciTokenExchangePolicy.ToString()
+  nameWithType: OciTokenExchangePolicy.ToString()
+- uid: Mauve.Oci.OciTokenExchangePolicy.ToString*
+  name: ToString
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_ToString_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.ToString
+  fullName: Mauve.Oci.OciTokenExchangePolicy.ToString
+  nameWithType: OciTokenExchangePolicy.ToString
+- uid: Mauve.Oci.OciTokenExchangePolicy.op_Equality(Mauve.Oci.OciTokenExchangePolicy,Mauve.Oci.OciTokenExchangePolicy)
+  name: operator ==(OciTokenExchangePolicy?, OciTokenExchangePolicy?)
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_op_Equality_Mauve_Oci_OciTokenExchangePolicy_Mauve_Oci_OciTokenExchangePolicy_
+  commentId: M:Mauve.Oci.OciTokenExchangePolicy.op_Equality(Mauve.Oci.OciTokenExchangePolicy,Mauve.Oci.OciTokenExchangePolicy)
+  name.vb: =(OciTokenExchangePolicy, OciTokenExchangePolicy)
+  fullName: Mauve.Oci.OciTokenExchangePolicy.operator ==(Mauve.Oci.OciTokenExchangePolicy?, Mauve.Oci.OciTokenExchangePolicy?)
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.=(Mauve.Oci.OciTokenExchangePolicy, Mauve.Oci.OciTokenExchangePolicy)
+  nameWithType: OciTokenExchangePolicy.operator ==(OciTokenExchangePolicy?, OciTokenExchangePolicy?)
+  nameWithType.vb: OciTokenExchangePolicy.=(OciTokenExchangePolicy, OciTokenExchangePolicy)
+- uid: Mauve.Oci.OciTokenExchangePolicy.op_Equality*
+  name: operator ==
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_op_Equality_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.op_Equality
+  name.vb: =
+  fullName: Mauve.Oci.OciTokenExchangePolicy.operator ==
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.=
+  nameWithType: OciTokenExchangePolicy.operator ==
+  nameWithType.vb: OciTokenExchangePolicy.=
+- uid: Mauve.Oci.OciTokenExchangePolicy.op_Inequality(Mauve.Oci.OciTokenExchangePolicy,Mauve.Oci.OciTokenExchangePolicy)
+  name: operator !=(OciTokenExchangePolicy?, OciTokenExchangePolicy?)
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_op_Inequality_Mauve_Oci_OciTokenExchangePolicy_Mauve_Oci_OciTokenExchangePolicy_
+  commentId: M:Mauve.Oci.OciTokenExchangePolicy.op_Inequality(Mauve.Oci.OciTokenExchangePolicy,Mauve.Oci.OciTokenExchangePolicy)
+  name.vb: <>(OciTokenExchangePolicy, OciTokenExchangePolicy)
+  fullName: Mauve.Oci.OciTokenExchangePolicy.operator !=(Mauve.Oci.OciTokenExchangePolicy?, Mauve.Oci.OciTokenExchangePolicy?)
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.<>(Mauve.Oci.OciTokenExchangePolicy, Mauve.Oci.OciTokenExchangePolicy)
+  nameWithType: OciTokenExchangePolicy.operator !=(OciTokenExchangePolicy?, OciTokenExchangePolicy?)
+  nameWithType.vb: OciTokenExchangePolicy.<>(OciTokenExchangePolicy, OciTokenExchangePolicy)
+- uid: Mauve.Oci.OciTokenExchangePolicy.op_Inequality*
+  name: operator !=
+  href: api/Mauve.Oci.OciTokenExchangePolicy.html#Mauve_Oci_OciTokenExchangePolicy_op_Inequality_
+  commentId: Overload:Mauve.Oci.OciTokenExchangePolicy.op_Inequality
+  name.vb: <>
+  fullName: Mauve.Oci.OciTokenExchangePolicy.operator !=
+  fullName.vb: Mauve.Oci.OciTokenExchangePolicy.<>
+  nameWithType: OciTokenExchangePolicy.operator !=
+  nameWithType.vb: OciTokenExchangePolicy.<>
+- uid: Mauve.Oci.OciTokenParser
+  name: OciTokenParser
+  href: api/Mauve.Oci.OciTokenParser.html
+  commentId: T:Mauve.Oci.OciTokenParser
+  fullName: Mauve.Oci.OciTokenParser
+  nameWithType: OciTokenParser
+- uid: Mauve.Oci.OciTokenParser.Parse*
+  name: Parse
+  href: api/Mauve.Oci.OciTokenParser.html#Mauve_Oci_OciTokenParser_Parse_
+  commentId: Overload:Mauve.Oci.OciTokenParser.Parse
+  fullName: Mauve.Oci.OciTokenParser.Parse
+  nameWithType: OciTokenParser.Parse
+- uid: Mauve.Oci.OciTokenParser.Parse``1(System.ReadOnlySpan{System.Byte},System.DateTimeOffset,System.Func{System.ReadOnlySpan{System.Char},System.Nullable{System.DateTimeOffset},``0})
+  name: Parse<TResult>(ReadOnlySpan<byte>, DateTimeOffset, Func<ReadOnlySpan<char>, DateTimeOffset?, TResult>)
+  href: api/Mauve.Oci.OciTokenParser.html#Mauve_Oci_OciTokenParser_Parse__1_System_ReadOnlySpan_System_Byte__System_DateTimeOffset_System_Func_System_ReadOnlySpan_System_Char__System_Nullable_System_DateTimeOffset____0__
+  commentId: M:Mauve.Oci.OciTokenParser.Parse``1(System.ReadOnlySpan{System.Byte},System.DateTimeOffset,System.Func{System.ReadOnlySpan{System.Char},System.Nullable{System.DateTimeOffset},``0})
+  name.vb: Parse(Of TResult)(ReadOnlySpan(Of Byte), DateTimeOffset, Func(Of ReadOnlySpan(Of Char), DateTimeOffset?, TResult))
+  fullName: Mauve.Oci.OciTokenParser.Parse<TResult>(System.ReadOnlySpan<byte>, System.DateTimeOffset, System.Func<System.ReadOnlySpan<char>, System.DateTimeOffset?, TResult>)
+  fullName.vb: Mauve.Oci.OciTokenParser.Parse(Of TResult)(System.ReadOnlySpan(Of Byte), System.DateTimeOffset, System.Func(Of System.ReadOnlySpan(Of Char), System.DateTimeOffset?, TResult))
+  nameWithType: OciTokenParser.Parse<TResult>(ReadOnlySpan<byte>, DateTimeOffset, Func<ReadOnlySpan<char>, DateTimeOffset?, TResult>)
+  nameWithType.vb: OciTokenParser.Parse(Of TResult)(ReadOnlySpan(Of Byte), DateTimeOffset, Func(Of ReadOnlySpan(Of Char), DateTimeOffset?, TResult))
+- uid: Mauve.Oci.Storage
+  name: Mauve.Oci.Storage
+  href: api/Mauve.Oci.Storage.html
+  commentId: N:Mauve.Oci.Storage
+  fullName: Mauve.Oci.Storage
+  nameWithType: Mauve.Oci.Storage
+- uid: Mauve.Oci.Storage.OciAnonymousImagePuller
+  name: OciAnonymousImagePuller
+  href: api/Mauve.Oci.Storage.OciAnonymousImagePuller.html
+  commentId: T:Mauve.Oci.Storage.OciAnonymousImagePuller
+  fullName: Mauve.Oci.Storage.OciAnonymousImagePuller
+  nameWithType: OciAnonymousImagePuller
+- uid: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession,System.String,Mauve.Oci.OciPlatform,Mauve.Storage.Oci.OciLayerStore,Mauve.Storage.Lease,System.Threading.CancellationToken)
+  name: PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, CancellationToken)
+  href: api/Mauve.Oci.Storage.OciAnonymousImagePuller.html#Mauve_Oci_Storage_OciAnonymousImagePuller_PullAsync_Mauve_Oci_OciAnonymousPullSession_System_String_Mauve_Oci_OciPlatform_Mauve_Storage_Oci_OciLayerStore_Mauve_Storage_Lease_System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession,System.String,Mauve.Oci.OciPlatform,Mauve.Storage.Oci.OciLayerStore,Mauve.Storage.Lease,System.Threading.CancellationToken)
+  name.vb: PullAsync(OciAnonymousPullSession, String, OciPlatform, OciLayerStore, Lease, CancellationToken)
+  fullName: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession, string, Mauve.Oci.OciPlatform, Mauve.Storage.Oci.OciLayerStore, Mauve.Storage.Lease, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession, String, Mauve.Oci.OciPlatform, Mauve.Storage.Oci.OciLayerStore, Mauve.Storage.Lease, System.Threading.CancellationToken)
+  nameWithType: OciAnonymousImagePuller.PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, CancellationToken)
+  nameWithType.vb: OciAnonymousImagePuller.PullAsync(OciAnonymousPullSession, String, OciPlatform, OciLayerStore, Lease, CancellationToken)
+- uid: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession,System.String,Mauve.Oci.OciPlatform,Mauve.Storage.Oci.OciLayerStore,Mauve.Storage.Lease,System.TimeSpan,Mauve.Storage.Oci.OciIdShift,System.Threading.CancellationToken)
+  name: PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, TimeSpan, OciIdShift, CancellationToken)
+  href: api/Mauve.Oci.Storage.OciAnonymousImagePuller.html#Mauve_Oci_Storage_OciAnonymousImagePuller_PullAsync_Mauve_Oci_OciAnonymousPullSession_System_String_Mauve_Oci_OciPlatform_Mauve_Storage_Oci_OciLayerStore_Mauve_Storage_Lease_System_TimeSpan_Mauve_Storage_Oci_OciIdShift_System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession,System.String,Mauve.Oci.OciPlatform,Mauve.Storage.Oci.OciLayerStore,Mauve.Storage.Lease,System.TimeSpan,Mauve.Storage.Oci.OciIdShift,System.Threading.CancellationToken)
+  name.vb: PullAsync(OciAnonymousPullSession, String, OciPlatform, OciLayerStore, Lease, TimeSpan, OciIdShift, CancellationToken)
+  fullName: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession, string, Mauve.Oci.OciPlatform, Mauve.Storage.Oci.OciLayerStore, Mauve.Storage.Lease, System.TimeSpan, Mauve.Storage.Oci.OciIdShift, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession, String, Mauve.Oci.OciPlatform, Mauve.Storage.Oci.OciLayerStore, Mauve.Storage.Lease, System.TimeSpan, Mauve.Storage.Oci.OciIdShift, System.Threading.CancellationToken)
+  nameWithType: OciAnonymousImagePuller.PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, TimeSpan, OciIdShift, CancellationToken)
+  nameWithType.vb: OciAnonymousImagePuller.PullAsync(OciAnonymousPullSession, String, OciPlatform, OciLayerStore, Lease, TimeSpan, OciIdShift, CancellationToken)
+- uid: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession,System.String,Mauve.Oci.OciPlatform,Mauve.Storage.Oci.OciLayerStore,Mauve.Storage.Lease,System.TimeSpan,System.Threading.CancellationToken)
+  name: PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, TimeSpan, CancellationToken)
+  href: api/Mauve.Oci.Storage.OciAnonymousImagePuller.html#Mauve_Oci_Storage_OciAnonymousImagePuller_PullAsync_Mauve_Oci_OciAnonymousPullSession_System_String_Mauve_Oci_OciPlatform_Mauve_Storage_Oci_OciLayerStore_Mauve_Storage_Lease_System_TimeSpan_System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession,System.String,Mauve.Oci.OciPlatform,Mauve.Storage.Oci.OciLayerStore,Mauve.Storage.Lease,System.TimeSpan,System.Threading.CancellationToken)
+  name.vb: PullAsync(OciAnonymousPullSession, String, OciPlatform, OciLayerStore, Lease, TimeSpan, CancellationToken)
+  fullName: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession, string, Mauve.Oci.OciPlatform, Mauve.Storage.Oci.OciLayerStore, Mauve.Storage.Lease, System.TimeSpan, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession, String, Mauve.Oci.OciPlatform, Mauve.Storage.Oci.OciLayerStore, Mauve.Storage.Lease, System.TimeSpan, System.Threading.CancellationToken)
+  nameWithType: OciAnonymousImagePuller.PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, TimeSpan, CancellationToken)
+  nameWithType.vb: OciAnonymousImagePuller.PullAsync(OciAnonymousPullSession, String, OciPlatform, OciLayerStore, Lease, TimeSpan, CancellationToken)
+- uid: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync*
+  name: PullAsync
+  href: api/Mauve.Oci.Storage.OciAnonymousImagePuller.html#Mauve_Oci_Storage_OciAnonymousImagePuller_PullAsync_
+  commentId: Overload:Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync
+  fullName: Mauve.Oci.Storage.OciAnonymousImagePuller.PullAsync
+  nameWithType: OciAnonymousImagePuller.PullAsync
+- uid: Mauve.Oci.Storage.OciBlobStorePuller
+  name: OciBlobStorePuller
+  href: api/Mauve.Oci.Storage.OciBlobStorePuller.html
+  commentId: T:Mauve.Oci.Storage.OciBlobStorePuller
+  fullName: Mauve.Oci.Storage.OciBlobStorePuller
+  nameWithType: OciBlobStorePuller
+- uid: Mauve.Oci.Storage.OciBlobStorePuller.MaximumBlobBytes
+  name: MaximumBlobBytes
+  href: api/Mauve.Oci.Storage.OciBlobStorePuller.html#Mauve_Oci_Storage_OciBlobStorePuller_MaximumBlobBytes
+  commentId: F:Mauve.Oci.Storage.OciBlobStorePuller.MaximumBlobBytes
+  fullName: Mauve.Oci.Storage.OciBlobStorePuller.MaximumBlobBytes
+  nameWithType: OciBlobStorePuller.MaximumBlobBytes
+- uid: Mauve.Oci.Storage.OciBlobStorePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession,Mauve.Oci.OciDescriptor,Mauve.Storage.BlobStore,Mauve.Storage.Lease,System.Int64,System.Threading.CancellationToken)
+  name: PullAsync(OciAnonymousPullSession, OciDescriptor, BlobStore, Lease, long, CancellationToken)
+  href: api/Mauve.Oci.Storage.OciBlobStorePuller.html#Mauve_Oci_Storage_OciBlobStorePuller_PullAsync_Mauve_Oci_OciAnonymousPullSession_Mauve_Oci_OciDescriptor_Mauve_Storage_BlobStore_Mauve_Storage_Lease_System_Int64_System_Threading_CancellationToken_
+  commentId: M:Mauve.Oci.Storage.OciBlobStorePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession,Mauve.Oci.OciDescriptor,Mauve.Storage.BlobStore,Mauve.Storage.Lease,System.Int64,System.Threading.CancellationToken)
+  name.vb: PullAsync(OciAnonymousPullSession, OciDescriptor, BlobStore, Lease, Long, CancellationToken)
+  fullName: Mauve.Oci.Storage.OciBlobStorePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession, Mauve.Oci.OciDescriptor, Mauve.Storage.BlobStore, Mauve.Storage.Lease, long, System.Threading.CancellationToken)
+  fullName.vb: Mauve.Oci.Storage.OciBlobStorePuller.PullAsync(Mauve.Oci.OciAnonymousPullSession, Mauve.Oci.OciDescriptor, Mauve.Storage.BlobStore, Mauve.Storage.Lease, Long, System.Threading.CancellationToken)
+  nameWithType: OciBlobStorePuller.PullAsync(OciAnonymousPullSession, OciDescriptor, BlobStore, Lease, long, CancellationToken)
+  nameWithType.vb: OciBlobStorePuller.PullAsync(OciAnonymousPullSession, OciDescriptor, BlobStore, Lease, Long, CancellationToken)
+- uid: Mauve.Oci.Storage.OciBlobStorePuller.PullAsync*
+  name: PullAsync
+  href: api/Mauve.Oci.Storage.OciBlobStorePuller.html#Mauve_Oci_Storage_OciBlobStorePuller_PullAsync_
+  commentId: Overload:Mauve.Oci.Storage.OciBlobStorePuller.PullAsync
+  fullName: Mauve.Oci.Storage.OciBlobStorePuller.PullAsync
+  nameWithType: OciBlobStorePuller.PullAsync
+- uid: Mauve.Oci.Storage.OciPulledImage
+  name: OciPulledImage
+  href: api/Mauve.Oci.Storage.OciPulledImage.html
+  commentId: T:Mauve.Oci.Storage.OciPulledImage
+  fullName: Mauve.Oci.Storage.OciPulledImage
+  nameWithType: OciPulledImage
+- uid: Mauve.Oci.Storage.OciPulledImage.#ctor(Mauve.Oci.OciResolvedManifest,Mauve.Oci.OciImageConfig,Mauve.Storage.Oci.UnpackedImage)
+  name: OciPulledImage(OciResolvedManifest, OciImageConfig, UnpackedImage)
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage__ctor_Mauve_Oci_OciResolvedManifest_Mauve_Oci_OciImageConfig_Mauve_Storage_Oci_UnpackedImage_
+  commentId: M:Mauve.Oci.Storage.OciPulledImage.#ctor(Mauve.Oci.OciResolvedManifest,Mauve.Oci.OciImageConfig,Mauve.Storage.Oci.UnpackedImage)
+  name.vb: New(OciResolvedManifest, OciImageConfig, UnpackedImage)
+  fullName: Mauve.Oci.Storage.OciPulledImage.OciPulledImage(Mauve.Oci.OciResolvedManifest, Mauve.Oci.OciImageConfig, Mauve.Storage.Oci.UnpackedImage)
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.New(Mauve.Oci.OciResolvedManifest, Mauve.Oci.OciImageConfig, Mauve.Storage.Oci.UnpackedImage)
+  nameWithType: OciPulledImage.OciPulledImage(OciResolvedManifest, OciImageConfig, UnpackedImage)
+  nameWithType.vb: OciPulledImage.New(OciResolvedManifest, OciImageConfig, UnpackedImage)
+- uid: Mauve.Oci.Storage.OciPulledImage.#ctor*
+  name: OciPulledImage
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage__ctor_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.#ctor
+  name.vb: New
+  fullName: Mauve.Oci.Storage.OciPulledImage.OciPulledImage
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.New
+  nameWithType: OciPulledImage.OciPulledImage
+  nameWithType.vb: OciPulledImage.New
+- uid: Mauve.Oci.Storage.OciPulledImage.Configuration
+  name: Configuration
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Configuration
+  commentId: P:Mauve.Oci.Storage.OciPulledImage.Configuration
+  fullName: Mauve.Oci.Storage.OciPulledImage.Configuration
+  nameWithType: OciPulledImage.Configuration
+- uid: Mauve.Oci.Storage.OciPulledImage.Configuration*
+  name: Configuration
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Configuration_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.Configuration
+  fullName: Mauve.Oci.Storage.OciPulledImage.Configuration
+  nameWithType: OciPulledImage.Configuration
+- uid: Mauve.Oci.Storage.OciPulledImage.Deconstruct(Mauve.Oci.OciResolvedManifest@,Mauve.Oci.OciImageConfig@,Mauve.Storage.Oci.UnpackedImage@)
+  name: Deconstruct(out OciResolvedManifest, out OciImageConfig, out UnpackedImage)
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Deconstruct_Mauve_Oci_OciResolvedManifest__Mauve_Oci_OciImageConfig__Mauve_Storage_Oci_UnpackedImage__
+  commentId: M:Mauve.Oci.Storage.OciPulledImage.Deconstruct(Mauve.Oci.OciResolvedManifest@,Mauve.Oci.OciImageConfig@,Mauve.Storage.Oci.UnpackedImage@)
+  name.vb: Deconstruct(OciResolvedManifest, OciImageConfig, UnpackedImage)
+  fullName: Mauve.Oci.Storage.OciPulledImage.Deconstruct(out Mauve.Oci.OciResolvedManifest, out Mauve.Oci.OciImageConfig, out Mauve.Storage.Oci.UnpackedImage)
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.Deconstruct(Mauve.Oci.OciResolvedManifest, Mauve.Oci.OciImageConfig, Mauve.Storage.Oci.UnpackedImage)
+  nameWithType: OciPulledImage.Deconstruct(out OciResolvedManifest, out OciImageConfig, out UnpackedImage)
+  nameWithType.vb: OciPulledImage.Deconstruct(OciResolvedManifest, OciImageConfig, UnpackedImage)
+- uid: Mauve.Oci.Storage.OciPulledImage.Deconstruct*
+  name: Deconstruct
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Deconstruct_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.Deconstruct
+  fullName: Mauve.Oci.Storage.OciPulledImage.Deconstruct
+  nameWithType: OciPulledImage.Deconstruct
+- uid: Mauve.Oci.Storage.OciPulledImage.Equals(Mauve.Oci.Storage.OciPulledImage)
+  name: Equals(OciPulledImage?)
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Equals_Mauve_Oci_Storage_OciPulledImage_
+  commentId: M:Mauve.Oci.Storage.OciPulledImage.Equals(Mauve.Oci.Storage.OciPulledImage)
+  name.vb: Equals(OciPulledImage)
+  fullName: Mauve.Oci.Storage.OciPulledImage.Equals(Mauve.Oci.Storage.OciPulledImage?)
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.Equals(Mauve.Oci.Storage.OciPulledImage)
+  nameWithType: OciPulledImage.Equals(OciPulledImage?)
+  nameWithType.vb: OciPulledImage.Equals(OciPulledImage)
+- uid: Mauve.Oci.Storage.OciPulledImage.Equals(System.Object)
+  name: Equals(object?)
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Equals_System_Object_
+  commentId: M:Mauve.Oci.Storage.OciPulledImage.Equals(System.Object)
+  name.vb: Equals(Object)
+  fullName: Mauve.Oci.Storage.OciPulledImage.Equals(object?)
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.Equals(Object)
+  nameWithType: OciPulledImage.Equals(object?)
+  nameWithType.vb: OciPulledImage.Equals(Object)
+- uid: Mauve.Oci.Storage.OciPulledImage.Equals*
+  name: Equals
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Equals_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.Equals
+  fullName: Mauve.Oci.Storage.OciPulledImage.Equals
+  nameWithType: OciPulledImage.Equals
+- uid: Mauve.Oci.Storage.OciPulledImage.GetHashCode
+  name: GetHashCode()
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_GetHashCode
+  commentId: M:Mauve.Oci.Storage.OciPulledImage.GetHashCode
+  fullName: Mauve.Oci.Storage.OciPulledImage.GetHashCode()
+  nameWithType: OciPulledImage.GetHashCode()
+- uid: Mauve.Oci.Storage.OciPulledImage.GetHashCode*
+  name: GetHashCode
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_GetHashCode_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.GetHashCode
+  fullName: Mauve.Oci.Storage.OciPulledImage.GetHashCode
+  nameWithType: OciPulledImage.GetHashCode
+- uid: Mauve.Oci.Storage.OciPulledImage.Image
+  name: Image
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Image
+  commentId: P:Mauve.Oci.Storage.OciPulledImage.Image
+  fullName: Mauve.Oci.Storage.OciPulledImage.Image
+  nameWithType: OciPulledImage.Image
+- uid: Mauve.Oci.Storage.OciPulledImage.Image*
+  name: Image
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Image_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.Image
+  fullName: Mauve.Oci.Storage.OciPulledImage.Image
+  nameWithType: OciPulledImage.Image
+- uid: Mauve.Oci.Storage.OciPulledImage.Manifest
+  name: Manifest
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Manifest
+  commentId: P:Mauve.Oci.Storage.OciPulledImage.Manifest
+  fullName: Mauve.Oci.Storage.OciPulledImage.Manifest
+  nameWithType: OciPulledImage.Manifest
+- uid: Mauve.Oci.Storage.OciPulledImage.Manifest*
+  name: Manifest
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_Manifest_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.Manifest
+  fullName: Mauve.Oci.Storage.OciPulledImage.Manifest
+  nameWithType: OciPulledImage.Manifest
+- uid: Mauve.Oci.Storage.OciPulledImage.ToString
+  name: ToString()
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_ToString
+  commentId: M:Mauve.Oci.Storage.OciPulledImage.ToString
+  fullName: Mauve.Oci.Storage.OciPulledImage.ToString()
+  nameWithType: OciPulledImage.ToString()
+- uid: Mauve.Oci.Storage.OciPulledImage.ToString*
+  name: ToString
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_ToString_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.ToString
+  fullName: Mauve.Oci.Storage.OciPulledImage.ToString
+  nameWithType: OciPulledImage.ToString
+- uid: Mauve.Oci.Storage.OciPulledImage.op_Equality(Mauve.Oci.Storage.OciPulledImage,Mauve.Oci.Storage.OciPulledImage)
+  name: operator ==(OciPulledImage?, OciPulledImage?)
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_op_Equality_Mauve_Oci_Storage_OciPulledImage_Mauve_Oci_Storage_OciPulledImage_
+  commentId: M:Mauve.Oci.Storage.OciPulledImage.op_Equality(Mauve.Oci.Storage.OciPulledImage,Mauve.Oci.Storage.OciPulledImage)
+  name.vb: =(OciPulledImage, OciPulledImage)
+  fullName: Mauve.Oci.Storage.OciPulledImage.operator ==(Mauve.Oci.Storage.OciPulledImage?, Mauve.Oci.Storage.OciPulledImage?)
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.=(Mauve.Oci.Storage.OciPulledImage, Mauve.Oci.Storage.OciPulledImage)
+  nameWithType: OciPulledImage.operator ==(OciPulledImage?, OciPulledImage?)
+  nameWithType.vb: OciPulledImage.=(OciPulledImage, OciPulledImage)
+- uid: Mauve.Oci.Storage.OciPulledImage.op_Equality*
+  name: operator ==
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_op_Equality_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.op_Equality
+  name.vb: =
+  fullName: Mauve.Oci.Storage.OciPulledImage.operator ==
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.=
+  nameWithType: OciPulledImage.operator ==
+  nameWithType.vb: OciPulledImage.=
+- uid: Mauve.Oci.Storage.OciPulledImage.op_Inequality(Mauve.Oci.Storage.OciPulledImage,Mauve.Oci.Storage.OciPulledImage)
+  name: operator !=(OciPulledImage?, OciPulledImage?)
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_op_Inequality_Mauve_Oci_Storage_OciPulledImage_Mauve_Oci_Storage_OciPulledImage_
+  commentId: M:Mauve.Oci.Storage.OciPulledImage.op_Inequality(Mauve.Oci.Storage.OciPulledImage,Mauve.Oci.Storage.OciPulledImage)
+  name.vb: <>(OciPulledImage, OciPulledImage)
+  fullName: Mauve.Oci.Storage.OciPulledImage.operator !=(Mauve.Oci.Storage.OciPulledImage?, Mauve.Oci.Storage.OciPulledImage?)
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.<>(Mauve.Oci.Storage.OciPulledImage, Mauve.Oci.Storage.OciPulledImage)
+  nameWithType: OciPulledImage.operator !=(OciPulledImage?, OciPulledImage?)
+  nameWithType.vb: OciPulledImage.<>(OciPulledImage, OciPulledImage)
+- uid: Mauve.Oci.Storage.OciPulledImage.op_Inequality*
+  name: operator !=
+  href: api/Mauve.Oci.Storage.OciPulledImage.html#Mauve_Oci_Storage_OciPulledImage_op_Inequality_
+  commentId: Overload:Mauve.Oci.Storage.OciPulledImage.op_Inequality
+  name.vb: <>
+  fullName: Mauve.Oci.Storage.OciPulledImage.operator !=
+  fullName.vb: Mauve.Oci.Storage.OciPulledImage.<>
+  nameWithType: OciPulledImage.operator !=
+  nameWithType.vb: OciPulledImage.<>

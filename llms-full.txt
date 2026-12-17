@@ -1,0 +1,1431 @@
+# Mauve.Oci
+
+> Mauve.Oci is a NativeAOT-compatible Linux OCI registry client library for .NET 10. It pulls images by digest: reference and digest validation, bounded manifest and index resolution, image configuration parsing, anonymous pull-only Bearer authentication with confined redirects, and verified pulls into Mauve.Storage.
+
+This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Oci. The linked pages describe the same version as this file. A single-file version with full guides and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Oci/main/llms-full.txt).
+
+## Rules for correct usage
+
+- Linux only. Packages: `Mauve.Oci` (protocol primitives, BCL only) and `Mauve.Oci.Storage` (pull into `Mauve.Storage`). Keep both at one version. Neither depends on Mauve.Fleet.
+- Pull by digest only. Parse references with `OciImageReference.TryParse`; only canonical `sha256` digests are accepted.
+- You own policy: pass a realm predicate that authorizes only the token services you trust, a transport with your connection-address policy, overall deadlines and cancellation.
+- Authentication is anonymous and pull-only: one Bearer exchange per request, exact repository scope, no token caching, and the token never leaves the registry origin.
+- Never trust unverified content. Verify a configuration's descriptor digest and size before `OciImageConfig.Parse`; blobs are published to storage only after exact size and digest verification.
+- Manifests never redirect. Blob redirects are limited to three safe public HTTPS targets.
+- `OciAnonymousImagePuller` unpacks with the strict policy and diff-ID verification and returns a leased chain snapshot; hold the lease and dispose the store and session. Use the ID-shift overload only when your store can represent the mapped IDs.
+- Runtime configuration mapping, credentialed authentication, retries and image push are not implemented.
+- NativeAOT and trimming: no reflection.
+
+## Docs
+
+- [README](https://mauve.github.io/Mauve.Oci/main/README.md): packages, installation and build.
+- [Features guide](https://mauve.github.io/Mauve.Oci/main/FEATURES.md): every capability with limits and status.
+- [Diagnostic codes](https://mauve.github.io/Mauve.Oci/main/docs/ERROR_CODES.md): `MO-OCI-NNNN` codes and the exceptions the libraries throw.
+- [Documentation site](https://mauve.github.io/Mauve.Oci/main/): rendered guides and API reference.
+
+## API reference
+
+- [Mauve.Oci](https://mauve.github.io/Mauve.Oci/main/api/Mauve.Oci.html): `OciImageReference`, `OciDigest`, `OciAnonymousPullSession`, `OciManifestResolver`, `OciImageConfig`, `OciRegistryTransport`.
+- [Mauve.Oci.Storage](https://mauve.github.io/Mauve.Oci/main/api/Mauve.Oci.Storage.html): `OciAnonymousImagePuller`, `OciBlobStorePuller`.
+
+## Optional
+
+- [Changelog](https://mauve.github.io/Mauve.Oci/main/CHANGELOG.md)
+- [Source repository](https://github.com/mauve/Mauve.Oci)
+
+# Full documentation
+
+The sections below contain the guides, example READMEs, complete example sources and a public API summary for Mauve.Oci main. Links point to https://mauve.github.io/Mauve.Oci/main/.
+
+---
+
+Source: README.md
+
+# Mauve.Oci
+
+`Mauve.Oci` is a Native AOT-compatible .NET library for pulling OCI images by
+digest. It parses and validates image references and digests, resolves
+manifests and indexes for `linux/amd64` and `linux/arm64`, runs the anonymous
+pull-only Bearer exchange for a realm you authorize, and verifies every
+descriptor while streaming. `Mauve.Oci.Storage` pulls the verified blobs into a
+[Mauve.Storage](https://github.com/mauve/Mauve.Storage) store and unpacks the
+layers. It needs no container engine.
+
+- Documentation: <https://mauve.github.io/Mauve.Oci/latest/>
+- Feature overview: [FEATURES.md](https://mauve.github.io/Mauve.Oci/main/FEATURES.md)
+- Changelog: [CHANGELOG.md](https://mauve.github.io/Mauve.Oci/main/CHANGELOG.md)
+- Diagnostic codes: [docs/ERROR_CODES.md](https://mauve.github.io/Mauve.Oci/main/docs/ERROR_CODES.md)
+- Requirements: [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/Requirements/FEAT-22-Mauve-Oci.md)
+
+## Packages
+
+| Package | Contents |
+|---|---|
+| [`Mauve.Oci`](https://www.nuget.org/packages/Mauve.Oci) | References, digests, manifest resolution, image configuration, anonymous session, transport |
+| [`Mauve.Oci.Storage`](https://www.nuget.org/packages/Mauve.Oci.Storage) | Verified blob transfer and strict image pull into `Mauve.Storage` |
+
+```sh
+dotnet add package Mauve.Oci
+dotnet add package Mauve.Oci.Storage
+```
+
+Both target .NET 10 on Linux. `Mauve.Oci` depends only on the BCL.
+`Mauve.Oci.Storage` also depends on `Mauve.Storage` and `Mauve.Storage.Oci`. The
+[package README](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/src/Mauve.Oci/README.md) has examples.
+
+## Build and test
+
+The repository uses the .NET 11 SDK (`global.json`).
+
+```sh
+dotnet restore Mauve.Oci.slnx
+dotnet build Mauve.Oci.slnx -c Release
+dotnet test --solution Mauve.Oci.slnx -c Release --no-build
+```
+
+Tests run offline against an in-memory registry. Live-registry pulls are not
+covered here; see [docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/validation-gaps.md) and
+[docs/validation-targets.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/validation-targets.md). Contributions: see
+[CONTRIBUTING.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/CONTRIBUTING.md). Releases: see [docs/RELEASING.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/RELEASING.md).
+
+## License
+
+MIT, see [LICENSE](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/LICENSE).
+
+---
+
+Source: FEATURES.md
+
+# Mauve.Oci features
+
+This guide is the feature overview for Mauve.Oci. Each section names the owning
+requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
+evidence status. **IMPLEMENTED** items are covered by portable offline tests;
+**PROTECTED/ENVIRONMENT-GATED** items are evidence only where the consumer's
+lane ran; **PLANNED** items do not exist yet. Per-requirement evidence is in
+[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/validation-gaps.md). Installation is described in
+the [README](https://mauve.github.io/Mauve.Oci/main/index.md#packages); diagnostics are in
+[ERROR_CODES.md](https://mauve.github.io/Mauve.Oci/main/docs/ERROR_CODES.md).
+
+## Parse references and verify digests
+
+`OciImageReference.TryParse` accepts only `registry/repository@sha256:<hex>`
+and validates the registry and repository grammar before any network request.
+`OciDigest.Validate` and `OciDigest.Verify` check canonical SHA-256 digests
+(FEAT-22-001). **IMPLEMENTED.**
+
+```csharp
+using Mauve.Oci;
+
+if (OciImageReference.TryParse(
+        "registry.example/team/app@sha256:" + new string('a', 64), out var reference))
+{
+    Console.WriteLine(reference.RegistryAndRepository);
+}
+```
+
+## Resolve manifests
+
+`OciManifestResolver` selects one `linux/amd64` or `linux/arm64` manifest from
+an index and verifies the root and selected manifest digests, descriptor size
+and media type. Parsing rejects duplicate JSON properties and deep nesting
+(FEAT-22-001). **IMPLEMENTED.**
+
+## Parse image configuration
+
+`OciImageConfig.Parse` bounds the configuration to 1 MiB and 128 layers,
+requires the requested architecture and one canonical diff ID per layer, and
+exposes bounded raw `Env` and `WorkingDir` values (FEAT-22-002). Mapping the
+configuration to a runtime configuration is **PLANNED**. Parsing is
+**IMPLEMENTED.**
+
+## Authenticate anonymously
+
+`OciAnonymousPullSession` performs at most one anonymous Bearer exchange per
+request, with the exact repository pull scope and a realm your predicate
+authorizes. Redirects are confined: manifests never redirect, blobs follow at
+most three safe redirects, and the token stays on the registry origin
+(FEAT-22-003). Credentialed authentication and token caching are **PLANNED**.
+The anonymous session is **IMPLEMENTED.**
+
+```csharp
+using Mauve.Oci;
+
+using var transport = new OciRegistryTransport(TimeSpan.FromSeconds(30));
+var session = new OciAnonymousPullSession(
+    transport,
+    "registry.example/team/app",
+    static realm => realm.Host == "auth.registry.example");
+var (manifest, configuration) = await session.ResolveImageMetadataAsync(
+    "sha256:" + new string('a', 64), OciPlatform.LinuxAmd64, cancellationToken);
+```
+
+## Pin connections to approved addresses
+
+`OciAddressCheckedConnector` resolves each new connection once and connects
+only to addresses your predicate approves, while the HTTPS handler keeps TLS
+hostname and certificate validation (FEAT-22-001). **IMPLEMENTED.**
+
+## Pull into storage
+
+`OciBlobStorePuller` streams a blob into a `Mauve.Storage` store and publishes
+it only after exact size and digest verification (FEAT-22-004).
+`OciAnonymousImagePuller` verifies metadata, downloads each layer, unpacks the
+layers with the strict policy and diff-ID verification, and returns the leased
+chain snapshot (FEAT-22-005). An ID-shift overload preserves ownership within a
+range you choose (FEAT-22-006). **IMPLEMENTED.**
+
+```csharp
+using Mauve.Oci;
+using Mauve.Oci.Storage;
+
+var pulled = await OciAnonymousImagePuller.PullAsync(
+    session, rootDigest, OciPlatform.LinuxAmd64, layerStore, lease, cancellationToken);
+```
+
+## Test against an in-memory registry
+
+`Mauve.Oci.TestSupport` is a test-only project in this repository (it is not
+packaged). Its `OciTestRegistry` serves configured digest-addressed responses
+for one HTTPS origin without opening a socket.
+
+## Known limits
+
+- Linux only. Anonymous pull-only access is the only authentication mode.
+- No retries, resumable transfers, token caching or image push.
+- The caller owns realm trust, address policy, overall deadlines and the
+  storage lease; the libraries do not infer them.
+- Live registries and mapped user namespaces are validated by consumers, not by
+  this repository's tests.
+
+---
+
+Source: docs/ERROR_CODES.md
+
+# Mauve.Oci diagnostic codes
+
+Every visible Mauve.Oci warning or error carries a stable `MO-OCI-NNNN` code.
+Codes `01xx` are emitted by the repository's build and verification scripts.
+Codes are never reused.
+
+## Library exceptions
+
+The libraries do not log and do not define runtime codes. They fail closed with
+standard .NET exceptions, which consumers map to their own diagnostics:
+
+| Exception | Meaning |
+| --- | --- |
+| `ArgumentException`, `ArgumentOutOfRangeException`, `FormatException` | A reference, digest, redirect target, deadline, limit or ID shift was invalid; raised before any network request or publication. |
+| `InvalidDataException` | Registry content was malformed, oversized, unsupported, or did not match its descriptor size or digest. Nothing was published. |
+| `JsonException` | A manifest or configuration had duplicate properties, excessive nesting or invalid structure. |
+| `TimeoutException` | A caller-set token, metadata or blob deadline elapsed. |
+| `OperationCanceledException` | The caller cancelled the operation. Nothing was published. |
+| `StorageException` | `Mauve.Storage` rejected a layer or digest; see the Mauve.Storage diagnostic codes. |
+
+## Build and verification diagnostics
+
+| Code | Severity | Requirement | Meaning | Operator action |
+| --- | --- | --- | --- | --- |
+| `MO-OCI-0102` | Error | FEAT-22-007 | A required command is missing for a repository verification script. | Install the listed commands and rerun the script. |
+
+---
+
+Source: CHANGELOG.md
+
+# Changelog
+
+All notable changes to this project will be documented here. The format is
+based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-17
+
+### Added
+
+- First standalone release of `Mauve.Oci` and `Mauve.Oci.Storage`, extracted
+  with their history from Mauve.Fleet: digest-pinned references, SHA-256 digest
+  verification, bounded manifest and index resolution, image configuration
+  parsing, the anonymous Bearer session with confined redirects, an
+  address-checked HTTPS transport, verified blob transfer and strict anonymous
+  image pull into `Mauve.Storage`.
+
+---
+
+# Example sources
+
+Each example has an equivalent Declarative (generated) and Manual (explicit model) implementation.
+
+---
+
+# Public API summary
+
+Generated from the Mauve.Oci assemblies. Full API pages: https://mauve.github.io/Mauve.Oci/main/api/
+
+## Class OciAddressCheckedConnector
+
+Resolves each connection once, applies a caller-owned address policy, and connects
+
+```csharp
+public sealed class OciAddressCheckedConnector
+```
+
+### Constructors
+
+#### OciAddressCheckedConnector(Func<DnsEndPoint, IPAddress, bool>)
+
+Creates a connector that resolves hosts with DNS and connects only to addresses approved by the policy.
+
+```csharp
+public OciAddressCheckedConnector(Func<DnsEndPoint, IPAddress, bool> isAllowed)
+```
+
+### Methods
+
+#### ConnectAsync(SocketsHttpConnectionContext, CancellationToken)
+
+Supplies a raw connected stream to <xref href="System.Net.Http.SocketsHttpHandler.ConnectCallback" data-throw-if-not-resolved="false"></xref>.
+
+```csharp
+public ValueTask<Stream> ConnectAsync(SocketsHttpConnectionContext context, CancellationToken cancellationToken)
+```
+
+## Class OciAnonymousPullSession
+
+Anonymous, repository-scoped registry requests with a single Bearer challenge exchange.
+
+```csharp
+public sealed class OciAnonymousPullSession
+```
+
+### Constructors
+
+#### OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>)
+
+Creates a session for a validated registry and repository. The transport must apply
+
+```csharp
+public OciAnonymousPullSession(OciRegistryTransport transport, string registryAndRepository, Func<Uri, bool> isTrustedRealm)
+```
+
+#### OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int)
+
+Creates a session with a caller-selected token response bound, not exceeding the
+
+```csharp
+public OciAnonymousPullSession(OciRegistryTransport transport, string registryAndRepository, Func<Uri, bool> isTrustedRealm, int maximumTokenResponseBytes)
+```
+
+#### OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int, TimeSpan)
+
+Creates a session with a bounded token exchange, including reading its response.
+
+```csharp
+public OciAnonymousPullSession(OciRegistryTransport transport, string registryAndRepository, Func<Uri, bool> isTrustedRealm, int maximumTokenResponseBytes, TimeSpan tokenTimeout)
+```
+
+#### OciAnonymousPullSession(OciRegistryTransport, string, Func<Uri, bool>, int, TimeSpan, TimeSpan)
+
+Creates a session with separate token and per-metadata-request deadlines.
+
+```csharp
+public OciAnonymousPullSession(OciRegistryTransport transport, string registryAndRepository, Func<Uri, bool> isTrustedRealm, int maximumTokenResponseBytes, TimeSpan tokenTimeout, TimeSpan metadataTimeout)
+```
+
+### Methods
+
+#### GetAsync(string, OciRegistryRequestKind, CancellationToken)
+
+Requests one manifest or blob by digest. Responses are owned by the caller, which
+
+```csharp
+public ValueTask<HttpResponseMessage> GetAsync(string digest, OciRegistryRequestKind kind, CancellationToken cancellationToken = default)
+```
+
+#### ResolveImageMetadataAsync(string, OciPlatform, CancellationToken)
+
+Resolves and verifies manifest and configuration metadata without publishing
+
+```csharp
+public ValueTask<(OciResolvedManifest Manifest, OciImageConfig Configuration)> ResolveImageMetadataAsync(string rootDigest, OciPlatform platform, CancellationToken cancellationToken = default)
+```
+
+#### ResolveManifestAsync(string, OciPlatform, CancellationToken)
+
+Fetches and resolves a digest-pinned manifest without publishing it. The caller
+
+```csharp
+public ValueTask<OciResolvedManifest> ResolveManifestAsync(string rootDigest, OciPlatform platform, CancellationToken cancellationToken = default)
+```
+
+## Class OciBasicChallenge
+
+A parsed registry Basic authentication challenge.
+
+```csharp
+public sealed record OciBasicChallenge : IEquatable<OciBasicChallenge>
+```
+
+### Constructors
+
+#### OciBasicChallenge(string)
+
+A parsed registry Basic authentication challenge.
+
+```csharp
+public OciBasicChallenge(string Realm)
+```
+
+### Properties
+
+#### Realm
+
+The realm named by the challenge.
+
+```csharp
+public string Realm { get; init; }
+```
+
+### Methods
+
+#### <Clone>$()
+
+```csharp
+public OciBasicChallenge <Clone>$()
+```
+
+#### Deconstruct(out string)
+
+```csharp
+public void Deconstruct(out string Realm)
+```
+
+#### Equals(object?)
+
+```csharp
+public override bool Equals(object? obj)
+```
+
+#### Equals(OciBasicChallenge?)
+
+```csharp
+public bool Equals(OciBasicChallenge? other)
+```
+
+#### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+#### Parse(string)
+
+Parses a <code>WWW-Authenticate</code> Basic challenge header.
+
+```csharp
+public static OciBasicChallenge Parse(string header)
+```
+
+#### ToString()
+
+```csharp
+public override string ToString()
+```
+
+### Operators
+
+#### operator ==(OciBasicChallenge?, OciBasicChallenge?)
+
+```csharp
+public static bool operator ==(OciBasicChallenge? left, OciBasicChallenge? right)
+```
+
+#### operator !=(OciBasicChallenge?, OciBasicChallenge?)
+
+```csharp
+public static bool operator !=(OciBasicChallenge? left, OciBasicChallenge? right)
+```
+
+## Class OciBearerChallenge
+
+A parsed registry Bearer authentication challenge.
+
+```csharp
+public sealed record OciBearerChallenge : IEquatable<OciBearerChallenge>
+```
+
+### Constructors
+
+#### OciBearerChallenge(Uri, string, string)
+
+A parsed registry Bearer authentication challenge.
+
+```csharp
+public OciBearerChallenge(Uri Realm, string Service, string Scope)
+```
+
+### Fields
+
+#### MaximumHeaderBytes
+
+The maximum accepted challenge header size in UTF-8 bytes.
+
+```csharp
+public const int MaximumHeaderBytes = 4096
+```
+
+#### MaximumParameters
+
+The maximum number of challenge parameters accepted.
+
+```csharp
+public const int MaximumParameters = 16
+```
+
+### Properties
+
+#### Realm
+
+The token endpoint URI named by the challenge.
+
+```csharp
+public Uri Realm { get; init; }
+```
+
+#### Scope
+
+The access scope to request a token for.
+
+```csharp
+public string Scope { get; init; }
+```
+
+#### Service
+
+The service name to request a token for.
+
+```csharp
+public string Service { get; init; }
+```
+
+### Methods
+
+#### <Clone>$()
+
+```csharp
+public OciBearerChallenge <Clone>$()
+```
+
+#### CreateTokenUri()
+
+Builds the pull-token URI from this challenge. Existing query parameters must use
+
+```csharp
+public Uri CreateTokenUri()
+```
+
+#### Deconstruct(out Uri, out string, out string)
+
+```csharp
+public void Deconstruct(out Uri Realm, out string Service, out string Scope)
+```
+
+#### Equals(object?)
+
+```csharp
+public override bool Equals(object? obj)
+```
+
+#### Equals(OciBearerChallenge?)
+
+```csharp
+public bool Equals(OciBearerChallenge? other)
+```
+
+#### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+#### Parse(string)
+
+Parses a <code>WWW-Authenticate</code> Bearer challenge header.
+
+```csharp
+public static OciBearerChallenge Parse(string header)
+```
+
+#### ToString()
+
+```csharp
+public override string ToString()
+```
+
+### Operators
+
+#### operator ==(OciBearerChallenge?, OciBearerChallenge?)
+
+```csharp
+public static bool operator ==(OciBearerChallenge? left, OciBearerChallenge? right)
+```
+
+#### operator !=(OciBearerChallenge?, OciBearerChallenge?)
+
+```csharp
+public static bool operator !=(OciBearerChallenge? left, OciBearerChallenge? right)
+```
+
+## Class OciBlobRedirect
+
+A validated blob redirect and whether it may receive the registry's Bearer credential.
+
+```csharp
+public sealed class OciBlobRedirect
+```
+
+### Properties
+
+#### AllowRegistryBearer
+
+Whether the target is the registry origin and may receive the registry Bearer credential.
+
+```csharp
+public bool AllowRegistryBearer { get; }
+```
+
+#### Target
+
+The absolute HTTPS redirect target.
+
+```csharp
+public Uri Target { get; }
+```
+
+### Methods
+
+#### Resolve(Uri, Uri?, Uri)
+
+Resolves a redirect under the Fleet public-HTTPS redirect policy. Callers must bound
+
+```csharp
+public static OciBlobRedirect Resolve(Uri requestUri, Uri? location, Uri registryOrigin)
+```
+
+## Class OciDescriptor
+
+An OCI content descriptor.
+
+```csharp
+public sealed record OciDescriptor : IEquatable<OciDescriptor>
+```
+
+### Constructors
+
+#### OciDescriptor(string, string, long)
+
+An OCI content descriptor.
+
+```csharp
+public OciDescriptor(string MediaType, string Digest, long Size)
+```
+
+### Properties
+
+#### Digest
+
+The content digest, such as <code>sha256:...</code>.
+
+```csharp
+public string Digest { get; init; }
+```
+
+#### MediaType
+
+The content media type.
+
+```csharp
+public string MediaType { get; init; }
+```
+
+#### Size
+
+The content size in bytes.
+
+```csharp
+public long Size { get; init; }
+```
+
+### Methods
+
+#### <Clone>$()
+
+```csharp
+public OciDescriptor <Clone>$()
+```
+
+#### Deconstruct(out string, out string, out long)
+
+```csharp
+public void Deconstruct(out string MediaType, out string Digest, out long Size)
+```
+
+#### Equals(object?)
+
+```csharp
+public override bool Equals(object? obj)
+```
+
+#### Equals(OciDescriptor?)
+
+```csharp
+public bool Equals(OciDescriptor? other)
+```
+
+#### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+#### ToString()
+
+```csharp
+public override string ToString()
+```
+
+### Operators
+
+#### operator ==(OciDescriptor?, OciDescriptor?)
+
+```csharp
+public static bool operator ==(OciDescriptor? left, OciDescriptor? right)
+```
+
+#### operator !=(OciDescriptor?, OciDescriptor?)
+
+```csharp
+public static bool operator !=(OciDescriptor? left, OciDescriptor? right)
+```
+
+## Class OciDigest
+
+Validates and verifies lowercase SHA-256 OCI digests.
+
+```csharp
+public static class OciDigest
+```
+
+### Methods
+
+#### Validate(string)
+
+Validates that a digest is <code>sha256:</code> followed by 64 lowercase hexadecimal characters.
+
+```csharp
+public static void Validate(string digest)
+```
+
+#### Verify(ReadOnlySpan<byte>, string)
+
+Verifies that content hashes to the expected SHA-256 digest.
+
+```csharp
+public static void Verify(ReadOnlySpan<byte> content, string expectedDigest)
+```
+
+## Class OciImageConfig
+
+Validated platform, layer identities, and selected runtime values from an OCI image configuration.
+
+```csharp
+public sealed class OciImageConfig
+```
+
+### Fields
+
+#### MaximumBytes
+
+The maximum accepted configuration size in bytes.
+
+```csharp
+public const int MaximumBytes = 1048576
+```
+
+#### MaximumLayers
+
+The maximum accepted number of layers.
+
+```csharp
+public const int MaximumLayers = 128
+```
+
+### Properties
+
+#### DiffIds
+
+The ordered uncompressed layer digests (diff IDs).
+
+```csharp
+public IReadOnlyList<string> DiffIds { get; }
+```
+
+#### Environment
+
+Ordered OCI environment entries, before consumer-specific validation or merging.
+
+```csharp
+public IReadOnlyList<string> Environment { get; }
+```
+
+#### Platform
+
+The platform the configuration was validated against.
+
+```csharp
+public OciPlatform Platform { get; }
+```
+
+#### WorkingDirectory
+
+The OCI working directory, or an empty string when absent.
+
+```csharp
+public string WorkingDirectory { get; }
+```
+
+### Methods
+
+#### Parse(ReadOnlyMemory<byte>, OciPlatform, int)
+
+Parses the platform and required layer identities. The caller must separately verify
+
+```csharp
+public static OciImageConfig Parse(ReadOnlyMemory<byte> json, OciPlatform platform, int layerCount)
+```
+
+## Class OciImageReference
+
+A digest-pinned image reference.
+
+```csharp
+public sealed record OciImageReference : IEquatable<OciImageReference>
+```
+
+### Constructors
+
+#### OciImageReference(string, string, string)
+
+A digest-pinned image reference.
+
+```csharp
+public OciImageReference(string RegistryAndRepository, string Algorithm, string Digest)
+```
+
+### Properties
+
+#### Algorithm
+
+The digest algorithm name.
+
+```csharp
+public string Algorithm { get; init; }
+```
+
+#### Digest
+
+The lowercase hexadecimal digest value.
+
+```csharp
+public string Digest { get; init; }
+```
+
+#### RegistryAndRepository
+
+The registry authority and repository path.
+
+```csharp
+public string RegistryAndRepository { get; init; }
+```
+
+### Methods
+
+#### <Clone>$()
+
+```csharp
+public OciImageReference <Clone>$()
+```
+
+#### Deconstruct(out string, out string, out string)
+
+```csharp
+public void Deconstruct(out string RegistryAndRepository, out string Algorithm, out string Digest)
+```
+
+#### Equals(object?)
+
+```csharp
+public override bool Equals(object? obj)
+```
+
+#### Equals(OciImageReference?)
+
+```csharp
+public bool Equals(OciImageReference? other)
+```
+
+#### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+#### ToString()
+
+Formats the reference as <code>registry/repository@algorithm:digest</code>.
+
+```csharp
+public override string ToString()
+```
+
+#### TryParse(string, out OciImageReference?)
+
+Attempts to parse a <code>registry/repository@sha256:digest</code> reference.
+
+```csharp
+public static bool TryParse(string value, out OciImageReference? reference)
+```
+
+### Operators
+
+#### operator ==(OciImageReference?, OciImageReference?)
+
+```csharp
+public static bool operator ==(OciImageReference? left, OciImageReference? right)
+```
+
+#### operator !=(OciImageReference?, OciImageReference?)
+
+```csharp
+public static bool operator !=(OciImageReference? left, OciImageReference? right)
+```
+
+## Class OciManifest
+
+A parsed OCI or Docker image manifest or image index.
+
+```csharp
+public sealed class OciManifest
+```
+
+### Fields
+
+#### DockerManifestListMediaType
+
+The Docker manifest list media type.
+
+```csharp
+public const string DockerManifestListMediaType = "application/vnd.docker.distribution.manifest.list.v2+json"
+```
+
+#### DockerManifestMediaType
+
+The Docker schema 2 image manifest media type.
+
+```csharp
+public const string DockerManifestMediaType = "application/vnd.docker.distribution.manifest.v2+json"
+```
+
+#### ImageIndexMediaType
+
+The OCI image index media type.
+
+```csharp
+public const string ImageIndexMediaType = "application/vnd.oci.image.index.v1+json"
+```
+
+#### ImageManifestMediaType
+
+The OCI image manifest media type.
+
+```csharp
+public const string ImageManifestMediaType = "application/vnd.oci.image.manifest.v1+json"
+```
+
+#### MaximumBytes
+
+The maximum accepted manifest size in bytes.
+
+```csharp
+public const int MaximumBytes = 4194304
+```
+
+### Properties
+
+#### IsIndex
+
+Whether the manifest is an image index or manifest list rather than a single image manifest.
+
+```csharp
+public bool IsIndex { get; }
+```
+
+#### MediaType
+
+The manifest media type.
+
+```csharp
+public string MediaType { get; }
+```
+
+### Methods
+
+#### GetImageDescriptors()
+
+Gets the config and layer descriptors of an image manifest.
+
+```csharp
+public (OciDescriptor Config, IReadOnlyList<OciDescriptor> Layers) GetImageDescriptors()
+```
+
+#### Parse(ReadOnlySpan<byte>)
+
+Parses bounded manifest bytes; callers must verify their digest and descriptor size separately.
+
+```csharp
+public static OciManifest Parse(ReadOnlySpan<byte> json)
+```
+
+#### SelectPlatform(OciPlatform)
+
+Selects the single image descriptor matching a Linux platform from an index.
+
+```csharp
+public OciDescriptor SelectPlatform(OciPlatform platform)
+```
+
+## Class OciManifestResolver
+
+Resolves a digest-pinned image or a single-platform manifest index.
+
+```csharp
+public static class OciManifestResolver
+```
+
+### Methods
+
+#### ResolveAsync(string, OciPlatform, Func<string, long?, CancellationToken, ValueTask<byte[]>>, CancellationToken)
+
+Fetches and independently verifies each manifest's digest and any descriptor size.
+
+```csharp
+public static ValueTask<OciResolvedManifest> ResolveAsync(string rootDigest, OciPlatform platform, Func<string, long?, CancellationToken, ValueTask<byte[]>> fetch, CancellationToken cancellationToken = default)
+```
+
+## Enum OciPlatform
+
+The supported image platforms.
+
+```csharp
+public enum OciPlatform
+```
+
+### Fields
+
+- `LinuxAmd64 = 0`
+Linux on x86-64.
+
+- `LinuxArm64 = 1`
+Linux on 64-bit ARM.
+
+## Enum OciRegistryRequestKind
+
+The kind of registry request being sent.
+
+```csharp
+public enum OciRegistryRequestKind
+```
+
+### Fields
+
+- `Blob = 1`
+A blob request.
+
+- `Manifest = 0`
+A manifest request.
+
+- `Token = 2`
+A token endpoint request.
+
+## Class OciRegistryTransport
+
+Single-attempt HTTPS requests to an OCI registry with automatic redirects disabled.
+
+```csharp
+public sealed class OciRegistryTransport : IDisposable
+```
+
+### Constructors
+
+#### OciRegistryTransport(TimeSpan)
+
+Creates a transport that owns its HTTP client.
+
+```csharp
+public OciRegistryTransport(TimeSpan timeout)
+```
+
+#### OciRegistryTransport(TimeSpan, Func<SocketsHttpConnectionContext, CancellationToken, ValueTask<Stream>>?)
+
+Creates a transport with an optional connection callback. Callers using a callback
+
+```csharp
+public OciRegistryTransport(TimeSpan timeout, Func<SocketsHttpConnectionContext, CancellationToken, ValueTask<Stream>>? connectCallback)
+```
+
+### Methods
+
+#### Dispose()
+
+Disposes the underlying HTTP client when this transport owns it.
+
+```csharp
+public void Dispose()
+```
+
+#### GetAsync(Uri, OciRegistryRequestKind, Func<AuthenticationHeaderValue?>?, CancellationToken)
+
+Sends one request and returns its response without following redirects.
+
+```csharp
+public ValueTask<HttpResponseMessage> GetAsync(Uri uri, OciRegistryRequestKind kind, Func<AuthenticationHeaderValue?>? authorize, CancellationToken cancellationToken = default)
+```
+
+## Class OciResolvedManifest
+
+Verified image manifest identity and descriptors.
+
+```csharp
+public sealed class OciResolvedManifest
+```
+
+### Properties
+
+#### Config
+
+The image configuration descriptor.
+
+```csharp
+public OciDescriptor Config { get; }
+```
+
+#### Layers
+
+The ordered layer descriptors.
+
+```csharp
+public IReadOnlyList<OciDescriptor> Layers { get; }
+```
+
+#### ManifestDigest
+
+The digest of the resolved image manifest.
+
+```csharp
+public string ManifestDigest { get; }
+```
+
+## Class OciTokenExchange
+
+Single-attempt Bearer token exchange for a caller-authorized registry realm.
+
+```csharp
+public static class OciTokenExchange
+```
+
+### Fields
+
+#### MaximumResponseBytes
+
+The maximum accepted token response size in bytes.
+
+```csharp
+public const int MaximumResponseBytes = 1048576
+```
+
+### Methods
+
+#### ExchangeAsync<TResult>(OciRegistryTransport, OciBearerChallenge, OciTokenExchangePolicy, Func<AuthenticationHeaderValue?>?, Func<DateTimeOffset>, Func<ReadOnlySpan<char>, DateTimeOffset?, TResult>, CancellationToken)
+
+Exchanges a validated, exact pull challenge. The caller must enforce its realm trust
+
+```csharp
+public static ValueTask<TResult> ExchangeAsync<TResult>(OciRegistryTransport transport, OciBearerChallenge challenge, OciTokenExchangePolicy policy, Func<AuthenticationHeaderValue?>? basicAuthorization, Func<DateTimeOffset> utcNow, Func<ReadOnlySpan<char>, DateTimeOffset?, TResult> createCredential, CancellationToken cancellationToken = default)
+```
+
+## Class OciTokenExchangePolicy
+
+Policy supplied by the consumer for one repository-scoped token exchange.
+
+```csharp
+public sealed record OciTokenExchangePolicy : IEquatable<OciTokenExchangePolicy>
+```
+
+### Constructors
+
+#### OciTokenExchangePolicy(Uri, string, Func<Uri, bool>, int)
+
+Policy supplied by the consumer for one repository-scoped token exchange.
+
+```csharp
+public OciTokenExchangePolicy(Uri RegistryOrigin, string Repository, Func<Uri, bool> IsTrustedRealm, int MaximumResponseBytes)
+```
+
+### Properties
+
+#### IsTrustedRealm
+
+```csharp
+public Func<Uri, bool> IsTrustedRealm { get; init; }
+```
+
+#### MaximumResponseBytes
+
+```csharp
+public int MaximumResponseBytes { get; init; }
+```
+
+#### RegistryOrigin
+
+```csharp
+public Uri RegistryOrigin { get; init; }
+```
+
+#### Repository
+
+```csharp
+public string Repository { get; init; }
+```
+
+### Methods
+
+#### <Clone>$()
+
+```csharp
+public OciTokenExchangePolicy <Clone>$()
+```
+
+#### Deconstruct(out Uri, out string, out Func<Uri, bool>, out int)
+
+```csharp
+public void Deconstruct(out Uri RegistryOrigin, out string Repository, out Func<Uri, bool> IsTrustedRealm, out int MaximumResponseBytes)
+```
+
+#### Equals(object?)
+
+```csharp
+public override bool Equals(object? obj)
+```
+
+#### Equals(OciTokenExchangePolicy?)
+
+```csharp
+public bool Equals(OciTokenExchangePolicy? other)
+```
+
+#### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+#### ToString()
+
+```csharp
+public override string ToString()
+```
+
+### Operators
+
+#### operator ==(OciTokenExchangePolicy?, OciTokenExchangePolicy?)
+
+```csharp
+public static bool operator ==(OciTokenExchangePolicy? left, OciTokenExchangePolicy? right)
+```
+
+#### operator !=(OciTokenExchangePolicy?, OciTokenExchangePolicy?)
+
+```csharp
+public static bool operator !=(OciTokenExchangePolicy? left, OciTokenExchangePolicy? right)
+```
+
+## Class OciTokenParser
+
+Parses registry token endpoint responses.
+
+```csharp
+public static class OciTokenParser
+```
+
+### Methods
+
+#### Parse<TResult>(ReadOnlySpan<byte>, DateTimeOffset, Func<ReadOnlySpan<char>, DateTimeOffset?, TResult>)
+
+Parses a registry token response and passes the token directly to the caller's credential factory.
+
+```csharp
+public static TResult Parse<TResult>(ReadOnlySpan<byte> utf8Json, DateTimeOffset now, Func<ReadOnlySpan<char>, DateTimeOffset?, TResult> createCredential)
+```
+
+## Class OciAnonymousImagePuller
+
+Pulls digest-pinned anonymous image content into a shared store.
+
+```csharp
+public static class OciAnonymousImagePuller
+```
+
+### Methods
+
+#### PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, CancellationToken)
+
+Resolves image metadata, downloads verified layers, and unpacks them with
+
+```csharp
+public static ValueTask<OciPulledImage> PullAsync(OciAnonymousPullSession session, string rootDigest, OciPlatform platform, OciLayerStore layers, Lease lease, CancellationToken cancellationToken = default)
+```
+
+#### PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, TimeSpan, CancellationToken)
+
+Pulls an image with a separate deadline for each blob transfer, including
+
+```csharp
+public static ValueTask<OciPulledImage> PullAsync(OciAnonymousPullSession session, string rootDigest, OciPlatform platform, OciLayerStore layers, Lease lease, TimeSpan blobTimeout, CancellationToken cancellationToken = default)
+```
+
+#### PullAsync(OciAnonymousPullSession, string, OciPlatform, OciLayerStore, Lease, TimeSpan, OciIdShift, CancellationToken)
+
+Pulls with strict archive controls while preserving ownership through the specified bounded ID shift.
+
+```csharp
+public static ValueTask<OciPulledImage> PullAsync(OciAnonymousPullSession session, string rootDigest, OciPlatform platform, OciLayerStore layers, Lease lease, TimeSpan blobTimeout, OciIdShift ownershipShift, CancellationToken cancellationToken = default)
+```
+
+## Class OciBlobStorePuller
+
+Downloads digest-addressed blobs into a verified, leased content store.
+
+```csharp
+public static class OciBlobStorePuller
+```
+
+### Fields
+
+#### MaximumBlobBytes
+
+The maximum accepted blob size in bytes.
+
+```csharp
+public const long MaximumBlobBytes = 8589934592
+```
+
+### Methods
+
+#### PullAsync(OciAnonymousPullSession, OciDescriptor, BlobStore, Lease, long, CancellationToken)
+
+Reuses a protected, reverified blob or streams a response to non-addressable
+
+```csharp
+public static ValueTask<BlobInfo> PullAsync(OciAnonymousPullSession session, OciDescriptor descriptor, BlobStore blobs, Lease lease, long maximumBytes = 8589934592, CancellationToken cancellationToken = default)
+```
+
+## Class OciPulledImage
+
+Verified image metadata and the leased strict-unpack snapshot.
+
+```csharp
+public sealed record OciPulledImage : IEquatable<OciPulledImage>
+```
+
+### Constructors
+
+#### OciPulledImage(OciResolvedManifest, OciImageConfig, UnpackedImage)
+
+Verified image metadata and the leased strict-unpack snapshot.
+
+```csharp
+public OciPulledImage(OciResolvedManifest Manifest, OciImageConfig Configuration, UnpackedImage Image)
+```
+
+### Properties
+
+#### Configuration
+
+```csharp
+public OciImageConfig Configuration { get; init; }
+```
+
+#### Image
+
+```csharp
+public UnpackedImage Image { get; init; }
+```
+
+#### Manifest
+
+```csharp
+public OciResolvedManifest Manifest { get; init; }
+```
+
+### Methods
+
+#### <Clone>$()
+
+```csharp
+public OciPulledImage <Clone>$()
+```
+
+#### Deconstruct(out OciResolvedManifest, out OciImageConfig, out UnpackedImage)
+
+```csharp
+public void Deconstruct(out OciResolvedManifest Manifest, out OciImageConfig Configuration, out UnpackedImage Image)
+```
+
+#### Equals(object?)
+
+```csharp
+public override bool Equals(object? obj)
+```
+
+#### Equals(OciPulledImage?)
+
+```csharp
+public bool Equals(OciPulledImage? other)
+```
+
+#### GetHashCode()
+
+```csharp
+public override int GetHashCode()
+```
+
+#### ToString()
+
+```csharp
+public override string ToString()
+```
+
+### Operators
+
+#### operator ==(OciPulledImage?, OciPulledImage?)
+
+```csharp
+public static bool operator ==(OciPulledImage? left, OciPulledImage? right)
+```
+
+#### operator !=(OciPulledImage?, OciPulledImage?)
+
+```csharp
+public static bool operator !=(OciPulledImage? left, OciPulledImage? right)
+```

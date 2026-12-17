@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Mauve.Oci features | Mauve.Oci </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Mauve.Oci features | Mauve.Oci ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="Mauve.Oci">
+            Mauve.Oci
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="mauveoci-features">Mauve.Oci features</h1>
+
+<p>This guide is the feature overview for Mauve.Oci. Each section names the owning
+requirement in <a href="https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/Requirements/FEAT-22-Mauve-Oci.md">FEAT-22</a> and its
+evidence status. <strong>IMPLEMENTED</strong> items are covered by portable offline tests;
+<strong>PROTECTED/ENVIRONMENT-GATED</strong> items are evidence only where the consumer's
+lane ran; <strong>PLANNED</strong> items do not exist yet. Per-requirement evidence is in
+<a href="https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/validation-gaps.md">docs/validation-gaps.md</a>. Installation is described in
+the <a href="index.html#packages">README</a>; diagnostics are in
+<a href="docs/ERROR_CODES.html">ERROR_CODES.md</a>.</p>
+<h2 id="parse-references-and-verify-digests">Parse references and verify digests</h2>
+<p><code>OciImageReference.TryParse</code> accepts only <code>registry/repository@sha256:&lt;hex&gt;</code>
+and validates the registry and repository grammar before any network request.
+<code>OciDigest.Validate</code> and <code>OciDigest.Verify</code> check canonical SHA-256 digests
+(FEAT-22-001). <strong>IMPLEMENTED.</strong></p>
+<pre><code class="lang-csharp">using Mauve.Oci;
+
+if (OciImageReference.TryParse(
+        &quot;registry.example/team/app@sha256:&quot; + new string('a', 64), out var reference))
+{
+    Console.WriteLine(reference.RegistryAndRepository);
+}
+</code></pre>
+<h2 id="resolve-manifests">Resolve manifests</h2>
+<p><code>OciManifestResolver</code> selects one <code>linux/amd64</code> or <code>linux/arm64</code> manifest from
+an index and verifies the root and selected manifest digests, descriptor size
+and media type. Parsing rejects duplicate JSON properties and deep nesting
+(FEAT-22-001). <strong>IMPLEMENTED.</strong></p>
+<h2 id="parse-image-configuration">Parse image configuration</h2>
+<p><code>OciImageConfig.Parse</code> bounds the configuration to 1 MiB and 128 layers,
+requires the requested architecture and one canonical diff ID per layer, and
+exposes bounded raw <code>Env</code> and <code>WorkingDir</code> values (FEAT-22-002). Mapping the
+configuration to a runtime configuration is <strong>PLANNED</strong>. Parsing is
+<strong>IMPLEMENTED.</strong></p>
+<h2 id="authenticate-anonymously">Authenticate anonymously</h2>
+<p><code>OciAnonymousPullSession</code> performs at most one anonymous Bearer exchange per
+request, with the exact repository pull scope and a realm your predicate
+authorizes. Redirects are confined: manifests never redirect, blobs follow at
+most three safe redirects, and the token stays on the registry origin
+(FEAT-22-003). Credentialed authentication and token caching are <strong>PLANNED</strong>.
+The anonymous session is <strong>IMPLEMENTED.</strong></p>
+<pre><code class="lang-csharp">using Mauve.Oci;
+
+using var transport = new OciRegistryTransport(TimeSpan.FromSeconds(30));
+var session = new OciAnonymousPullSession(
+    transport,
+    &quot;registry.example/team/app&quot;,
+    static realm =&gt; realm.Host == &quot;auth.registry.example&quot;);
+var (manifest, configuration) = await session.ResolveImageMetadataAsync(
+    &quot;sha256:&quot; + new string('a', 64), OciPlatform.LinuxAmd64, cancellationToken);
+</code></pre>
+<h2 id="pin-connections-to-approved-addresses">Pin connections to approved addresses</h2>
+<p><code>OciAddressCheckedConnector</code> resolves each new connection once and connects
+only to addresses your predicate approves, while the HTTPS handler keeps TLS
+hostname and certificate validation (FEAT-22-001). <strong>IMPLEMENTED.</strong></p>
+<h2 id="pull-into-storage">Pull into storage</h2>
+<p><code>OciBlobStorePuller</code> streams a blob into a <code>Mauve.Storage</code> store and publishes
+it only after exact size and digest verification (FEAT-22-004).
+<code>OciAnonymousImagePuller</code> verifies metadata, downloads each layer, unpacks the
+layers with the strict policy and diff-ID verification, and returns the leased
+chain snapshot (FEAT-22-005). An ID-shift overload preserves ownership within a
+range you choose (FEAT-22-006). <strong>IMPLEMENTED.</strong></p>
+<pre><code class="lang-csharp">using Mauve.Oci;
+using Mauve.Oci.Storage;
+
+var pulled = await OciAnonymousImagePuller.PullAsync(
+    session, rootDigest, OciPlatform.LinuxAmd64, layerStore, lease, cancellationToken);
+</code></pre>
+<h2 id="test-against-an-in-memory-registry">Test against an in-memory registry</h2>
+<p><code>Mauve.Oci.TestSupport</code> is a test-only project in this repository (it is not
+packaged). Its <code>OciTestRegistry</code> serves configured digest-addressed responses
+for one HTTPS origin without opening a socket.</p>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li>Linux only. Anonymous pull-only access is the only authentication mode.</li>
+<li>No retries, resumable transfers, token caching or image push.</li>
+<li>The caller owns realm trust, address policy, overall deadlines and the
+storage lease; the libraries do not infer them.</li>
+<li>Live registries and mapped user namespaces are validated by consumers, not by
+this repository's tests.</li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Mauve.Oci documentation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
