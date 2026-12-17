@@ -1,11 +1,11 @@
 # Mauve.Oci features
 
 This guide is the feature overview for Mauve.Oci. Each section names the owning
-requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
+requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
 evidence status. **IMPLEMENTED** items are covered by portable offline tests;
 **PROTECTED/ENVIRONMENT-GATED** items are evidence only where the consumer's
 lane ran; **PLANNED** items do not exist yet. Per-requirement evidence is in
-[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/validation-gaps.md). Installation is described in
+[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/validation-gaps.md). Installation is described in
 the [README](index.md#packages); diagnostics are in
 [ERROR_CODES.md](docs/ERROR_CODES.md).
 
