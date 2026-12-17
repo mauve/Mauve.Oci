@@ -3,17 +3,21 @@ using System.Security.Cryptography;
 using System.Text;
 using Mauve.Oci;
 
-namespace Mauve.Fleet.Tests;
+namespace Mauve.Oci.Tests;
 
+[TestClass]
 public sealed class OciAnonymousPullSessionTests
 {
+    public TestContext TestContext { get; set; } = null!;
+
     private const string Digest = "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     private const string Challenge =
         "Bearer realm=\"https://token.example/token\",service=\"registry.example\",scope=\"repository:team/app:pull\"";
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(true)]
-    [InlineData(false)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(true)]
+    [DataRow(false)]
     public async Task Caller_token_response_bound_rejects_oversized_tokens_before_authorized_retry(bool knownLength)
     {
         var requests = 0;
@@ -22,7 +26,7 @@ public sealed class OciAnonymousPullSessionTests
         using var http = new HttpClient(new DelegateHttpHandler(request =>
         {
             requests++;
-            Assert.Null(request.Headers.Authorization);
+            Assert.IsNull(request.Headers.Authorization);
             return request.RequestUri!.Host == "token.example"
                 ? new HttpResponseMessage(HttpStatusCode.OK)
                 {
@@ -34,28 +38,30 @@ public sealed class OciAnonymousPullSessionTests
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app",
             static realm => realm.Host == "token.example", 64);
 
-        _ = await Assert.ThrowsAsync<InvalidDataException>(() =>
-            session.GetAsync(Digest, OciRegistryRequestKind.Manifest, TestContext.Current.CancellationToken)
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() =>
+            session.GetAsync(Digest, OciRegistryRequestKind.Manifest, TestContext.CancellationToken)
                 .AsTask()).ConfigureAwait(false);
-        Assert.Equal(2, requests);
+        Assert.AreEqual(2, requests);
         if (!knownLength)
         {
-            Assert.False(body.CanRead);
+            Assert.IsFalse(body.CanRead);
         }
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(0)]
-    [InlineData(1048577)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(0)]
+    [DataRow(1048577)]
     public void Token_response_bound_must_be_positive_and_not_exceed_exchange_maximum(int maximumBytes)
     {
         using var http = new HttpClient(new DelegateHttpHandler(_ => throw new InvalidOperationException()));
         using var transport = new OciRegistryTransport(http);
-        _ = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false, maximumBytes));
     }
 
-    [FeatureFact("FEAT-07", "FEAT-07-007")]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
     public async Task Token_deadline_cancels_stalled_response_body_without_authorized_retry()
     {
         var requests = 0;
@@ -63,7 +69,7 @@ public sealed class OciAnonymousPullSessionTests
         using var http = new HttpClient(new DelegateHttpHandler(request =>
         {
             requests++;
-            Assert.Null(request.Headers.Authorization);
+            Assert.IsNull(request.Headers.Authorization);
             return request.RequestUri!.Host == "token.example"
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(body) }
                 : Unauthorized(Challenge);
@@ -72,14 +78,15 @@ public sealed class OciAnonymousPullSessionTests
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app",
             static realm => realm.Host == "token.example", 64 * 1024, TimeSpan.FromMilliseconds(100));
 
-        _ = await Assert.ThrowsAsync<TimeoutException>(() =>
-            session.GetAsync(Digest, OciRegistryRequestKind.Manifest, TestContext.Current.CancellationToken)
+        _ = await Assert.ThrowsExactlyAsync<TimeoutException>(() =>
+            session.GetAsync(Digest, OciRegistryRequestKind.Manifest, TestContext.CancellationToken)
                 .AsTask()).ConfigureAwait(false);
-        Assert.Equal(2, requests);
-        Assert.False(body.CanRead);
+        Assert.AreEqual(2, requests);
+        Assert.IsFalse(body.CanRead);
     }
 
-    [FeatureFact("FEAT-07", "FEAT-07-007")]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
     public async Task Caller_cancellation_during_token_read_is_not_reported_as_timeout()
     {
         var requests = 0;
@@ -87,7 +94,7 @@ public sealed class OciAnonymousPullSessionTests
         using var http = new HttpClient(new DelegateHttpHandler(request =>
         {
             requests++;
-            Assert.Null(request.Headers.Authorization);
+            Assert.IsNull(request.Headers.Authorization);
             return request.RequestUri!.Host == "token.example"
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(body) }
                 : Unauthorized(Challenge);
@@ -95,22 +102,23 @@ public sealed class OciAnonymousPullSessionTests
         using var transport = new OciRegistryTransport(http);
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app",
             static realm => realm.Host == "token.example", 64 * 1024, TimeSpan.FromSeconds(10));
-        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
 
         var operation = session.GetAsync(Digest, OciRegistryRequestKind.Manifest, cancellation.Token).AsTask();
-        await body.Started.Task.WaitAsync(TestContext.Current.CancellationToken).ConfigureAwait(false);
+        await body.Started.Task.WaitAsync(TestContext.CancellationToken).ConfigureAwait(false);
         await cancellation.CancelAsync().ConfigureAwait(false);
 
-        _ = await Assert.ThrowsAnyAsync<OperationCanceledException>(() => operation).ConfigureAwait(false);
-        Assert.Equal(2, requests);
-        Assert.False(body.CanRead);
+        _ = await Assert.ThrowsAsync<OperationCanceledException>(() => operation).ConfigureAwait(false);
+        Assert.AreEqual(2, requests);
+        Assert.IsFalse(body.CanRead);
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(true, false)]
-    [InlineData(false, false)]
-    [InlineData(true, true)]
-    [InlineData(false, true)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(true, false)]
+    [DataRow(false, false)]
+    [DataRow(true, true)]
+    [DataRow(false, true)]
     public async Task Metadata_deadline_and_cancellation_stop_stalled_bodies(
         bool manifestStalls, bool cancelCaller)
     {
@@ -135,40 +143,42 @@ public sealed class OciAnonymousPullSessionTests
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app",
             static _ => false, 64 * 1024, TimeSpan.FromSeconds(10),
             cancelCaller ? TimeSpan.FromSeconds(10) : TimeSpan.FromMilliseconds(100));
-        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
 
         var operation = session.ResolveImageMetadataAsync(rootDigest, OciPlatform.LinuxArm64, cancellation.Token).AsTask();
-        await body.Started.Task.WaitAsync(TestContext.Current.CancellationToken).ConfigureAwait(false);
+        await body.Started.Task.WaitAsync(TestContext.CancellationToken).ConfigureAwait(false);
         if (cancelCaller)
         {
             await cancellation.CancelAsync().ConfigureAwait(false);
-            _ = await Assert.ThrowsAnyAsync<OperationCanceledException>(() => operation).ConfigureAwait(false);
+            _ = await Assert.ThrowsAsync<OperationCanceledException>(() => operation).ConfigureAwait(false);
         }
         else
         {
-            _ = await Assert.ThrowsAsync<TimeoutException>(() => operation).ConfigureAwait(false);
+            _ = await Assert.ThrowsExactlyAsync<TimeoutException>(() => operation).ConfigureAwait(false);
         }
 
-        Assert.Equal(manifestStalls ? 1 : 2, requests);
-        Assert.False(body.CanRead);
+        Assert.AreEqual(manifestStalls ? 1 : 2, requests);
+        Assert.IsFalse(body.CanRead);
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(0)]
-    [InlineData(-2)]
-    [InlineData(86401)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(0)]
+    [DataRow(-2)]
+    [DataRow(86401)]
     public void Metadata_deadline_rejects_invalid_values(int seconds)
     {
         using var http = new HttpClient(new DelegateHttpHandler(_ => throw new InvalidOperationException()));
         using var transport = new OciRegistryTransport(http);
-        _ = Assert.Throws<ArgumentOutOfRangeException>(() =>
+        _ = Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false,
                 64 * 1024, TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(seconds)));
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(OciRegistryRequestKind.Manifest)]
-    [InlineData(OciRegistryRequestKind.Blob)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(OciRegistryRequestKind.Manifest)]
+    [DataRow(OciRegistryRequestKind.Blob)]
     public async Task Anonymous_challenge_exchanges_exact_scope_and_keeps_tokens_off_cross_origin_redirects(
         OciRegistryRequestKind kind)
     {
@@ -182,7 +192,7 @@ public sealed class OciAnonymousPullSessionTests
             if (request.RequestUri!.Host == "token.example")
             {
                 tokenRequests++;
-                Assert.Null(request.Headers.Authorization);
+                Assert.IsNull(request.Headers.Authorization);
                 Assert.Contains("scope=repository%3Ateam%2Fapp%3Apull", request.RequestUri.Query, StringComparison.Ordinal);
                 return new HttpResponseMessage(HttpStatusCode.OK)
                 {
@@ -193,7 +203,7 @@ public sealed class OciAnonymousPullSessionTests
             if (request.RequestUri.Host == "cdn.example")
             {
                 redirectedRequests++;
-                Assert.Null(request.Headers.Authorization);
+                Assert.IsNull(request.Headers.Authorization);
                 return new HttpResponseMessage(HttpStatusCode.OK);
             }
 
@@ -205,8 +215,8 @@ public sealed class OciAnonymousPullSessionTests
                 return response;
             }
 
-            Assert.Equal("Bearer", request.Headers.Authorization.Scheme);
-            Assert.Equal("sentinel", request.Headers.Authorization.Parameter);
+            Assert.AreEqual("Bearer", request.Headers.Authorization.Scheme);
+            Assert.AreEqual("sentinel", request.Headers.Authorization.Parameter);
             return kind == OciRegistryRequestKind.Blob
                 ? new HttpResponseMessage(HttpStatusCode.TemporaryRedirect)
                 {
@@ -219,21 +229,22 @@ public sealed class OciAnonymousPullSessionTests
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app",
             static realm => realm.Host == "token.example");
 
-        using var result = await session.GetAsync(Digest, kind, TestContext.Current.CancellationToken).ConfigureAwait(false);
-        Assert.Equal(HttpStatusCode.OK, result.StatusCode);
-        Assert.NotNull(result.RequestMessage);
-        Assert.Null(result.RequestMessage.Headers.Authorization);
-        Assert.Equal(2, registryRequests);
-        Assert.Equal(1, tokenRequests);
-        Assert.Equal(kind == OciRegistryRequestKind.Blob ? 1 : 0, redirectedRequests);
-        Assert.False(rejectedBody.CanRead);
+        using var result = await session.GetAsync(Digest, kind, TestContext.CancellationToken).ConfigureAwait(false);
+        Assert.AreEqual(HttpStatusCode.OK, result.StatusCode);
+        Assert.IsNotNull(result.RequestMessage);
+        Assert.IsNull(result.RequestMessage.Headers.Authorization);
+        Assert.AreEqual(2, registryRequests);
+        Assert.AreEqual(1, tokenRequests);
+        Assert.AreEqual(kind == OciRegistryRequestKind.Blob ? 1 : 0, redirectedRequests);
+        Assert.IsFalse(rejectedBody.CanRead);
         if (kind == OciRegistryRequestKind.Blob)
         {
-            Assert.False(redirectedBody.CanRead);
+            Assert.IsFalse(redirectedBody.CanRead);
         }
     }
 
-    [FeatureFact("FEAT-07", "FEAT-07-007")]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
     public async Task Same_origin_blob_redirect_can_receive_the_registry_bearer()
     {
         var requests = 0;
@@ -253,7 +264,7 @@ public sealed class OciAnonymousPullSessionTests
                 return Unauthorized(Challenge);
             }
 
-            Assert.Equal("sentinel", request.Headers.Authorization.Parameter);
+            Assert.AreEqual("sentinel", request.Headers.Authorization.Parameter);
             return request.RequestUri.AbsolutePath == "/redirected"
                 ? new HttpResponseMessage(HttpStatusCode.OK)
                 : new HttpResponseMessage(HttpStatusCode.TemporaryRedirect)
@@ -266,14 +277,15 @@ public sealed class OciAnonymousPullSessionTests
             static realm => realm.Host == "token.example");
 
         using var response = await session.GetAsync(
-            Digest, OciRegistryRequestKind.Blob, TestContext.Current.CancellationToken).ConfigureAwait(false);
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.NotNull(response.RequestMessage);
-        Assert.Null(response.RequestMessage.Headers.Authorization);
-        Assert.Equal(4, requests);
+            Digest, OciRegistryRequestKind.Blob, TestContext.CancellationToken).ConfigureAwait(false);
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.IsNotNull(response.RequestMessage);
+        Assert.IsNull(response.RequestMessage.Headers.Authorization);
+        Assert.AreEqual(4, requests);
     }
 
-    [FeatureFact("FEAT-07", "FEAT-07-007")]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
     public async Task Anonymous_manifest_resolution_verifies_index_and_selected_image_without_blob_requests()
     {
         var image = Encoding.UTF8.GetBytes(
@@ -317,16 +329,17 @@ public sealed class OciAnonymousPullSessionTests
             static realm => realm.Host == "token.example");
 
         var result = await session.ResolveManifestAsync(rootDigest, OciPlatform.LinuxArm64,
-            TestContext.Current.CancellationToken).ConfigureAwait(false);
-        Assert.Equal(imageDigest, result.ManifestDigest);
-        Assert.Equal(Digest, result.Config.Digest);
-        _ = Assert.Single(result.Layers);
-        Assert.Equal(6, requests);
+            TestContext.CancellationToken).ConfigureAwait(false);
+        Assert.AreEqual(imageDigest, result.ManifestDigest);
+        Assert.AreEqual(Digest, result.Config.Digest);
+        _ = Assert.ContainsSingle(result.Layers);
+        Assert.AreEqual(6, requests);
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(true)]
-    [InlineData(false)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(true)]
+    [DataRow(false)]
     public async Task Oversized_manifest_is_rejected_with_or_without_a_content_length(bool knownLength)
     {
         var requests = 0;
@@ -344,17 +357,18 @@ public sealed class OciAnonymousPullSessionTests
         using var transport = new OciRegistryTransport(http);
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false);
 
-        _ = await Assert.ThrowsAsync<InvalidDataException>(() =>
-            session.ResolveManifestAsync(Digest, OciPlatform.LinuxArm64, TestContext.Current.CancellationToken)
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() =>
+            session.ResolveManifestAsync(Digest, OciPlatform.LinuxArm64, TestContext.CancellationToken)
                 .AsTask()).ConfigureAwait(false);
-        Assert.Equal(1, requests);
+        Assert.AreEqual(1, requests);
         if (!knownLength)
         {
-            Assert.False(body.CanRead);
+            Assert.IsFalse(body.CanRead);
         }
     }
 
-    [FeatureFact("FEAT-07", "FEAT-07-007")]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
     public async Task Unverified_root_manifest_is_rejected_before_fetching_children()
     {
         var index = Encoding.UTF8.GetBytes(
@@ -373,17 +387,18 @@ public sealed class OciAnonymousPullSessionTests
         using var transport = new OciRegistryTransport(http);
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false);
 
-        _ = await Assert.ThrowsAsync<InvalidDataException>(() =>
-            session.ResolveManifestAsync(Digest, OciPlatform.LinuxArm64, TestContext.Current.CancellationToken)
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() =>
+            session.ResolveManifestAsync(Digest, OciPlatform.LinuxArm64, TestContext.CancellationToken)
                 .AsTask()).ConfigureAwait(false);
-        Assert.Equal(1, requests);
+        Assert.AreEqual(1, requests);
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(true, 1)]
-    [InlineData(true, 3)]
-    [InlineData(false, 1)]
-    [InlineData(false, 3)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(true, 1)]
+    [DataRow(true, 3)]
+    [DataRow(false, 1)]
+    [DataRow(false, 3)]
     public async Task Selected_manifest_descriptor_size_mismatch_is_rejected(bool knownLength, int declaredSize)
     {
         var image = Encoding.UTF8.GetBytes("{}");
@@ -409,17 +424,18 @@ public sealed class OciAnonymousPullSessionTests
         using var transport = new OciRegistryTransport(http);
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false);
 
-        _ = await Assert.ThrowsAsync<InvalidDataException>(() =>
-            session.ResolveManifestAsync(Hash(index), OciPlatform.LinuxArm64, TestContext.Current.CancellationToken)
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() =>
+            session.ResolveManifestAsync(Hash(index), OciPlatform.LinuxArm64, TestContext.CancellationToken)
                 .AsTask()).ConfigureAwait(false);
-        Assert.Equal(2, requests);
+        Assert.AreEqual(2, requests);
         if (!knownLength)
         {
-            Assert.False(body.CanRead);
+            Assert.IsFalse(body.CanRead);
         }
     }
 
-    [FeatureFact("FEAT-07", "FEAT-07-007")]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
     public async Task Image_metadata_resolution_verifies_redirected_config_without_downloading_layers()
     {
         var config = Configuration("arm64");
@@ -441,7 +457,7 @@ public sealed class OciAnonymousPullSessionTests
             if (request.RequestUri.Host == "cdn.example")
             {
                 cdnRequests++;
-                Assert.Null(request.Headers.Authorization);
+                Assert.IsNull(request.Headers.Authorization);
                 return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(config) };
             }
 
@@ -464,22 +480,23 @@ public sealed class OciAnonymousPullSessionTests
             static realm => realm.Host == "token.example");
 
         var result = await session.ResolveImageMetadataAsync(Hash(manifest), OciPlatform.LinuxArm64,
-            TestContext.Current.CancellationToken).ConfigureAwait(false);
-        Assert.Equal(Hash(manifest), result.Manifest.ManifestDigest);
-        Assert.Equal(OciPlatform.LinuxArm64, result.Configuration.Platform);
-        Assert.Equal([Digest], result.Configuration.DiffIds);
-        Assert.Equal(2, configRequests);
-        Assert.Equal(1, tokenRequests);
-        Assert.Equal(1, cdnRequests);
+            TestContext.CancellationToken).ConfigureAwait(false);
+        Assert.AreEqual(Hash(manifest), result.Manifest.ManifestDigest);
+        Assert.AreEqual(OciPlatform.LinuxArm64, result.Configuration.Platform);
+        Assert.AreSequenceEqual([Digest], result.Configuration.DiffIds);
+        Assert.AreEqual(2, configRequests);
+        Assert.AreEqual(1, tokenRequests);
+        Assert.AreEqual(1, cdnRequests);
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData("digest", 2)]
-    [InlineData("size", 2)]
-    [InlineData("architecture", 2)]
-    [InlineData("diffids", 2)]
-    [InlineData("media", 1)]
-    [InlineData("oversized", 1)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow("digest", 2)]
+    [DataRow("size", 2)]
+    [DataRow("architecture", 2)]
+    [DataRow("diffids", 2)]
+    [DataRow("media", 1)]
+    [DataRow("oversized", 1)]
     public async Task Invalid_image_configuration_is_rejected_without_layer_requests(string failure, int expectedRequests)
     {
         var config = Configuration(failure == "architecture" ? "amd64" : "arm64");
@@ -501,7 +518,7 @@ public sealed class OciAnonymousPullSessionTests
         using var http = new HttpClient(new DelegateHttpHandler(request =>
         {
             requests++;
-            Assert.True(request.RequestUri!.AbsolutePath.EndsWith(Hash(manifest), StringComparison.Ordinal) ||
+            Assert.IsTrue(request.RequestUri!.AbsolutePath.EndsWith(Hash(manifest), StringComparison.Ordinal) ||
                 request.RequestUri.AbsolutePath.EndsWith(failure == "digest" ? Digest : Hash(config), StringComparison.Ordinal));
             return new HttpResponseMessage(HttpStatusCode.OK)
             {
@@ -511,13 +528,14 @@ public sealed class OciAnonymousPullSessionTests
         using var transport = new OciRegistryTransport(http);
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false);
 
-        _ = await Assert.ThrowsAsync<InvalidDataException>(() =>
-            session.ResolveImageMetadataAsync(Hash(manifest), OciPlatform.LinuxArm64, TestContext.Current.CancellationToken)
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() =>
+            session.ResolveImageMetadataAsync(Hash(manifest), OciPlatform.LinuxArm64, TestContext.CancellationToken)
                 .AsTask()).ConfigureAwait(false);
-        Assert.Equal(expectedRequests, requests);
+        Assert.AreEqual(expectedRequests, requests);
     }
 
-    [FeatureFact("FEAT-07", "FEAT-07-007")]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
     public async Task Too_many_layers_are_rejected_before_fetching_configuration()
     {
         var layer = /*lang=json,strict*/ $$$"""{"mediaType":"layer","digest":"{{{Digest}}}","size":2}""";
@@ -537,16 +555,17 @@ public sealed class OciAnonymousPullSessionTests
         using var transport = new OciRegistryTransport(http);
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false);
 
-        _ = await Assert.ThrowsAsync<InvalidDataException>(() =>
-            session.ResolveImageMetadataAsync(Hash(manifest), OciPlatform.LinuxArm64, TestContext.Current.CancellationToken)
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() =>
+            session.ResolveImageMetadataAsync(Hash(manifest), OciPlatform.LinuxArm64, TestContext.CancellationToken)
                 .AsTask()).ConfigureAwait(false);
-        Assert.Equal(1, requests);
+        Assert.AreEqual(1, requests);
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(false, Challenge, false)]
-    [InlineData(true, "Bearer realm=\"https://token.example/token\",service=\"registry.example\",scope=\"repository:other:push\"", true)]
-    [InlineData(true, "Bearer realm=\"https://token.example/token\",service=\"registry.example\",scope=\"repository:other:pull\"", false)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(false, Challenge, false)]
+    [DataRow(true, "Bearer realm=\"https://token.example/token\",service=\"registry.example\",scope=\"repository:other:push\"", true)]
+    [DataRow(true, "Bearer realm=\"https://token.example/token\",service=\"registry.example\",scope=\"repository:other:pull\"", false)]
     public async Task Untrusted_realm_or_wrong_scope_is_rejected_without_token_contact(
         bool trustRealm, string challenge, bool malformed)
     {
@@ -559,24 +578,25 @@ public sealed class OciAnonymousPullSessionTests
         using var transport = new OciRegistryTransport(http);
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app", _ => trustRealm);
 
-        var error = await Record.ExceptionAsync(async () =>
-            await session.GetAsync(Digest, OciRegistryRequestKind.Manifest, TestContext.Current.CancellationToken)
+        var error = await Assert.ThrowsAsync<Exception>(async () =>
+            await session.GetAsync(Digest, OciRegistryRequestKind.Manifest, TestContext.CancellationToken)
                 .ConfigureAwait(false)).ConfigureAwait(false);
         if (malformed)
         {
-            _ = Assert.IsType<FormatException>(error);
+            _ = Assert.IsExactInstanceOfType<FormatException>(error);
         }
         else
         {
-            _ = Assert.IsType<InvalidDataException>(error);
+            _ = Assert.IsExactInstanceOfType<InvalidDataException>(error);
         }
 
-        Assert.Equal(1, requests);
+        Assert.AreEqual(1, requests);
     }
 
-    [FeatureTheory("FEAT-07", "FEAT-07-007")]
-    [InlineData(OciRegistryRequestKind.Manifest, 1)]
-    [InlineData(OciRegistryRequestKind.Blob, 4)]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
+    [DataRow(OciRegistryRequestKind.Manifest, 1)]
+    [DataRow(OciRegistryRequestKind.Blob, 4)]
     public async Task Manifest_redirects_and_excessive_blob_redirects_fail_closed(
         OciRegistryRequestKind kind, int expectedRequests)
     {
@@ -592,12 +612,13 @@ public sealed class OciAnonymousPullSessionTests
         using var transport = new OciRegistryTransport(http);
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => false);
 
-        _ = await Assert.ThrowsAsync<InvalidDataException>(() =>
-            session.GetAsync(Digest, kind, TestContext.Current.CancellationToken).AsTask()).ConfigureAwait(false);
-        Assert.Equal(expectedRequests, requests);
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() =>
+            session.GetAsync(Digest, kind, TestContext.CancellationToken).AsTask()).ConfigureAwait(false);
+        Assert.AreEqual(expectedRequests, requests);
     }
 
-    [FeatureFact("FEAT-07", "FEAT-07-007")]
+    [TestMethod]
+    [TestProperty(Metadata.Requirement, "FEAT-22/FEAT-22-003")]
     public async Task Invalid_input_and_precancellation_never_contact_the_registry()
     {
         var requests = 0;
@@ -607,16 +628,16 @@ public sealed class OciAnonymousPullSessionTests
             return new HttpResponseMessage(HttpStatusCode.OK);
         }));
         using var transport = new OciRegistryTransport(http);
-        _ = Assert.Throws<ArgumentException>(() =>
+        _ = Assert.ThrowsExactly<ArgumentException>(() =>
             new OciAnonymousPullSession(transport, "registry.example/team/../app", static _ => true));
         var session = new OciAnonymousPullSession(transport, "registry.example/team/app", static _ => true);
-        _ = await Assert.ThrowsAsync<InvalidDataException>(() =>
-            session.GetAsync("sha256:bad", OciRegistryRequestKind.Blob).AsTask()).ConfigureAwait(false);
+        _ = await Assert.ThrowsExactlyAsync<InvalidDataException>(() =>
+            session.GetAsync("sha256:bad", OciRegistryRequestKind.Blob, TestContext.CancellationToken).AsTask()).ConfigureAwait(false);
         using var cancellation = new CancellationTokenSource();
         await cancellation.CancelAsync().ConfigureAwait(false);
-        _ = await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+        _ = await Assert.ThrowsAsync<OperationCanceledException>(() =>
             session.GetAsync(Digest, OciRegistryRequestKind.Blob, cancellation.Token).AsTask()).ConfigureAwait(false);
-        Assert.Equal(0, requests);
+        Assert.AreEqual(0, requests);
     }
 
     private static HttpResponseMessage Unauthorized(string challenge)

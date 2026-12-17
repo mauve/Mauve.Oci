@@ -1,7 +1,38 @@
 {
-  "version": 1,
+  "version": 2,
   "dependencies": {
     "net10.0": {
+      "Mauve.Governance.Build": {
+        "type": "Direct",
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "2AVzzswGNtXHkr6kRJ21PsH1anN/6UH/deJTN8Gk435JMr5d4GPttDgaFEPg27iyTQVOe4FgXUxsO6IoIUKJsA=="
+      },
+      "Mauve.Governance.Logging.Analyzers": {
+        "type": "Direct",
+        "requested": "[0.22.0, )",
+        "resolved": "0.22.0",
+        "contentHash": "8yx1+HJW471nWAWqyEWix9c+onZ7ae9j8GIwg6fd+yLMEGYncPEWN5YyOCmuYMfkEnCr9A5U8KgGpcpQYSXsDw=="
+      },
+      "Mauve.Storage": {
+        "type": "Direct",
+        "requested": "[0.1.0, )",
+        "resolved": "0.1.0",
+        "contentHash": "maZhLqHqO47gAJof08uy3nv8K5+HPvBUqK/poyZqco93qQkMP65DWiWAZtEqiYzqr89NMactD7SCEA4ZGK3qfA==",
+        "dependencies": {
+          "Mauve.Sandbox": "0.1.0",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.0"
+        }
+      },
+      "Mauve.Storage.Oci": {
+        "type": "Direct",
+        "requested": "[0.1.0, )",
+        "resolved": "0.1.0",
+        "contentHash": "hDAad1lfOcscpb1cUjZc1xlUMJU/JcICcylaNIlswBPGwcOyaeL+xit1xN2usR5s4ec86HXRWJkGnDSh8w1HuQ==",
+        "dependencies": {
+          "Mauve.Storage": "0.1.0"
+        }
+      },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",
         "requested": "[5.6.0, )",
@@ -10,9 +41,9 @@
       },
       "Microsoft.NET.ILLink.Tasks": {
         "type": "Direct",
-        "requested": "[10.0.12, )",
-        "resolved": "10.0.12",
-        "contentHash": "xi+BDjFpW+Sb+MHFHaH6Y/gV9I8BluFwRXc1QyCdoZbIK26eNiBeFuMTe/FMwc33G1wdHCyDg7CVTmb8OdQrMQ=="
+        "requested": "[10.0.15, )",
+        "resolved": "10.0.15",
+        "contentHash": "u0WnRcZgBZYHlVFpbe/3Adpmb9rmNJ8/fmEwqc/xjB7fFppq+gfaLJd3Sdaw+J02zV0eP/T9dneQ3Dv5jWw6bw=="
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
         "type": "Transitive",
@@ -30,29 +61,59 @@
       "mauve.oci": {
         "type": "Project"
       },
-      "mauve.sandbox": {
-        "type": "Project",
+      "Mauve.Sandbox": {
+        "type": "CentralTransitive",
+        "requested": "[0.1.0, )",
+        "resolved": "0.1.0",
+        "contentHash": "55zkJ9JkeFvVilKgzjPvS/h1i5sQZzP4fnHnRp9oaqmWb+C5HoGkj7O2jZWbnEG7RIfgD04rsiWviw2ItF/RRw==",
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.0, )"
-        }
-      },
-      "mauve.storage": {
-        "type": "Project",
-        "dependencies": {
-          "Mauve.Sandbox": "[1.0.0, )",
-          "Microsoft.Extensions.Logging.Abstractions": "[10.0.0, )"
-        }
-      },
-      "mauve.storage.oci": {
-        "type": "Project",
-        "dependencies": {
-          "Mauve.Storage": "[1.0.0, )"
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.0"
         }
       }
     },
-    "net10.0/linux-arm64": {},
-    "net10.0/linux-musl-arm64": {},
-    "net10.0/linux-musl-x64": {},
-    "net10.0/linux-x64": {}
+    "net10.0/linux-arm64": {
+      "Mauve.Sandbox": {
+        "type": "CentralTransitive",
+        "requested": "[0.1.0, )",
+        "resolved": "0.1.0",
+        "contentHash": "55zkJ9JkeFvVilKgzjPvS/h1i5sQZzP4fnHnRp9oaqmWb+C5HoGkj7O2jZWbnEG7RIfgD04rsiWviw2ItF/RRw==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.0"
+        }
+      }
+    },
+    "net10.0/linux-musl-arm64": {
+      "Mauve.Sandbox": {
+        "type": "CentralTransitive",
+        "requested": "[0.1.0, )",
+        "resolved": "0.1.0",
+        "contentHash": "55zkJ9JkeFvVilKgzjPvS/h1i5sQZzP4fnHnRp9oaqmWb+C5HoGkj7O2jZWbnEG7RIfgD04rsiWviw2ItF/RRw==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.0"
+        }
+      }
+    },
+    "net10.0/linux-musl-x64": {
+      "Mauve.Sandbox": {
+        "type": "CentralTransitive",
+        "requested": "[0.1.0, )",
+        "resolved": "0.1.0",
+        "contentHash": "55zkJ9JkeFvVilKgzjPvS/h1i5sQZzP4fnHnRp9oaqmWb+C5HoGkj7O2jZWbnEG7RIfgD04rsiWviw2ItF/RRw==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.0"
+        }
+      }
+    },
+    "net10.0/linux-x64": {
+      "Mauve.Sandbox": {
+        "type": "CentralTransitive",
+        "requested": "[0.1.0, )",
+        "resolved": "0.1.0",
+        "contentHash": "55zkJ9JkeFvVilKgzjPvS/h1i5sQZzP4fnHnRp9oaqmWb+C5HoGkj7O2jZWbnEG7RIfgD04rsiWviw2ItF/RRw==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.0"
+        }
+      }
+    }
   }
 }

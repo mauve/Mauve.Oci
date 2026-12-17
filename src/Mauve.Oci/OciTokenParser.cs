@@ -2,6 +2,7 @@ using System.Text.Json;
 
 namespace Mauve.Oci;
 
+/// <summary>Parses registry token endpoint responses.</summary>
 public static class OciTokenParser
 {
     /// <summary>

@@ -36,6 +36,7 @@ internal sealed class OciTokenStatusException : HttpRequestException
 /// <summary>Single-attempt Bearer token exchange for a caller-authorized registry realm.</summary>
 public static class OciTokenExchange
 {
+    /// <summary>The maximum accepted token response size in bytes.</summary>
     public const int MaximumResponseBytes = 1024 * 1024;
 
     /// <summary>

@@ -1,0 +1,23 @@
+<Project Sdk="MSTest.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <!--
+      FEAT-11-016: CA1707 only. FEAT-11-005 MSTest test method names are
+      underscore-separated sentences, so the rule is a guaranteed false positive.
+    -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mauve.Governance.Testing.MSTest" PrivateAssets="all" />
+    <PackageReference Include="Mauve.Governance.Testing.Analyzers" PrivateAssets="all" />
+    <PackageReference Include="Mauve.Storage.Reflink" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mauve.Oci\Mauve.Oci.csproj" />
+    <ProjectReference Include="..\..\src\Mauve.Oci.Storage\Mauve.Oci.Storage.csproj" />
+    <ProjectReference Include="..\Mauve.Oci.TestSupport\Mauve.Oci.TestSupport.csproj" />
+  </ItemGroup>
+</Project>

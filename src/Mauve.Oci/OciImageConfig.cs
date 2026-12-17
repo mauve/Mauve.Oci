@@ -5,7 +5,10 @@ namespace Mauve.Oci;
 /// <summary>Validated platform, layer identities, and selected runtime values from an OCI image configuration.</summary>
 public sealed class OciImageConfig
 {
+    /// <summary>The maximum accepted configuration size in bytes.</summary>
     public const int MaximumBytes = 1024 * 1024;
+
+    /// <summary>The maximum accepted number of layers.</summary>
     public const int MaximumLayers = 128;
     private const int MaximumEnvironmentEntries = 4096;
     private const int MaximumEnvironmentCharacters = 32768;
@@ -19,8 +22,10 @@ public sealed class OciImageConfig
         WorkingDirectory = workingDirectory;
     }
 
+    /// <summary>The platform the configuration was validated against.</summary>
     public OciPlatform Platform { get; }
 
+    /// <summary>The ordered uncompressed layer digests (diff IDs).</summary>
     public IReadOnlyList<string> DiffIds { get; }
 
     /// <summary>Ordered OCI environment entries, before consumer-specific validation or merging.</summary>

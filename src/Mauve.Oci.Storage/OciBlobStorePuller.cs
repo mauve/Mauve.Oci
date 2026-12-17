@@ -5,6 +5,7 @@ namespace Mauve.Oci.Storage;
 /// <summary>Downloads digest-addressed blobs into a verified, leased content store.</summary>
 public static class OciBlobStorePuller
 {
+    /// <summary>The maximum accepted blob size in bytes.</summary>
     public const long MaximumBlobBytes = 8L * 1024 * 1024 * 1024;
 
     /// <summary>

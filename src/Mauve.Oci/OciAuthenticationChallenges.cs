@@ -2,9 +2,16 @@ using System.Text;
 
 namespace Mauve.Oci;
 
+/// <summary>A parsed registry Bearer authentication challenge.</summary>
+/// <param name="Realm">The token endpoint URI named by the challenge.</param>
+/// <param name="Service">The service name to request a token for.</param>
+/// <param name="Scope">The access scope to request a token for.</param>
 public sealed record OciBearerChallenge(Uri Realm, string Service, string Scope)
 {
+    /// <summary>The maximum accepted challenge header size in UTF-8 bytes.</summary>
     public const int MaximumHeaderBytes = 4096;
+
+    /// <summary>The maximum number of challenge parameters accepted.</summary>
     public const int MaximumParameters = 16;
 
     /// <summary>
@@ -63,6 +70,11 @@ public sealed record OciBearerChallenge(Uri Realm, string Service, string Scope)
     private static bool IsUnreservedQueryCharacter(char value) =>
         value is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') or (>= '0' and <= '9') or '-' or '.' or '_' or '~';
 
+    /// <summary>Parses a <c>WWW-Authenticate</c> Bearer challenge header.</summary>
+    /// <param name="header">The header value.</param>
+    /// <returns>The parsed challenge.</returns>
+    /// <exception cref="ArgumentException"><paramref name="header"/> is null, empty, or whitespace.</exception>
+    /// <exception cref="InvalidDataException">The header is oversized or malformed.</exception>
     public static OciBearerChallenge Parse(string header)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(header);
@@ -189,8 +201,15 @@ public sealed record OciBearerChallenge(Uri Realm, string Service, string Scope)
     }
 }
 
+/// <summary>A parsed registry Basic authentication challenge.</summary>
+/// <param name="Realm">The realm named by the challenge.</param>
 public sealed record OciBasicChallenge(string Realm)
 {
+    /// <summary>Parses a <c>WWW-Authenticate</c> Basic challenge header.</summary>
+    /// <param name="header">The header value.</param>
+    /// <returns>The parsed challenge.</returns>
+    /// <exception cref="ArgumentException"><paramref name="header"/> is null, empty, or whitespace.</exception>
+    /// <exception cref="InvalidDataException">The header is oversized or malformed.</exception>
     public static OciBasicChallenge Parse(string header)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(header);

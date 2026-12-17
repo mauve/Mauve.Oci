@@ -3,8 +3,16 @@ using System.Text.RegularExpressions;
 
 namespace Mauve.Oci;
 
+/// <summary>A digest-pinned image reference.</summary>
+/// <param name="RegistryAndRepository">The registry authority and repository path.</param>
+/// <param name="Algorithm">The digest algorithm name.</param>
+/// <param name="Digest">The lowercase hexadecimal digest value.</param>
 public sealed partial record OciImageReference(string RegistryAndRepository, string Algorithm, string Digest)
 {
+    /// <summary>Attempts to parse a <c>registry/repository@sha256:digest</c> reference.</summary>
+    /// <param name="value">The text to parse.</param>
+    /// <param name="reference">The parsed reference, or <see langword="null"/> on failure.</param>
+    /// <returns><see langword="true"/> if parsing succeeded; otherwise <see langword="false"/>.</returns>
     public static bool TryParse(string value, [NotNullWhen(true)] out OciImageReference? reference)
     {
         reference = null;
@@ -35,6 +43,8 @@ public sealed partial record OciImageReference(string RegistryAndRepository, str
         return true;
     }
 
+    /// <summary>Formats the reference as <c>registry/repository@algorithm:digest</c>.</summary>
+    /// <returns>The canonical reference text.</returns>
     public override string ToString() => $"{RegistryAndRepository}@{Algorithm}:{Digest}";
 
     private static string ToLowerAscii(string value) =>

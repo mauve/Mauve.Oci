@@ -105,6 +105,7 @@ public sealed class OciRegistryTransport : IDisposable
         return response;
     }
 
+    /// <summary>Disposes the underlying HTTP client when this transport owns it.</summary>
     public void Dispose()
     {
         if (_ownsClient)
@@ -114,9 +115,15 @@ public sealed class OciRegistryTransport : IDisposable
     }
 }
 
+/// <summary>The kind of registry request being sent.</summary>
 public enum OciRegistryRequestKind
 {
+    /// <summary>A manifest request.</summary>
     Manifest,
+
+    /// <summary>A blob request.</summary>
     Blob,
+
+    /// <summary>A token endpoint request.</summary>
     Token
 }

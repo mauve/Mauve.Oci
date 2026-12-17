@@ -13,6 +13,9 @@ public sealed class OciAddressCheckedConnector
     private readonly Func<DnsEndPoint, IPAddress, bool> _isAllowed;
     private readonly Func<string, CancellationToken, Task<IPAddress[]>> _resolve;
 
+    /// <summary>Creates a connector that resolves hosts with DNS and connects only to addresses approved by the policy.</summary>
+    /// <param name="isAllowed">Returns whether the resolved address may be used for the requested endpoint.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="isAllowed"/> is <see langword="null"/>.</exception>
     public OciAddressCheckedConnector(Func<DnsEndPoint, IPAddress, bool> isAllowed)
         : this(isAllowed, static (host, cancellationToken) => Dns.GetHostAddressesAsync(host, cancellationToken))
     {

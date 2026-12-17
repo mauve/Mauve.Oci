@@ -1,0 +1,35 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>$(AssemblyName)</PackageId>
+    <Authors>mauve</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://mauve.github.io/Mauve.Oci/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mauve/Mauve.Oci</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <MauveGovernanceChangelogPath>$(MSBuildThisFileDirectory)../CHANGELOG.md</MauveGovernanceChangelogPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mauve.Governance.Build" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Import Project="../eng/docs/Llms.targets" />
+  <Target Name="AddMauveOciLlmsTxtToPackage" BeforeTargets="_GetPackageFiles" DependsOnTargets="GenerateMauveOciLlmsTxt">
+    <ItemGroup>
+      <None Include="$(MauveOciLlmsTxtPath)" Pack="true" PackagePath="/" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)Mauve.Oci/README.md" Pack="true" PackagePath="/" Link="README.md" />
+    <None Include="$(MSBuildThisFileDirectory)../LICENSE" Pack="true" PackagePath="/" Link="LICENSE" />
+  </ItemGroup>
+</Project>

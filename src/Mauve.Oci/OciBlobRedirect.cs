@@ -11,8 +11,10 @@ public sealed class OciBlobRedirect
         AllowRegistryBearer = allowRegistryBearer;
     }
 
+    /// <summary>The absolute HTTPS redirect target.</summary>
     public Uri Target { get; }
 
+    /// <summary>Whether the target is the registry origin and may receive the registry Bearer credential.</summary>
     public bool AllowRegistryBearer { get; }
 
     /// <summary>

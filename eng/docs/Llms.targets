@@ -1,0 +1,18 @@
+<Project>
+  <!--
+    Packs llms.txt at the package root with its documentation links pinned to the package version
+    (https://mauve.github.io/Mauve.Oci/latest/ becomes .../<PackageVersion>/).
+  -->
+  <PropertyGroup>
+    <MauveOciLlmsTxtSource>$(MSBuildThisFileDirectory)../../llms.txt</MauveOciLlmsTxtSource>
+    <MauveOciLlmsTxtPath>$(BaseIntermediateOutputPath)llms/llms.txt</MauveOciLlmsTxtPath>
+  </PropertyGroup>
+
+  <Target Name="GenerateMauveOciLlmsTxt">
+    <PropertyGroup>
+      <_MauveOciLlmsTxt>$([System.IO.File]::ReadAllText('$(MauveOciLlmsTxtSource)').Replace('https://mauve.github.io/Mauve.Oci/latest/', 'https://mauve.github.io/Mauve.Oci/$(PackageVersion)/').TrimEnd())</_MauveOciLlmsTxt>
+    </PropertyGroup>
+    <!-- Escape so that semicolons in the text are not treated as item separators. -->
+    <WriteLinesToFile File="$(MauveOciLlmsTxtPath)" Lines="$([MSBuild]::Escape('$(_MauveOciLlmsTxt)'))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+</Project>

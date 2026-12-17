@@ -1,16 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FEAT-22: reusable OCI registry client primitives. It must never reference a
+  Mauve.Fleet or Mauve.Build project or package; its only dependency is the BCL.
+-->
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <RuntimeIdentifiers>linux-x64;linux-arm64;linux-musl-x64;linux-musl-arm64</RuntimeIdentifiers>
-    <IsAotCompatible>true</IsAotCompatible>
-  </PropertyGroup>
-  <ItemGroup>
-    <InternalsVisibleTo Include="Mauve.Fleet.Oci" />
-    <InternalsVisibleTo Include="Mauve.Fleet.Tests" />
-    <InternalsVisibleTo Include="Mauve.Oci.TestSupport" />
-    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers"
-                      Version="5.6.0"
-                      PrivateAssets="all" />
-    <AdditionalFiles Include="..\..\BannedSymbols.txt" />
-  </ItemGroup>
+    <PropertyGroup>
+        <AssemblyName>Mauve.Oci</AssemblyName>
+        <RootNamespace>Mauve.Oci</RootNamespace>
+        <TargetFramework>net10.0</TargetFramework>
+        <RuntimeIdentifiers>linux-x64;linux-arm64;linux-musl-x64;linux-musl-arm64</RuntimeIdentifiers>
+        <IsAotCompatible>true</IsAotCompatible>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <Description>Digest-pinned OCI registry client primitives: reference parsing, authentication challenges, token exchange, bounded manifest resolution, blob redirects and an address-checked transport.</Description>
+        <PackageTags>oci;registry;containers;digest;aot</PackageTags>
+    </PropertyGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="Mauve.Oci.Tests" />
+        <InternalsVisibleTo Include="Mauve.Oci.TestSupport" />
+    </ItemGroup>
 </Project>

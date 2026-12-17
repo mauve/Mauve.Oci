@@ -2,12 +2,22 @@ using System.Text.Json;
 
 namespace Mauve.Oci;
 
+/// <summary>A parsed OCI or Docker image manifest or image index.</summary>
 public sealed class OciManifest
 {
+    /// <summary>The OCI image manifest media type.</summary>
     public const string ImageManifestMediaType = "application/vnd.oci.image.manifest.v1+json";
+
+    /// <summary>The Docker schema 2 image manifest media type.</summary>
     public const string DockerManifestMediaType = "application/vnd.docker.distribution.manifest.v2+json";
+
+    /// <summary>The OCI image index media type.</summary>
     public const string ImageIndexMediaType = "application/vnd.oci.image.index.v1+json";
+
+    /// <summary>The Docker manifest list media type.</summary>
     public const string DockerManifestListMediaType = "application/vnd.docker.distribution.manifest.list.v2+json";
+
+    /// <summary>The maximum accepted manifest size in bytes.</summary>
     public const int MaximumBytes = 4 * 1024 * 1024;
     private readonly OciManifestEnvelope _envelope;
 
@@ -16,8 +26,10 @@ public sealed class OciManifest
         _envelope = envelope;
     }
 
+    /// <summary>Whether the manifest is an image index or manifest list rather than a single image manifest.</summary>
     public bool IsIndex => _envelope.MediaType is ImageIndexMediaType or DockerManifestListMediaType;
 
+    /// <summary>The manifest media type.</summary>
     public string MediaType => _envelope.MediaType;
 
     /// <summary>Parses bounded manifest bytes; callers must verify their digest and descriptor size separately.</summary>
@@ -40,6 +52,11 @@ public sealed class OciManifest
         return new OciManifest(envelope);
     }
 
+    /// <summary>Selects the single image descriptor matching a Linux platform from an index.</summary>
+    /// <param name="platform">The platform to select.</param>
+    /// <returns>The matching manifest descriptor.</returns>
+    /// <exception cref="InvalidDataException">The manifest is not a valid index or does not contain exactly one match.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="platform"/> is not supported.</exception>
     public OciDescriptor SelectPlatform(OciPlatform platform)
     {
         if (!IsIndex || _envelope.Manifests is null)
@@ -72,6 +89,9 @@ public sealed class OciManifest
         return ToDescriptor(matches[0]);
     }
 
+    /// <summary>Gets the config and layer descriptors of an image manifest.</summary>
+    /// <returns>The config descriptor and ordered layer descriptors.</returns>
+    /// <exception cref="InvalidDataException">The manifest is an index or omits its config or layers.</exception>
     public (OciDescriptor Config, IReadOnlyList<OciDescriptor> Layers) GetImageDescriptors()
     {
         if (IsIndex || _envelope.Config is null || _envelope.Layers is not { Length: > 0 } layers)

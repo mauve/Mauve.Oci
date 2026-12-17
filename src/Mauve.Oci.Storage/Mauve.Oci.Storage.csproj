@@ -1,16 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FEAT-22: pulls verified OCI blobs from a registry into Mauve.Storage. It must
+  never reference a Mauve.Fleet or Mauve.Build project or package.
+-->
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <RuntimeIdentifiers>linux-x64;linux-arm64;linux-musl-x64;linux-musl-arm64</RuntimeIdentifiers>
-    <IsAotCompatible>true</IsAotCompatible>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Mauve.Oci\Mauve.Oci.csproj" />
-    <ProjectReference Include="..\Mauve.Storage\Mauve.Storage.csproj" />
-    <ProjectReference Include="..\Mauve.Storage.Oci\Mauve.Storage.Oci.csproj" />
-    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers"
-                      Version="5.6.0"
-                      PrivateAssets="all" />
-    <AdditionalFiles Include="..\..\BannedSymbols.txt" />
-  </ItemGroup>
+    <PropertyGroup>
+        <AssemblyName>Mauve.Oci.Storage</AssemblyName>
+        <RootNamespace>Mauve.Oci.Storage</RootNamespace>
+        <TargetFramework>net10.0</TargetFramework>
+        <RuntimeIdentifiers>linux-x64;linux-arm64;linux-musl-x64;linux-musl-arm64</RuntimeIdentifiers>
+        <IsAotCompatible>true</IsAotCompatible>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <Description>Anonymous digest-pinned OCI image pulls that verify blobs and publish them into Mauve.Storage.</Description>
+        <PackageTags>oci;registry;storage;containers;aot</PackageTags>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Mauve.Oci\Mauve.Oci.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Mauve.Storage" />
+        <PackageReference Include="Mauve.Storage.Oci" />
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="Mauve.Oci.Tests" />
+    </ItemGroup>
 </Project>

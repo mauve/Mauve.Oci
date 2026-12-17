@@ -2,11 +2,11 @@ using Mauve.Storage;
 using Mauve.Storage.Oci;
 using Mauve.Storage.Reflink;
 
-namespace Mauve.Fleet.Tests;
+namespace Mauve.Oci.Tests;
 
 /// <summary>
 /// A throw-away unprivileged Mauve.Storage store (reflink backend with copy fallback) holding one lease,
-/// used to exercise the Fleet pull and unpack paths against real storage.
+/// used to exercise the pull and unpack paths against real storage.
 /// </summary>
 internal sealed class OciTestStore : IAsyncDisposable
 {

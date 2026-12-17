@@ -10,10 +10,13 @@ public sealed class OciResolvedManifest
         Layers = layers;
     }
 
+    /// <summary>The digest of the resolved image manifest.</summary>
     public string ManifestDigest { get; }
 
+    /// <summary>The image configuration descriptor.</summary>
     public OciDescriptor Config { get; }
 
+    /// <summary>The ordered layer descriptors.</summary>
     public IReadOnlyList<OciDescriptor> Layers { get; }
 }
 

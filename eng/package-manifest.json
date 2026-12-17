@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "id": "Mauve.Oci",
+      "requireSymbols": true,
+      "requireLicenseFile": true,
+      "licenseExpression": "MIT",
+      "requireRepositoryCommit": true,
+      "repositoryUrl": "https://github.com/mauve/Mauve.Oci",
+      "requiredFiles": [
+        "lib/net10.0/Mauve.Oci.dll",
+        "llms.txt"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "Mauve.Oci.Storage",
+      "requireSymbols": true,
+      "requireLicenseFile": true,
+      "licenseExpression": "MIT",
+      "requireRepositoryCommit": true,
+      "repositoryUrl": "https://github.com/mauve/Mauve.Oci",
+      "requiredFiles": [
+        "lib/net10.0/Mauve.Oci.Storage.dll",
+        "llms.txt"
+      ],
+      "dependencies": [
+        {
+          "id": "Mauve.Oci",
+          "version": "$VERSION"
+        },
+        {
+          "id": "Mauve.Storage",
+          "version": "0.1.0"
+        },
+        {
+          "id": "Mauve.Storage.Oci",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  ]
+}

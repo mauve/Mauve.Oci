@@ -1,0 +1,34 @@
+# Mauve.Oci
+
+> Mauve.Oci is a NativeAOT-compatible Linux OCI registry client library for .NET 10. It pulls images by digest: reference and digest validation, bounded manifest and index resolution, image configuration parsing, anonymous pull-only Bearer authentication with confined redirects, and verified pulls into Mauve.Storage.
+
+This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Oci. The linked pages describe the same version as this file. A single-file version with full guides and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Oci/latest/llms-full.txt).
+
+## Rules for correct usage
+
+- Linux only. Packages: `Mauve.Oci` (protocol primitives, BCL only) and `Mauve.Oci.Storage` (pull into `Mauve.Storage`). Keep both at one version. Neither depends on Mauve.Fleet.
+- Pull by digest only. Parse references with `OciImageReference.TryParse`; only canonical `sha256` digests are accepted.
+- You own policy: pass a realm predicate that authorizes only the token services you trust, a transport with your connection-address policy, overall deadlines and cancellation.
+- Authentication is anonymous and pull-only: one Bearer exchange per request, exact repository scope, no token caching, and the token never leaves the registry origin.
+- Never trust unverified content. Verify a configuration's descriptor digest and size before `OciImageConfig.Parse`; blobs are published to storage only after exact size and digest verification.
+- Manifests never redirect. Blob redirects are limited to three safe public HTTPS targets.
+- `OciAnonymousImagePuller` unpacks with the strict policy and diff-ID verification and returns a leased chain snapshot; hold the lease and dispose the store and session. Use the ID-shift overload only when your store can represent the mapped IDs.
+- Runtime configuration mapping, credentialed authentication, retries and image push are not implemented.
+- NativeAOT and trimming: no reflection.
+
+## Docs
+
+- [README](https://mauve.github.io/Mauve.Oci/latest/README.md): packages, installation and build.
+- [Features guide](https://mauve.github.io/Mauve.Oci/latest/FEATURES.md): every capability with limits and status.
+- [Diagnostic codes](https://mauve.github.io/Mauve.Oci/latest/docs/ERROR_CODES.md): `MO-OCI-NNNN` codes and the exceptions the libraries throw.
+- [Documentation site](https://mauve.github.io/Mauve.Oci/latest/): rendered guides and API reference.
+
+## API reference
+
+- [Mauve.Oci](https://mauve.github.io/Mauve.Oci/latest/api/Mauve.Oci.html): `OciImageReference`, `OciDigest`, `OciAnonymousPullSession`, `OciManifestResolver`, `OciImageConfig`, `OciRegistryTransport`.
+- [Mauve.Oci.Storage](https://mauve.github.io/Mauve.Oci/latest/api/Mauve.Oci.Storage.html): `OciAnonymousImagePuller`, `OciBlobStorePuller`.
+
+## Optional
+
+- [Changelog](https://mauve.github.io/Mauve.Oci/latest/CHANGELOG.md)
+- [Source repository](https://github.com/mauve/Mauve.Oci)
