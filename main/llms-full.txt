@@ -55,7 +55,7 @@ layers. It needs no container engine.
 - Feature overview: [FEATURES.md](https://mauve.github.io/Mauve.Oci/main/FEATURES.md)
 - Changelog: [CHANGELOG.md](https://mauve.github.io/Mauve.Oci/main/CHANGELOG.md)
 - Diagnostic codes: [docs/ERROR_CODES.md](https://mauve.github.io/Mauve.Oci/main/docs/ERROR_CODES.md)
-- Requirements: [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/Requirements/FEAT-22-Mauve-Oci.md)
+- Requirements: [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/docs/Requirements/FEAT-22-Mauve-Oci.md)
 
 ## Packages
 
@@ -63,6 +63,7 @@ layers. It needs no container engine.
 |---|---|
 | [`Mauve.Oci`](https://www.nuget.org/packages/Mauve.Oci) | References, digests, manifest resolution, image configuration, anonymous session, transport |
 | [`Mauve.Oci.Storage`](https://www.nuget.org/packages/Mauve.Oci.Storage) | Verified blob transfer and strict image pull into `Mauve.Storage` |
+| [`Mauve.Oci.TestSupport`](https://www.nuget.org/packages/Mauve.Oci.TestSupport) | `OciTestRegistry`, an in-memory registry for offline tests of consumers |
 
 ```sh
 dotnet add package Mauve.Oci
@@ -71,7 +72,7 @@ dotnet add package Mauve.Oci.Storage
 
 Both target .NET 10 on Linux. `Mauve.Oci` depends only on the BCL.
 `Mauve.Oci.Storage` also depends on `Mauve.Storage` and `Mauve.Storage.Oci`. The
-[package README](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/src/Mauve.Oci/README.md) has examples.
+[package README](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/src/Mauve.Oci/README.md) has examples.
 
 ## Build and test
 
@@ -84,13 +85,13 @@ dotnet test --solution Mauve.Oci.slnx -c Release --no-build
 ```
 
 Tests run offline against an in-memory registry. Live-registry pulls are not
-covered here; see [docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/validation-gaps.md) and
-[docs/validation-targets.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/validation-targets.md). Contributions: see
-[CONTRIBUTING.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/CONTRIBUTING.md). Releases: see [docs/RELEASING.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/RELEASING.md).
+covered here; see [docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/docs/validation-gaps.md) and
+[docs/validation-targets.md](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/docs/validation-targets.md). Contributions: see
+[CONTRIBUTING.md](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/CONTRIBUTING.md). Releases: see [docs/RELEASING.md](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/docs/RELEASING.md).
 
 ## License
 
-MIT, see [LICENSE](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/LICENSE).
+MIT, see [LICENSE](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/LICENSE).
 
 ---
 
@@ -99,11 +100,11 @@ Source: FEATURES.md
 # Mauve.Oci features
 
 This guide is the feature overview for Mauve.Oci. Each section names the owning
-requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
+requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
 evidence status. **IMPLEMENTED** items are covered by portable offline tests;
 **PROTECTED/ENVIRONMENT-GATED** items are evidence only where the consumer's
 lane ran; **PLANNED** items do not exist yet. Per-requirement evidence is in
-[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/a68048ddc16b33c69ffe1a2c0d345decccd247f4/docs/validation-gaps.md). Installation is described in
+[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/b7a7f540aa1610fc8c27bb5d331940dea1e0add2/docs/validation-gaps.md). Installation is described in
 the [README](https://mauve.github.io/Mauve.Oci/main/index.md#packages); diagnostics are in
 [ERROR_CODES.md](https://mauve.github.io/Mauve.Oci/main/docs/ERROR_CODES.md).
 
@@ -185,8 +186,8 @@ var pulled = await OciAnonymousImagePuller.PullAsync(
 
 ## Test against an in-memory registry
 
-`Mauve.Oci.TestSupport` is a test-only project in this repository (it is not
-packaged). Its `OciTestRegistry` serves configured digest-addressed responses
+`Mauve.Oci.TestSupport` is a test-support package (reference it only from test
+projects). Its `OciTestRegistry` serves configured digest-addressed responses
 for one HTTPS origin without opening a socket.
 
 ## Known limits
@@ -239,6 +240,17 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-18
+
+### Added
+
+- `Mauve.Oci.TestSupport` is now published as a package. Its `OciTestRegistry`
+  is an in-memory registry for offline tests of code that uses `Mauve.Oci`.
+
+### Removed
+
+- The empty `Mauve.Fleet.Tests` test directory.
 
 ## [0.1.0] - 2026-12-17
 
