@@ -9,6 +9,13 @@ public sealed class OciTestRegistry : IDisposable
     private readonly HttpClient _client;
     private readonly Handler _handler;
 
+    /// <summary>Creates a registry serving the given digest-addressed manifests and blobs.</summary>
+    /// <param name="registryAndRepository">The registry host and repository, such as <c>registry.example/app</c>.</param>
+    /// <param name="manifests">Manifest bytes by digest.</param>
+    /// <param name="blobs">Blob bytes by digest.</param>
+    /// <param name="stalledDigest">A digest whose response never completes, or <see langword="null"/>.</param>
+    /// <param name="metadataTimeout">The metadata timeout used by sessions, or <see langword="null"/> for the default.</param>
+    /// <param name="blobTimeout">The blob timeout, or <see langword="null"/> for the default.</param>
     public OciTestRegistry(
         string registryAndRepository,
         IReadOnlyDictionary<string, byte[]> manifests,
@@ -40,17 +47,25 @@ public sealed class OciTestRegistry : IDisposable
         Transport = new OciRegistryTransport(_client);
     }
 
+    /// <summary>The transport that serves the configured responses without opening sockets.</summary>
     public OciRegistryTransport Transport { get; }
+    /// <summary>The registry host and repository.</summary>
     public string RegistryAndRepository { get; }
+    /// <summary>The metadata timeout.</summary>
     public TimeSpan MetadataTimeout { get; }
+    /// <summary>The blob timeout.</summary>
     public TimeSpan BlobTimeout { get; }
 
+    /// <summary>A snapshot of the requests received so far.</summary>
     public IReadOnlyList<OciTestRequest> Requests => Array.AsReadOnly(_handler.Requests.ToArray());
 
+    /// <summary>Creates an anonymous pull session bound to this registry.</summary>
+    /// <returns>A new session; the caller disposes it.</returns>
     public OciAnonymousPullSession CreateSession() =>
         new(Transport, RegistryAndRepository, static _ => false, OciTokenExchange.MaximumResponseBytes,
             Timeout.InfiniteTimeSpan, MetadataTimeout);
 
+    /// <inheritdoc/>
     public void Dispose()
     {
         try

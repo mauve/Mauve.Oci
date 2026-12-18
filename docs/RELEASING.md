@@ -2,7 +2,7 @@
 
 ## Status
 
-`0.1.0` is the first release. Both packages depend on published
+`0.1.0` was the first release; `0.2.0` adds `Mauve.Oci.TestSupport`. `Mauve.Oci.Storage` depends on published
 `Mauve.Storage` and `Mauve.Storage.Oci` packages (`Directory.Packages.props`),
 so those must already be on nuget.org.
 
@@ -12,7 +12,7 @@ The workflows do not provision these.
 
 - Repository variables `PRODUCT_HOSTED_ENABLED`, `DOCS_HOSTED_ENABLED`,
   `GOVERNANCE_HOSTED_ENABLED` and `RELEASE_HOSTED_ENABLED` set to `true` once the controls below are verified.
-- On nuget.org, the owner account can create the two package IDs and a NuGet
+- On nuget.org, the owner account can create the three package IDs and a NuGet
   Trusted Publishing policy exists for this repository, workflow `release.yml`,
   environment `nuget-staging`, limited to staging. No long-lived API key is used.
 - The `nuget-staging` GitHub environment is restricted to `v*` tags; tag
@@ -32,7 +32,7 @@ The workflows do not provision these.
    ```
 
 The release workflow requires a matching dated changelog section and an
-annotated tag on `main`, packs both projects once, verifies package layout
+annotated tag on `main`, packs all three projects once, verifies package layout
 with `scripts/verify-packages.sh`, stages the packages through Trusted
 Publishing attests them and publishes the GitHub release, which dispatches `docs.yml`.
 

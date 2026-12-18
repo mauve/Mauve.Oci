@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Packs the two Mauve.Oci packages, verifies the package layout and release notes, and builds and runs a consumer.
+# Packs the Mauve.Oci packages, verifies the package layout and release notes, and builds and runs a consumer.
 # Usage: scripts/verify-packages.sh [VERSION] [OUTPUT_DIR]
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-version="${1:-0.1.0}"
+version="${1:-0.2.0}"
 if [[ ! "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$ ]]; then
     echo "Expected a package version such as 0.1.0 or 1.0.0-preview.1." >&2
     exit 1
@@ -28,7 +28,7 @@ if ! grep -qE "^## \[$version\] - [0-9]{4}-[0-9]{2}-[0-9]{2}\s*$" CHANGELOG.md; 
     echo "Changelog section missing for $version" >&2
     exit 1
 fi
-packages=(Mauve.Oci Mauve.Oci.Storage)
+packages=(Mauve.Oci Mauve.Oci.Storage Mauve.Oci.TestSupport)
 for package in "${packages[@]}"; do
     dotnet pack "src/$package/$package.csproj" -c Release --no-restore -o "$output" \
         "-p:Version=$version" "-p:PackageVersion=$version" "-p:SourceRevisionId=$commit" \

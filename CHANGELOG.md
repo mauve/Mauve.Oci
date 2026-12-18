@@ -6,6 +6,17 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Added
+
+- `Mauve.Oci.TestSupport` is now published as a package. Its `OciTestRegistry`
+  is an in-memory registry for offline tests of code that uses `Mauve.Oci`.
+
+### Removed
+
+- The empty `Mauve.Fleet.Tests` test directory.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

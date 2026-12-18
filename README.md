@@ -20,6 +20,7 @@ layers. It needs no container engine.
 |---|---|
 | [`Mauve.Oci`](https://www.nuget.org/packages/Mauve.Oci) | References, digests, manifest resolution, image configuration, anonymous session, transport |
 | [`Mauve.Oci.Storage`](https://www.nuget.org/packages/Mauve.Oci.Storage) | Verified blob transfer and strict image pull into `Mauve.Storage` |
+| [`Mauve.Oci.TestSupport`](https://www.nuget.org/packages/Mauve.Oci.TestSupport) | `OciTestRegistry`, an in-memory registry for offline tests of consumers |
 
 ```sh
 dotnet add package Mauve.Oci

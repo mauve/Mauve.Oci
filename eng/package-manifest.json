@@ -39,6 +39,24 @@
           "version": "0.1.0"
         }
       ]
+    },
+    {
+      "id": "Mauve.Oci.TestSupport",
+      "requireSymbols": true,
+      "requireLicenseFile": true,
+      "licenseExpression": "MIT",
+      "requireRepositoryCommit": true,
+      "repositoryUrl": "https://github.com/mauve/Mauve.Oci",
+      "requiredFiles": [
+        "lib/net10.0/Mauve.Oci.TestSupport.dll",
+        "llms.txt"
+      ],
+      "dependencies": [
+        {
+          "id": "Mauve.Oci",
+          "version": "$VERSION"
+        }
+      ]
     }
   ]
 }

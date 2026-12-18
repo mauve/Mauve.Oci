@@ -17,7 +17,7 @@ fi
 dotnet build Mauve.Oci.slnx -c Release --no-restore
 dotnet format Mauve.Oci.slnx --verify-no-changes --no-restore
 dotnet test Mauve.Oci.slnx -c Release --no-build
-bash scripts/verify-packages.sh "${PACKAGE_VERSION:-0.1.0}" ${PACKAGE_OUTPUT:+"$PACKAGE_OUTPUT"}
+bash scripts/verify-packages.sh "${PACKAGE_VERSION:-0.2.0}" ${PACKAGE_OUTPUT:+"$PACKAGE_OUTPUT"}
 dotnet tool run governance -- repo update . --check
 dotnet tool run governance -- repo validate . --strict-planned
 echo "Repository verification complete."
