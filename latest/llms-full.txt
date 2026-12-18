@@ -2,7 +2,7 @@
 
 > Mauve.Oci is a NativeAOT-compatible Linux OCI registry client library for .NET 10. It pulls images by digest: reference and digest validation, bounded manifest and index resolution, image configuration parsing, anonymous pull-only Bearer authentication with confined redirects, and verified pulls into Mauve.Storage.
 
-This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Oci. The linked pages describe the same version as this file. A single-file version with full guides and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Oci/0.1.0/llms-full.txt).
+This file is for AI coding agents. Read the rules below before writing or reviewing code that uses Mauve.Oci. The linked pages describe the same version as this file. A single-file version with full guides and an API summary is available as [llms-full.txt](https://mauve.github.io/Mauve.Oci/0.2.0/llms-full.txt).
 
 ## Rules for correct usage
 
@@ -18,24 +18,24 @@ This file is for AI coding agents. Read the rules below before writing or review
 
 ## Docs
 
-- [README](https://mauve.github.io/Mauve.Oci/0.1.0/README.md): packages, installation and build.
-- [Features guide](https://mauve.github.io/Mauve.Oci/0.1.0/FEATURES.md): every capability with limits and status.
-- [Diagnostic codes](https://mauve.github.io/Mauve.Oci/0.1.0/docs/ERROR_CODES.md): `MO-OCI-NNNN` codes and the exceptions the libraries throw.
-- [Documentation site](https://mauve.github.io/Mauve.Oci/0.1.0/): rendered guides and API reference.
+- [README](https://mauve.github.io/Mauve.Oci/0.2.0/README.md): packages, installation and build.
+- [Features guide](https://mauve.github.io/Mauve.Oci/0.2.0/FEATURES.md): every capability with limits and status.
+- [Diagnostic codes](https://mauve.github.io/Mauve.Oci/0.2.0/docs/ERROR_CODES.md): `MO-OCI-NNNN` codes and the exceptions the libraries throw.
+- [Documentation site](https://mauve.github.io/Mauve.Oci/0.2.0/): rendered guides and API reference.
 
 ## API reference
 
-- [Mauve.Oci](https://mauve.github.io/Mauve.Oci/0.1.0/api/Mauve.Oci.html): `OciImageReference`, `OciDigest`, `OciAnonymousPullSession`, `OciManifestResolver`, `OciImageConfig`, `OciRegistryTransport`.
-- [Mauve.Oci.Storage](https://mauve.github.io/Mauve.Oci/0.1.0/api/Mauve.Oci.Storage.html): `OciAnonymousImagePuller`, `OciBlobStorePuller`.
+- [Mauve.Oci](https://mauve.github.io/Mauve.Oci/0.2.0/api/Mauve.Oci.html): `OciImageReference`, `OciDigest`, `OciAnonymousPullSession`, `OciManifestResolver`, `OciImageConfig`, `OciRegistryTransport`.
+- [Mauve.Oci.Storage](https://mauve.github.io/Mauve.Oci/0.2.0/api/Mauve.Oci.Storage.html): `OciAnonymousImagePuller`, `OciBlobStorePuller`.
 
 ## Optional
 
-- [Changelog](https://mauve.github.io/Mauve.Oci/0.1.0/CHANGELOG.md)
+- [Changelog](https://mauve.github.io/Mauve.Oci/0.2.0/CHANGELOG.md)
 - [Source repository](https://github.com/mauve/Mauve.Oci)
 
 # Full documentation
 
-The sections below contain the guides, example READMEs, complete example sources and a public API summary for Mauve.Oci 0.1.0. Links point to https://mauve.github.io/Mauve.Oci/0.1.0/.
+The sections below contain the guides, example READMEs, complete example sources and a public API summary for Mauve.Oci 0.2.0. Links point to https://mauve.github.io/Mauve.Oci/0.2.0/.
 
 ---
 
@@ -52,10 +52,10 @@ descriptor while streaming. `Mauve.Oci.Storage` pulls the verified blobs into a
 layers. It needs no container engine.
 
 - Documentation: <https://mauve.github.io/Mauve.Oci/latest/>
-- Feature overview: [FEATURES.md](https://mauve.github.io/Mauve.Oci/0.1.0/FEATURES.md)
-- Changelog: [CHANGELOG.md](https://mauve.github.io/Mauve.Oci/0.1.0/CHANGELOG.md)
-- Diagnostic codes: [docs/ERROR_CODES.md](https://mauve.github.io/Mauve.Oci/0.1.0/docs/ERROR_CODES.md)
-- Requirements: [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/Requirements/FEAT-22-Mauve-Oci.md)
+- Feature overview: [FEATURES.md](https://mauve.github.io/Mauve.Oci/0.2.0/FEATURES.md)
+- Changelog: [CHANGELOG.md](https://mauve.github.io/Mauve.Oci/0.2.0/CHANGELOG.md)
+- Diagnostic codes: [docs/ERROR_CODES.md](https://mauve.github.io/Mauve.Oci/0.2.0/docs/ERROR_CODES.md)
+- Requirements: [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/Requirements/FEAT-22-Mauve-Oci.md)
 
 ## Packages
 
@@ -63,6 +63,7 @@ layers. It needs no container engine.
 |---|---|
 | [`Mauve.Oci`](https://www.nuget.org/packages/Mauve.Oci) | References, digests, manifest resolution, image configuration, anonymous session, transport |
 | [`Mauve.Oci.Storage`](https://www.nuget.org/packages/Mauve.Oci.Storage) | Verified blob transfer and strict image pull into `Mauve.Storage` |
+| [`Mauve.Oci.TestSupport`](https://www.nuget.org/packages/Mauve.Oci.TestSupport) | `OciTestRegistry`, an in-memory registry for offline tests of consumers |
 
 ```sh
 dotnet add package Mauve.Oci
@@ -71,7 +72,7 @@ dotnet add package Mauve.Oci.Storage
 
 Both target .NET 10 on Linux. `Mauve.Oci` depends only on the BCL.
 `Mauve.Oci.Storage` also depends on `Mauve.Storage` and `Mauve.Storage.Oci`. The
-[package README](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/src/Mauve.Oci/README.md) has examples.
+[package README](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/src/Mauve.Oci/README.md) has examples.
 
 ## Build and test
 
@@ -84,13 +85,13 @@ dotnet test --solution Mauve.Oci.slnx -c Release --no-build
 ```
 
 Tests run offline against an in-memory registry. Live-registry pulls are not
-covered here; see [docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/validation-gaps.md) and
-[docs/validation-targets.md](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/validation-targets.md). Contributions: see
-[CONTRIBUTING.md](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/CONTRIBUTING.md). Releases: see [docs/RELEASING.md](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/RELEASING.md).
+covered here; see [docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/validation-gaps.md) and
+[docs/validation-targets.md](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/validation-targets.md). Contributions: see
+[CONTRIBUTING.md](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/CONTRIBUTING.md). Releases: see [docs/RELEASING.md](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/RELEASING.md).
 
 ## License
 
-MIT, see [LICENSE](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/LICENSE).
+MIT, see [LICENSE](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/LICENSE).
 
 ---
 
@@ -99,13 +100,13 @@ Source: FEATURES.md
 # Mauve.Oci features
 
 This guide is the feature overview for Mauve.Oci. Each section names the owning
-requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
+requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
 evidence status. **IMPLEMENTED** items are covered by portable offline tests;
 **PROTECTED/ENVIRONMENT-GATED** items are evidence only where the consumer's
 lane ran; **PLANNED** items do not exist yet. Per-requirement evidence is in
-[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/validation-gaps.md). Installation is described in
-the [README](https://mauve.github.io/Mauve.Oci/0.1.0/index.md#packages); diagnostics are in
-[ERROR_CODES.md](https://mauve.github.io/Mauve.Oci/0.1.0/docs/ERROR_CODES.md).
+[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/validation-gaps.md). Installation is described in
+the [README](https://mauve.github.io/Mauve.Oci/0.2.0/index.md#packages); diagnostics are in
+[ERROR_CODES.md](https://mauve.github.io/Mauve.Oci/0.2.0/docs/ERROR_CODES.md).
 
 ## Parse references and verify digests
 
@@ -185,8 +186,8 @@ var pulled = await OciAnonymousImagePuller.PullAsync(
 
 ## Test against an in-memory registry
 
-`Mauve.Oci.TestSupport` is a test-only project in this repository (it is not
-packaged). Its `OciTestRegistry` serves configured digest-addressed responses
+`Mauve.Oci.TestSupport` is a test-support package (reference it only from test
+projects). Its `OciTestRegistry` serves configured digest-addressed responses
 for one HTTPS origin without opening a socket.
 
 ## Known limits
@@ -240,6 +241,17 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-18
+
+### Added
+
+- `Mauve.Oci.TestSupport` is now published as a package. Its `OciTestRegistry`
+  is an in-memory registry for offline tests of code that uses `Mauve.Oci`.
+
+### Removed
+
+- The empty `Mauve.Fleet.Tests` test directory.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
@@ -261,7 +273,7 @@ Each example has an equivalent Declarative (generated) and Manual (explicit mode
 
 # Public API summary
 
-Generated from the Mauve.Oci assemblies. Full API pages: https://mauve.github.io/Mauve.Oci/0.1.0/api/
+Generated from the Mauve.Oci assemblies. Full API pages: https://mauve.github.io/Mauve.Oci/0.2.0/api/
 
 ## Class OciAddressCheckedConnector
 

@@ -1,11 +1,11 @@
 # Mauve.Oci features
 
 This guide is the feature overview for Mauve.Oci. Each section names the owning
-requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
+requirement in [FEAT-22](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/Requirements/FEAT-22-Mauve-Oci.md) and its
 evidence status. **IMPLEMENTED** items are covered by portable offline tests;
 **PROTECTED/ENVIRONMENT-GATED** items are evidence only where the consumer's
 lane ran; **PLANNED** items do not exist yet. Per-requirement evidence is in
-[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/validation-gaps.md). Installation is described in
+[docs/validation-gaps.md](https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/validation-gaps.md). Installation is described in
 the [README](index.md#packages); diagnostics are in
 [ERROR_CODES.md](docs/ERROR_CODES.md).
 
@@ -87,8 +87,8 @@ var pulled = await OciAnonymousImagePuller.PullAsync(
 
 ## Test against an in-memory registry
 
-`Mauve.Oci.TestSupport` is a test-only project in this repository (it is not
-packaged). Its `OciTestRegistry` serves configured digest-addressed responses
+`Mauve.Oci.TestSupport` is a test-support package (reference it only from test
+projects). Its `OciTestRegistry` serves configured digest-addressed responses
 for one HTTPS origin without opening a socket.
 
 ## Known limits

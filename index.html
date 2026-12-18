@@ -43,7 +43,7 @@
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
       </script>
 
-  <link rel="canonical" href="https://mauve.github.io/Mauve.Oci/0.1.0/index.html">
+  <link rel="canonical" href="https://mauve.github.io/Mauve.Oci/0.2.0/index.html">
 </head>
 
   <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
@@ -92,7 +92,7 @@ layers. It needs no container engine.</p>
 <li>Feature overview: <a href="FEATURES.html">FEATURES.md</a></li>
 <li>Changelog: <a href="CHANGELOG.html">CHANGELOG.md</a></li>
 <li>Diagnostic codes: <a href="docs/ERROR_CODES.html">docs/ERROR_CODES.md</a></li>
-<li>Requirements: <a href="https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/Requirements/FEAT-22-Mauve-Oci.md">FEAT-22</a></li>
+<li>Requirements: <a href="https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/Requirements/FEAT-22-Mauve-Oci.md">FEAT-22</a></li>
 </ul>
 <h2 id="packages">Packages</h2>
 <table>
@@ -111,6 +111,10 @@ layers. It needs no container engine.</p>
 <td><a href="https://www.nuget.org/packages/Mauve.Oci.Storage"><code>Mauve.Oci.Storage</code></a></td>
 <td>Verified blob transfer and strict image pull into <code>Mauve.Storage</code></td>
 </tr>
+<tr>
+<td><a href="https://www.nuget.org/packages/Mauve.Oci.TestSupport"><code>Mauve.Oci.TestSupport</code></a></td>
+<td><code>OciTestRegistry</code>, an in-memory registry for offline tests of consumers</td>
+</tr>
 </tbody>
 </table>
 <pre><code class="lang-sh">dotnet add package Mauve.Oci
@@ -118,7 +122,7 @@ dotnet add package Mauve.Oci.Storage
 </code></pre>
 <p>Both target .NET 10 on Linux. <code>Mauve.Oci</code> depends only on the BCL.
 <code>Mauve.Oci.Storage</code> also depends on <code>Mauve.Storage</code> and <code>Mauve.Storage.Oci</code>. The
-<a href="https://github.com/mauve/Mauve.Oci/blob/v0.1.0/src/Mauve.Oci/README.md">package README</a> has examples.</p>
+<a href="https://github.com/mauve/Mauve.Oci/blob/v0.2.0/src/Mauve.Oci/README.md">package README</a> has examples.</p>
 <h2 id="build-and-test">Build and test</h2>
 <p>The repository uses the .NET 11 SDK (<code>global.json</code>).</p>
 <pre><code class="lang-sh">dotnet restore Mauve.Oci.slnx
@@ -126,11 +130,11 @@ dotnet build Mauve.Oci.slnx -c Release
 dotnet test --solution Mauve.Oci.slnx -c Release --no-build
 </code></pre>
 <p>Tests run offline against an in-memory registry. Live-registry pulls are not
-covered here; see <a href="https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/validation-gaps.md">docs/validation-gaps.md</a> and
-<a href="https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/validation-targets.md">docs/validation-targets.md</a>. Contributions: see
-<a href="https://github.com/mauve/Mauve.Oci/blob/v0.1.0/CONTRIBUTING.md">CONTRIBUTING.md</a>. Releases: see <a href="https://github.com/mauve/Mauve.Oci/blob/v0.1.0/docs/RELEASING.md">docs/RELEASING.md</a>.</p>
+covered here; see <a href="https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/validation-gaps.md">docs/validation-gaps.md</a> and
+<a href="https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/validation-targets.md">docs/validation-targets.md</a>. Contributions: see
+<a href="https://github.com/mauve/Mauve.Oci/blob/v0.2.0/CONTRIBUTING.md">CONTRIBUTING.md</a>. Releases: see <a href="https://github.com/mauve/Mauve.Oci/blob/v0.2.0/docs/RELEASING.md">docs/RELEASING.md</a>.</p>
 <h2 id="license">License</h2>
-<p>MIT, see <a href="https://github.com/mauve/Mauve.Oci/blob/v0.1.0/LICENSE">LICENSE</a>.</p>
+<p>MIT, see <a href="https://github.com/mauve/Mauve.Oci/blob/v0.2.0/LICENSE">LICENSE</a>.</p>
 
 </article>
 

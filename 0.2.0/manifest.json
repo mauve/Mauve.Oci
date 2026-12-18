@@ -1,0 +1,428 @@
+{
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
+  "source_base_path": "/home/runner/work/_temp/docs/staging",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "CHANGELOG.md",
+      "output": {
+        ".html": {
+          "relative_path": "CHANGELOG.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "FEATURES.md",
+      "output": {
+        ".html": {
+          "relative_path": "FEATURES.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciAddressCheckedConnector.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciAddressCheckedConnector.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciAddressCheckedConnector",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciAddressCheckedConnector.yml\" sourcestartlinenumber=\"1\">Resolves each connection once, applies a caller-owned address policy, and connects\ndirectly to an approved address. This is not itself a registry or realm trust policy.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciAnonymousPullSession.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciAnonymousPullSession.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciAnonymousPullSession",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciAnonymousPullSession.yml\" sourcestartlinenumber=\"1\">Anonymous, repository-scoped registry requests with a single Bearer challenge exchange.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciBasicChallenge.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciBasicChallenge.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciBasicChallenge",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciBasicChallenge.yml\" sourcestartlinenumber=\"1\">A parsed registry Basic authentication challenge.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciBearerChallenge.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciBearerChallenge.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciBearerChallenge",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciBearerChallenge.yml\" sourcestartlinenumber=\"1\">A parsed registry Bearer authentication challenge.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciBlobRedirect.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciBlobRedirect.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciBlobRedirect",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciBlobRedirect.yml\" sourcestartlinenumber=\"1\">A validated blob redirect and whether it may receive the registry's Bearer credential.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciDescriptor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciDescriptor.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciDescriptor",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciDescriptor.yml\" sourcestartlinenumber=\"1\">An OCI content descriptor.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciDigest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciDigest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciDigest",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciDigest.yml\" sourcestartlinenumber=\"1\">Validates and verifies lowercase SHA-256 OCI digests.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciImageConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciImageConfig.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciImageConfig",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciImageConfig.yml\" sourcestartlinenumber=\"1\">Validated platform, layer identities, and selected runtime values from an OCI image configuration.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciImageReference.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciImageReference.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciImageReference",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciImageReference.yml\" sourcestartlinenumber=\"1\">A digest-pinned image reference.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciManifest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciManifest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciManifest",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciManifest.yml\" sourcestartlinenumber=\"1\">A parsed OCI or Docker image manifest or image index.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciManifestResolver.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciManifestResolver.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciManifestResolver",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciManifestResolver.yml\" sourcestartlinenumber=\"1\">Resolves a digest-pinned image or a single-platform manifest index.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciPlatform.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciPlatform.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciPlatform",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciPlatform.yml\" sourcestartlinenumber=\"1\">The supported image platforms.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciRegistryRequestKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciRegistryRequestKind.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciRegistryRequestKind",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciRegistryRequestKind.yml\" sourcestartlinenumber=\"1\">The kind of registry request being sent.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciRegistryTransport.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciRegistryTransport.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciRegistryTransport",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciRegistryTransport.yml\" sourcestartlinenumber=\"1\">Single-attempt HTTPS requests to an OCI registry with automatic redirects disabled.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciResolvedManifest.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciResolvedManifest.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciResolvedManifest",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciResolvedManifest.yml\" sourcestartlinenumber=\"1\">Verified image manifest identity and descriptors.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciTokenExchange.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciTokenExchange.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciTokenExchange",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciTokenExchange.yml\" sourcestartlinenumber=\"1\">Single-attempt Bearer token exchange for a caller-authorized registry realm.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciTokenExchangePolicy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciTokenExchangePolicy.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciTokenExchangePolicy",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciTokenExchangePolicy.yml\" sourcestartlinenumber=\"1\">Policy supplied by the consumer for one repository-scoped token exchange.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.OciTokenParser.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.OciTokenParser.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.OciTokenParser",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.OciTokenParser.yml\" sourcestartlinenumber=\"1\">Parses registry token endpoint responses.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.Storage.OciAnonymousImagePuller.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.Storage.OciAnonymousImagePuller.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.Storage.OciAnonymousImagePuller",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.Storage.OciAnonymousImagePuller.yml\" sourcestartlinenumber=\"1\">Pulls digest-pinned anonymous image content into a shared store.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.Storage.OciBlobStorePuller.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.Storage.OciBlobStorePuller.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.Storage.OciBlobStorePuller",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.Storage.OciBlobStorePuller.yml\" sourcestartlinenumber=\"1\">Downloads digest-addressed blobs into a verified, leased content store.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.Storage.OciPulledImage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.Storage.OciPulledImage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.Storage.OciPulledImage",
+      "Summary": "<p sourcefile=\"api/Mauve.Oci.Storage.OciPulledImage.yml\" sourcestartlinenumber=\"1\">Verified image metadata and the leased strict-unpack snapshot.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.Storage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.Storage.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci.Storage",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Mauve.Oci.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Mauve.Oci.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Mauve.Oci",
+      "Summary": null
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "api/toc.json"
+        },
+        ".html": {
+          "relative_path": "api/toc.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/ERROR_CODES.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/ERROR_CODES.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "llms-full.txt",
+      "output": {
+        "resource": {
+          "relative_path": "llms-full.txt"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "llms.txt",
+      "output": {
+        "resource": {
+          "relative_path": "llms.txt"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".json": {
+          "relative_path": "toc.json"
+        },
+        ".html": {
+          "relative_path": "toc.html"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}
