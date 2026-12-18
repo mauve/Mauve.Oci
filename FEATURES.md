@@ -87,8 +87,8 @@ var pulled = await OciAnonymousImagePuller.PullAsync(
 
 ## Test against an in-memory registry
 
-`Mauve.Oci.TestSupport` is a test-only project in this repository (it is not
-packaged). Its `OciTestRegistry` serves configured digest-addressed responses
+`Mauve.Oci.TestSupport` is a test-support package (reference it only from test
+projects). Its `OciTestRegistry` serves configured digest-addressed responses
 for one HTTPS origin without opening a socket.
 
 ## Known limits

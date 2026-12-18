@@ -93,7 +93,7 @@ jobs:
           gh attestation verify SHA256SUMS --repo "$GITHUB_REPOSITORY" \
             --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
           sha256sum --check SHA256SUMS
-          for package in "Mauve.Oci.$VERSION.nupkg" "Mauve.Oci.Storage.$VERSION.nupkg"; do
+          for package in "Mauve.Oci.$VERSION.nupkg" "Mauve.Oci.Storage.$VERSION.nupkg" "Mauve.Oci.TestSupport.$VERSION.nupkg"; do
             gh attestation verify "$package" --repo "$GITHUB_REPOSITORY" \
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
           done
@@ -107,7 +107,7 @@ jobs:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          for package in "Mauve.Oci.$VERSION.nupkg" "Mauve.Oci.Storage.$VERSION.nupkg"; do
+          for package in "Mauve.Oci.$VERSION.nupkg" "Mauve.Oci.Storage.$VERSION.nupkg" "Mauve.Oci.TestSupport.$VERSION.nupkg"; do
             dotnet package stage push "release/$package" --source https://api.nuget.org/v3/index.json \
               --group "mauve-oci-$VERSION"
           done

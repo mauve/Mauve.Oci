@@ -2,9 +2,9 @@
   <Folder Name="/src/">
     <Project Path="src/Mauve.Oci/Mauve.Oci.csproj" />
     <Project Path="src/Mauve.Oci.Storage/Mauve.Oci.Storage.csproj" />
+    <Project Path="src/Mauve.Oci.TestSupport/Mauve.Oci.TestSupport.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Mauve.Oci.Tests/Mauve.Oci.Tests.csproj" />
-    <Project Path="tests/Mauve.Oci.TestSupport/Mauve.Oci.TestSupport.csproj" />
   </Folder>
 </Solution>

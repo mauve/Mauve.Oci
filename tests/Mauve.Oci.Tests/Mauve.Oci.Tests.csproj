@@ -18,6 +18,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Mauve.Oci\Mauve.Oci.csproj" />
     <ProjectReference Include="..\..\src\Mauve.Oci.Storage\Mauve.Oci.Storage.csproj" />
-    <ProjectReference Include="..\Mauve.Oci.TestSupport\Mauve.Oci.TestSupport.csproj" />
+    <ProjectReference Include="..\..\src\Mauve.Oci.TestSupport\Mauve.Oci.TestSupport.csproj" />
   </ItemGroup>
 </Project>

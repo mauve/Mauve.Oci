@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Mauve.Oci.TestSupport</AssemblyName>
+    <RootNamespace>Mauve.Oci.TestSupport</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>In-memory OCI registry for offline tests of code that uses Mauve.Oci. Reference it from test projects only.</Description>
+    <PackageTags>oci;registry;testing;containers</PackageTags>
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mauve.Oci\Mauve.Oci.csproj" />
+  </ItemGroup>
+
+</Project>

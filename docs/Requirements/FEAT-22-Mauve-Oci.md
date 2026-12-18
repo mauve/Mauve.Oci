@@ -185,7 +185,7 @@ registry behavior, and they are not evidence of a live-registry pull. Storage
 tests use an unprivileged reflink store with the copy fallback. Pulls against
 live registries, mapped user namespaces and appliances are covered in the
 Mauve.Fleet and Mauve.Build repositories and are not evidence here. The
-`verify-packages` script packs both packages and restores them from a local feed
+`verify-packages` script packs all three packages and restores them from a local feed
 in a fresh consumer. Declarative checks that tests do not cover are in
 `scripts/verify.sh`.
 
